@@ -12,6 +12,6 @@ Kein Konto, keine Werbung, kein Server. Profile und Übungsstand werden nur auf 
 Neue Lesetexte fügen Eltern im Elternbereich (PIN) per Kopieren und Einfügen ein.
 
 ## Aktualisieren
-Die Dateien werden aus der Quelldatei mit `build.py` erzeugt. Nach einem Update lädt die App die neue Version beim nächsten Start mit Internet.
+Nach einem Update lädt die App die neue Version beim nächsten Start mit Internet.
 
 Bildnachweis App-Symbol: Grafik vom Nutzer bereitgestellt (Stil Flaticon) – Lizenz vor Veröffentlichung prüfen.
