@@ -57,6 +57,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .whob{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-radius:20px;border:1px solid var(--gb);background:var(--glass2);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--edge,rgba(0,0,0,.15)),0 10px 24px -10px var(--sh);font-size:17px}
 .whob .av{width:72px;height:72px;font-size:44px}.whob.cur{outline:3px solid var(--pen)}.whob.add .av{color:var(--pen);font-weight:700}
 .whob:active{transform:translateY(3px)}
+.whow{display:flex;flex-direction:column;gap:8px}.whow .whob{flex:1}.whob:disabled{cursor:default;opacity:.85}.delw{min-height:40px;padding:6px 10px}.delw.warn{background:var(--red);border-color:var(--red);color:#fff}
+.pills .pill{gap:5px;border-radius:14px;border:1px solid rgba(0,0,0,.14);background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 55%),var(--col);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 0 color-mix(in srgb,var(--col) 55%,#000),0 9px 16px -6px var(--sh);margin-bottom:4px}
+.pills .pill[data-k="7"]{color:#152238;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.pills .pill[aria-current=page]{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 55%),var(--col);border-color:rgba(0,0,0,.14);outline:3px solid var(--ink);outline-offset:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 0 color-mix(in srgb,var(--col) 55%,#000),0 9px 16px -6px var(--sh)}
+.pills .pill:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.2),0 1px 0 color-mix(in srgb,var(--col) 55%,#000)}
+.pills .pill .pn{font-family:Fredoka;font-weight:600}.pills .pill .pk{font-weight:700}
+@media(max-width:600px){.pills{gap:7px}.pills .pill{flex-direction:column;gap:0;padding:4px 6px;min-width:58px;line-height:1.05}.pills .pill .pn{font-size:19px}.pills .pill .pk{font-size:11px;letter-spacing:.02em}}
 .newp{max-width:720px;margin:0 auto}.newp input#pn{width:100%;max-width:320px;font-size:20px;padding:10px 12px;border-radius:12px;border:2px solid var(--gb);background:var(--paper);margin:6px 0 4px}
 .sfs{display:flex;flex-wrap:wrap;gap:8px}.sfs input{position:absolute;opacity:0}.sfs span{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--glass2);border:2px solid transparent;font-weight:700;cursor:pointer}.sfs input:checked+span{border-color:var(--pen);background:light-dark(#fff,rgba(255,255,255,.2))}.sfs input:focus-visible+span{outline:3px solid var(--hl)}
 .sfb{margin-left:auto;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--glass2)}
@@ -1297,15 +1304,21 @@ function viewK4(){
 /* ---------- Profile ---------- */
 const AVATARS=["🦊", "🐼", "🐯", "🐸", "🦉", "🐬", "🦄", "🐻", "🐙", "🦁", "🐢", "🐝", "🐧", "🐨", "🦖", "🐱"];
 function useProfile(id){dev.cur=id;saveDev();loadStore();if(location.hash==='#start')route();else location.hash='start'}
-function viewWho(){
-  const L=dev.profiles;
+function viewWho(edit){
+  const L=dev.profiles;if(edit&&!unlocked)edit=false;
   app.innerHTML=`<h1 class="whoh">${L.length?'Wer übt heute?':'Hallo! Wie heißt du?'}</h1>
-  ${L.length?`<div class="who">${L.map(p=>`<button type="button" class="whob${p.id===dev.cur?' cur':''}" data-id="${p.id}"><span class="av">${p.av}</span><b>${esc(p.name)}</b></button>`).join('')}<button type="button" class="whob add" id="addP"><span class="av">+</span><b>Neues Kind</b></button></div>`:''}
+  ${L.length?`<div class="who">${L.map(p=>`<div class="whow"><button type="button" class="whob${p.id===dev.cur?' cur':''}" data-id="${p.id}"${edit?' disabled':''}><span class="av">${p.av}</span><b>${esc(p.name)}</b></button>${edit?`<button type="button" class="btn ghost delw" data-id="${p.id}">Löschen</button>`:''}</div>`).join('')}${edit?'':'<button type="button" class="whob add" id="addP"><span class="av">+</span><b>Neues Kind</b></button>'}</div>
+  <div class="actions">${edit?'<button type="button" class="btn" id="doneP">Fertig</button>':'<button type="button" class="btn ghost" id="editP">Profile löschen 🔒</button>'}</div>
+  ${edit?'<p class="note" style="text-align:center">Beim Löschen gehen der Übungsstand und die Abzeichen dieses Kindes verloren.</p>':''}`:''}
   <form class="sec newp" id="newP"${L.length?' hidden':''}><label for="pn"><b>Dein Name</b></label><input id="pn" maxlength="16" autocomplete="off" placeholder="z. B. Lena">
   <p><b>Such dir ein Tier aus</b></p><div class="avs">${AVATARS.map((a,i)=>`<label><input type="radio" name="av" value="${a}"${i===0?' checked':''}><span>${a}</span></label>`).join('')}</div>
   <p><b>Schulform ab Klasse 5</b></p><div class="sfs">${Object.entries(SCHOOLS).map(([v,n],i)=>`<label><input type="radio" name="sf" value="${v}"${i===0?' checked':''}><span>${n}</span></label>`).join('')}</div>
   <div class="actions" style="justify-content:flex-start"><button class="btn">Los geht’s</button></div><p class="fb no" id="pnMsg"></p></form>`;
   $$('.whob[data-id]').forEach(b=>b.onclick=()=>useProfile(b.dataset.id));
+  const ed=$('#editP');if(ed)ed.onclick=()=>unlocked?viewWho(true):pinGate('Profile löschen',['#wer','Zurück zur Auswahl','Zurück'],()=>viewWho(true));
+  const dn=$('#doneP');if(dn)dn.onclick=()=>{unlocked=false;viewWho()};
+  $$('.delw').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich löschen?';b.classList.add('warn');return}
+    const id=b.dataset.id;try{localStorage.removeItem(pkey(id))}catch(e){}dev.profiles=dev.profiles.filter(p=>p.id!==id);if(dev.cur===id){dev.cur=null;loadStore()}saveDev();viewWho(dev.profiles.length>0)});
   const f=$('#newP'),a=$('#addP');if(a)a.onclick=()=>{f.hidden=false;$('#pn').focus()};
   f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(!n){$('#pnMsg').textContent='Bitte gib einen Namen ein.';return}
     const id=dev.profiles.some(p=>p.id==='p1')?'p'+Date.now().toString(36):'p1';dev.profiles.push({id,name:n,av:$('input[name=av]:checked',f).value,sf:$('input[name=sf]:checked',f).value});useProfile(id)};
@@ -1404,7 +1417,7 @@ function route(){
   if(!/^(eltern|k[4-7]-(en-)?neu)$/.test(h))unlocked=false;
   try{f()}catch(e){app.innerHTML='<h1>Ups.</h1><p>Da ist etwas schiefgegangen. <a href="#start">Zurück zum Start</a></p>';console.error(e)}
   const k=(h.match(/^k([4-7])/)||[])[1]||'';
-  $('#pills').innerHTML=[4,5,6,7].map(n=>`<a class="pill" href="#k${n}" style="--col:var(--k${n})" ${String(n)===k?'aria-current="page"':''}><b></b><i>Kl. </i>${n}</a>`).join('');
+  $('#pills').innerHTML=[4,5,6,7].map(n=>`<a class="pill" data-k="${n}" href="#k${n}" style="--col:var(--k${n})" aria-label="${n}. Klasse" ${String(n)===k?'aria-current="page"':''}><span class="pn">${n}.</span><span class="pk">Klasse</span></a>`).join('');
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
