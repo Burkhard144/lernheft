@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernheft Klasse 4–7</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f7fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lernheft">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* VOICE: warm, ermutigend, klar – wie eine gute Grundschullehrerin
+   IDEA: das Schulheft – kariert für Mathe, liniert für Deutsch, Heftumschläge als Klassenwahl
+   PICTURE: eine Reihe farbiger Hefte auf der Startseite; Aufgaben stehen auf echtem Karopapier
+   COLOUR and TYPE: weißes Papier, Füllerblau, Korrekturrot, Textmarkergelb; Fredoka + Andika
+   LAYOUT: Kopfleiste mit Klassen, Aufgabe groß oben, Einstellungen darüber, Steuerung darunter */
+:root{color-scheme:light dark;
+--bg:light-dark(#d9eeff,#08131f);--paper:light-dark(#f6fbff,#11223a);--grid:light-dark(rgba(60,140,210,.16),rgba(120,180,255,.10));--line:light-dark(rgba(60,130,200,.28),rgba(140,190,255,.22));
+--glass:light-dark(rgba(255,255,255,.52),rgba(22,42,70,.5));--glass2:light-dark(rgba(255,255,255,.7),rgba(30,56,92,.62));--gb:light-dark(rgba(255,255,255,.85),rgba(150,205,255,.2));--sh:light-dark(rgba(40,110,180,.18),rgba(0,0,0,.45));
+--ink:light-dark(#0f2740,#e6f2ff);--soft:light-dark(#3d5a78,#a9c3dd);--pen:light-dark(#1f7fd1,#7cc6ff);--red:light-dark(#cf261d,#ff7d73);
+--ok:light-dark(#10794a,#5bd892);--hl:light-dark(#ffe45c,#e6c84a);
+--k4:#2a8ce0;--k5:#d8332a;--k6:#15925a;--k7:#e3a000;--c:clamp(28px,8.4vw,44px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(60vw 50vh at 8% 0%,light-dark(#b8e0ff,#123a66) 0,transparent 70%),radial-gradient(55vw 55vh at 100% 25%,light-dark(#cde9ff,#0c2c55) 0,transparent 70%),radial-gradient(70vw 50vh at 40% 100%,light-dark(#bfe6fb,#0f3358) 0,transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh;color:var(--ink);font:17px/1.55 Andika,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Andika,sans-serif;font-weight:600;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,50px);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}h2{font-size:26px}h3{font-size:20px}
+a{color:var(--pen)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:10px max(4vw,14px);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--gb)}
+.themebtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--gb);background:var(--glass2);color:var(--pen);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px var(--sh)}.themebtn svg{width:22px;height:22px}
+.navbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.nbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px 8px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--gb);color:var(--ink);text-decoration:none;font-weight:700;box-shadow:0 4px 16px var(--sh);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.nbtn svg{width:20px;height:20px;color:var(--pen)}.nbtn:hover{border-color:var(--pen)}.nbtn.home{padding-left:14px}
+@media(max-width:420px){.brand span{display:none}.brand i{margin-right:14px}}
+.nbtn{white-space:nowrap}.nbtn .sh{display:none}
+.tile strong{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;line-height:1.25}.tile .s{hyphens:auto;-webkit-hyphens:auto}.tile .grow{min-width:0;overflow:hidden}
+@media(max-width:520px){.navbtns{gap:8px;flex-wrap:nowrap}.nbtn{font-size:15px;padding:6px 14px 6px 10px;gap:6px}.nbtn svg{width:18px;height:18px}.nbtn .lg{display:none}.nbtn .sh{display:inline}
+.tile{gap:12px;padding:10px 12px}.tile .ic{width:46px;height:46px;font-size:18px}.tile strong{font-size:16.5px}.tile span.s{font-size:14px}}
+.brand{font-family:Fredoka;font-weight:600;font-size:22px;text-decoration:none;color:var(--ink);display:flex;align-items:center;min-height:44px}
+.brand i{width:14px;height:22px;border-radius:2px 4px 4px 2px;background:var(--k4);box-shadow:5px 0 0 var(--k5),10px 0 0 var(--k6),15px 0 0 var(--k7);margin-right:26px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}#setBtn{margin-left:auto}
+.hello{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.me,.today{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--glass2);border:1px solid var(--gb);border-radius:999px;padding:4px 14px 4px 4px;box-shadow:0 4px 14px var(--sh);font-weight:700}
+.today{padding:4px 10px 4px 4px;gap:6px}
+.me .av,.whob .av,.pch .av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:light-dark(#fff,rgba(255,255,255,.14));font-size:22px}
+.ring{--p:0%;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--ok) var(--p),light-dark(rgba(20,60,110,.15),rgba(255,255,255,.15)) 0);font-size:11px;font-weight:800}
+.ring>span{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--paper)}.ring.full>span{background:var(--ok);color:#fff;font-size:16px}
+.ring.big{width:86px;height:86px;font-size:18px}.ring.big>span{width:68px;height:68px}
+.chipx{font-size:15px;padding:0 4px;white-space:nowrap}
+.whoh{text-align:center;margin-top:8px}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;max-width:720px;margin:20px auto}
+.whob{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-radius:20px;border:1px solid var(--gb);background:var(--glass2);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--edge,rgba(0,0,0,.15)),0 10px 24px -10px var(--sh);font-size:17px}
+.whob .av{width:72px;height:72px;font-size:44px}.whob.cur{outline:3px solid var(--pen)}.whob.add .av{color:var(--pen);font-weight:700}
+.whob:active{transform:translateY(3px)}
+.newp{max-width:720px;margin:0 auto}.newp input#pn{width:100%;max-width:320px;font-size:20px;padding:10px 12px;border-radius:12px;border:2px solid var(--gb);background:var(--paper);margin:6px 0 4px}
+.avs{display:grid;grid-template-columns:repeat(8,1fr);max-width:560px;gap:8px}.avs input{position:absolute;opacity:0}.avs span{display:grid;place-items:center;height:56px;border-radius:14px;font-size:32px;background:var(--glass2);border:2px solid transparent;cursor:pointer}.avs input:checked+span{border-color:var(--pen);background:light-dark(#fff,rgba(255,255,255,.2))}.avs input:focus-visible+span{outline:3px solid var(--hl)}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats3 .sec{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.stats3 p{margin:0;color:var(--soft);font-size:14px}.bignum{font-family:Fredoka;font-size:clamp(22px,4vw,34px);font-weight:600}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:6px 0 16px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:18px;background:var(--glass);border:1px solid var(--gb);opacity:.5;filter:grayscale(1)}
+.bdg.on{opacity:1;filter:none;box-shadow:0 10px 24px -12px var(--sh);background:linear-gradient(160deg,light-dark(rgba(255,228,92,.35),rgba(230,200,74,.18)),transparent 60%),var(--glass)}
+.bdg .bic{font-size:38px}.bdg small{color:var(--soft);font-size:13px;line-height:1.3}
+.rep{text-align:center;font-weight:700;font-size:14px;color:var(--pen);margin:-4px 0 8px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px}.phead h1{margin:0 0 12px}
+.pch{display:flex;align-items:center;gap:12px}.pch h2{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.kpis div{background:var(--glass2);border-radius:14px;padding:10px;text-align:center}.kpis b{display:block;font-family:Fredoka;font-size:24px}.kpis small{color:var(--soft)}
+.pcard h3{font-size:16px;margin:16px 0 6px}
+.week{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:150px;align-items:end}
+.wd{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.wb{display:block;width:70%;max-width:34px;min-height:2px;border-radius:6px 6px 2px 2px;background:var(--pen);}.wb.full{background:var(--ok)}.wn{font-size:12px;font-weight:700}.wl{font-size:12px;color:var(--soft);height:18px;line-height:18px}
+.wg{position:absolute;left:0;right:0;border-top:2px dashed var(--soft);opacity:.5}
+.ftab{border-collapse:collapse;width:100%;max-width:420px}.ftab th,.ftab td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--gb)}.ftab th{font-size:13px;color:var(--soft)}
+.plist{margin:0;padding-left:20px}.plist li{margin:3px 0}
+.prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.prow label{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.prow select{width:auto}.prow select,.prow input{font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--gb);background:var(--paper)}
+.pins{display:flex;gap:10px}.pin{width:7.5em;font-size:24px;letter-spacing:.4em;text-align:center;padding:10px;border-radius:12px;border:2px solid var(--gb);background:var(--paper)}
+.lock{max-width:520px}
+.toast{position:fixed;left:50%;top:14px;z-index:40;transform:translate(-50%,-140%);display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--gb);box-shadow:0 12px 30px -10px var(--sh);font-weight:700;transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:92vw}
+.toast.in{transform:translate(-50%,0)}.toast .tic{font-size:26px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:39;overflow:hidden}
+.confetti i{position:absolute;top:-20px;border-radius:2px;animation:fall 1.8s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
+.fb.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.setpanel a.btn{text-decoration:none}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.stats3{gap:8px}.stats3 .sec{padding:10px 6px}.bdgs{grid-template-columns:repeat(2,1fr)}.avs{grid-template-columns:repeat(4,1fr)}}
+.setwrap{position:fixed;inset:0;z-index:20;background:rgba(5,15,35,.45);display:flex;justify-content:flex-end;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.setwrap[hidden]{display:none}
+.setpanel{width:min(420px,100%);height:100%;overflow:auto;padding:18px 22px 30px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-left:1px solid var(--gb);box-shadow:-10px 0 40px var(--sh)}
+.sethead{display:flex;align-items:center;justify-content:space-between;gap:10px}.sethead h2{margin:0}
+.setpanel h3{font-size:17px;margin:22px 0 8px}.setpanel p{font-size:15px;line-height:1.5;margin:0 0 10px}.setnote{color:var(--soft)}
+.setpanel .seg{display:flex;gap:10px}.setpanel .seg .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px}.setpanel .seg svg{width:20px;height:20px}.setpanel .seg .btn[aria-pressed="true"]{outline:3px solid var(--pen);outline-offset:1px}
+.pill{min-height:44px;min-width:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--gb);background:var(--glass2);text-decoration:none;color:var(--ink);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pill b{width:10px;height:10px;border-radius:2px;background:var(--col)}
+.pill i{font-style:normal}
+@media(max-width:600px){.top{flex-wrap:nowrap}.pills{flex-wrap:nowrap;gap:4px}.pill{padding:6px 8px}.pill b,.pill i{display:none}}
+.pill[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 72px}
+.crumb{font-size:15px;color:var(--soft);margin:0 0 8px}.crumb a{color:inherit}
+.intro{max-width:66ch;margin:0 0 22px;color:var(--soft)}
+.note{font-size:15px;color:var(--soft)}
+.paper{background-color:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--gb);box-shadow:0 10px 34px -12px var(--sh);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px;border-radius:20px;padding:clamp(16px,3vw,32px)}
+.lined{background-color:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--gb);box-shadow:0 10px 34px -12px var(--sh);background-image:linear-gradient(90deg,transparent 44px,var(--red) 44px,var(--red) 45px,transparent 45px),repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);border-radius:20px;padding:34px clamp(16px,3vw,32px) 34px 62px}
+.lined h2,.lined h3{line-height:34px;margin:0 0 34px}
+.lined .text p{line-height:34px;margin:0 0 34px;font-size:18px}
+/* start */
+.hero h1{font-size:clamp(24px,3.4vw,40px);margin-bottom:8px}.hero p{font-size:16px;max-width:60ch;margin:0}
+.shelf{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,34px);margin:30px 0 22px;padding:26px clamp(14px,3vw,30px) 0;background:linear-gradient(transparent 82%,var(--glass2) 82%);border-radius:22px}
+.heft{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;min-height:220px;padding:14px 14px 14px 28px;border-radius:5px 16px 16px 5px;background:linear-gradient(140deg,rgba(255,255,255,.25),transparent 48%),var(--col);color:#fff;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.18),0 20px 30px -16px rgba(0,0,0,.6);transition:transform .28s cubic-bezier(.3,1.4,.5,1)}
+.heft::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:rgba(0,0,0,.2);border-radius:5px 0 0 5px}
+.heft::after{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.3)}
+@media(hover:hover){.heft:hover{transform:translateY(-8px)}}.heft:focus-visible{transform:translateY(-8px)}.label{flex:1}
+.label{background:#fff;color:#152238;border-radius:8px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.label b{display:block;font-family:Fredoka;font-weight:600;font-size:clamp(20px,3.2vw,32px);line-height:1.05;white-space:nowrap}
+.label small strong{display:block;color:#152238;font-weight:700;margin-bottom:2px}.label .fach{display:block}.label .fach::before{content:"•";margin-right:6px;color:var(--col)}
+.label small{display:block;font-size:14px;color:#4a5a75}.label .done{display:block;font-style:normal;font-size:12px;margin-top:4px;padding-top:4px;border-top:1px dashed #b9c6da}
+.tag{align-self:flex-start;background:rgba(255,255,255,.92);color:#152238;font-family:Fredoka;font-weight:600;font-size:clamp(18px,2.2vw,24px);line-height:1.1;white-space:nowrap;border-radius:999px;padding:4px 14px}
+.heft .lines{margin-top:auto;height:28px;background:repeating-linear-gradient(rgba(255,255,255,.35) 0 2px,transparent 2px 9px);border-radius:3px}
+@media(max-width:1024px){.shelf{margin-top:20px}.heft{min-height:200px}}
+@media(max-width:640px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));background:none;padding:0;gap:12px;margin:16px 0}.heft{min-height:170px;padding:12px 10px 12px 22px;gap:8px}.tag{font-size:17px;padding:3px 10px}.label{padding:8px 10px}.heft .lines{height:18px}.hero h1{font-size:24px}.hero p{font-size:15px}}
+/* overview */
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:grid;gap:12px}
+.tile{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--glass2);border:1px solid var(--gb);box-shadow:0 6px 20px -10px var(--sh);text-decoration:none;color:var(--ink);min-height:76px}
+.tile:hover{border-color:var(--pen)}
+.tile .ic{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:Fredoka;font-weight:600;font-size:21px;color:#fff;background:linear-gradient(140deg,rgba(255,255,255,.35),transparent 60%),var(--k4)}
+.tile .ic.de{background:var(--k5)}
+.tile strong{display:block;font-size:18px}.tile span.s{display:block;font-size:15px;color:var(--soft);line-height:1.35}
+.tile .grow{flex:1}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+.k4head{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.k4head .stamp{background:var(--k4);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700}
+/* controls */
+.setrow{display:flex;flex-wrap:wrap;gap:14px 26px;margin:0 0 18px}
+.setrow .t{display:block;font-size:14px;color:var(--soft);margin-bottom:5px;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:var(--paper)}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:2px solid var(--pen);background:var(--pen);color:var(--paper);font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--paper);color:var(--pen)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn[hidden]{display:none}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--paper)}
+.dots i.r{background:var(--ok);border-color:var(--ok)}.dots i.w{background:var(--red);border-color:var(--red)}.dots i.now{border-color:var(--pen);border-width:3px}
+.task{font-family:Fredoka;font-weight:500;font-size:clamp(32px,8vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:22px 0 10px;white-space:nowrap}
+.num{width:3.6em;font-size:inherit;font-family:inherit;text-align:center;border:3px solid var(--pen);border-radius:12px;background:var(--paper);padding:2px 6px;color:var(--pen)}
+.num.sm{width:2.2em}
+.wt{text-align:center;font-size:19px;font-weight:700;margin:4px 0 6px}
+.fb{min-height:1.7em;text-align:center;font-weight:700;font-size:19px;margin-top:6px}
+.fb.good{color:var(--ok)}.fb.no{color:var(--red)}
+.ok{border-color:var(--ok)!important;color:var(--ok)!important}.bad{border-color:var(--red)!important;color:var(--red)!important}
+.sum{text-align:center;padding:16px 0}.sum svg{width:56px;height:56px;margin:0 4px}
+.sum .big{font-family:Fredoka;font-size:clamp(40px,8vw,60px);font-weight:600;margin:6px 0}
+/* schriftlich */
+.wgrid{display:grid;justify-content:center;font-family:Fredoka;font-weight:500;font-size:calc(var(--c)*.6);margin:10px auto}
+.wgrid>div{width:var(--c);height:var(--c);display:grid;place-items:center}
+.wgrid>div.cyc{height:calc(var(--c)*.66)}
+.wgrid input{width:calc(var(--c) - 5px);height:calc(var(--c) - 5px);text-align:center;border:2px solid var(--pen);border-radius:6px;background:var(--paper);font:inherit;padding:0;color:var(--pen)}
+.wgrid input.cy{width:calc(var(--c)*.56);height:calc(var(--c)*.56);font-size:.55em;border:1px dashed var(--soft);color:var(--soft)}
+.wgrid .ln{border-top:3px solid var(--ink)}.wgrid .ul{border-bottom:2px solid var(--ink)}
+.fig{position:relative;height:170px;touch-action:manipulation}.fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+/* deutsch */
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.read>article{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto}
+@media(max-width:1000px){.read{grid-template-columns:minmax(0,1fr)}.read>article{position:static;max-height:none}}
+.sec{background-color:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--gb);box-shadow:0 10px 34px -12px var(--sh);border-radius:20px;padding:clamp(14px,2.4vw,22px);margin-bottom:18px}
+.sec>h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sec>h2 small{font-family:Andika;font-size:15px;color:var(--soft);font-weight:400}
+.q{padding:14px 0;border-top:1px dashed var(--line)}.q:first-of-type{border-top:0}
+.q p{margin:0 0 10px;font-weight:700}
+.kind{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;margin-right:6px;background:var(--hl);color:#152238;vertical-align:2px}
+.kind.a{background:var(--pen);color:var(--paper)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.lined{padding-left:44px;background-image:linear-gradient(90deg,transparent 28px,var(--red) 28px,var(--red) 29px,transparent 29px),repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px)}}
+.opt{min-height:46px;text-align:left;padding:9px 13px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pen)}
+.opt.ok{background:color-mix(in srgb,var(--ok) 14%,var(--paper))}.opt.bad{background:color-mix(in srgb,var(--red) 12%,var(--paper))}
+.opt:disabled{cursor:default}
+.why{font-size:15px;color:var(--soft);margin:8px 0 0}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);font-size:17px;resize:vertical}
+input[type=text],input[type=url],select{min-height:46px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);width:100%;font-size:16px}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 5px}
+.gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--pen);text-align:center;font-weight:700;color:var(--pen);line-height:1.3}
+.gap.ok{border-color:var(--ok)}
+mark{background:var(--hl);color:#152238;padding:0 3px;border-radius:3px}
+.err{color:var(--red);text-decoration:line-through}
+.msg{white-space:pre-wrap;background:color-mix(in srgb,var(--pen) 9%,var(--paper));border-radius:10px;padding:12px 14px;margin-top:10px}
+.show{font-size:20px;font-weight:700;background:var(--hl);color:#152238;border-radius:10px;padding:12px 14px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.src{font-size:14px;color:var(--soft);margin:0}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.links a{display:block;padding:10px 12px;border:2px solid var(--line);border-radius:10px;text-decoration:none;min-height:44px}
+.links a span{display:block;font-size:14px;color:var(--soft)}
+@media(max-width:600px){.links{grid-template-columns:minmax(0,1fr)}}
+.topics{columns:2 260px;padding-left:20px;margin:6px 0 0}.topics li{break-inside:avoid;margin-bottom:6px}
+.prevhead{border-radius:20px;box-shadow:0 10px 34px -12px var(--sh);padding:22px;color:#fff;background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 50%),var(--col);margin-bottom:22px}
+.prevhead h1{margin:0}.prevhead p{margin:6px 0 0;max-width:62ch}
+
+.task.g{font-size:clamp(24px,5.6vw,40px);white-space:normal}
+.num.wide{width:7.5em}
+.frac{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle;line-height:1.1}.frac>i{display:block;align-self:stretch;height:3px;background:currentColor;border-radius:2px}.frac .num{width:2.3em}
+.sent{font-size:clamp(19px,3.4vw,24px);text-align:center;margin:8px auto 16px;line-height:1.5;max-width:40ch}
+.paper .why{text-align:center;font-size:16px;color:var(--ink);background:var(--paper);border-radius:8px;padding:6px 10px;max-width:60ch;margin:10px auto 0}
+.paper .opts{max-width:760px;margin:0 auto}
+
+/* 3D-Buttons: Glas mit Lichtkante oben, Kante unten, Eindrücken beim Klick */
+:root{--edge:light-dark(rgba(30,100,170,.38),rgba(0,0,0,.55));--edge2:light-dark(#165f9e,#2f86c8)}
+.btn,.nbtn,.chip,.opt,.pill,.themebtn,.tile{position:relative;transition:transform .12s ease,box-shadow .12s ease,background-color .2s}
+.nbtn,.chip,.opt,.pill,.themebtn,.btn.ghost{background-image:linear-gradient(180deg,light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16)) 0%,light-dark(rgba(255,255,255,.35),rgba(255,255,255,.03)) 55%,light-dark(rgba(190,225,255,.45),rgba(0,0,0,.12)) 100%);
+  box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.25)),inset 0 -2px 3px light-dark(rgba(60,130,200,.18),rgba(0,0,0,.3)),0 4px 0 var(--edge),0 8px 16px -6px var(--sh)}
+.btn:not(.ghost),.chip[aria-pressed=true],.pill[aria-current=page]{background-image:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.08) 50%,rgba(0,0,0,.1) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.18),0 4px 0 var(--edge2),0 9px 18px -6px var(--sh)}
+.pill[aria-current=page]{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 light-dark(#06121f,#9fb8d4),0 9px 18px -6px var(--sh)}
+.tile{box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.2)),0 5px 0 var(--edge),0 12px 24px -10px var(--sh);background-image:linear-gradient(180deg,light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08)),transparent 60%)}
+.tile .ic{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.2)}
+:is(.btn,.nbtn,.chip,.opt,.pill,.themebtn,.tile):hover:not(:disabled){transform:translateY(-1px)}
+:is(.btn,.nbtn,.chip,.opt,.pill,.themebtn):active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.18),0 1px 0 var(--edge),0 3px 8px -4px var(--sh)}
+.tile:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 var(--edge),0 4px 10px -6px var(--sh)}
+.opt:disabled{transform:none}
+.opt.ok{background-color:color-mix(in srgb,var(--ok) 22%,var(--paper))}.opt.bad{background-color:color-mix(in srgb,var(--red) 18%,var(--paper))}
+.actions,.row,.seg,.navbtns,.opts{padding-bottom:4px}
+body:not(.has-ai) .ai-only{display:none!important}body.has-ai .no-ai{display:none!important}body:not(.has-speech) .sp-only{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="pills" id="pills" aria-label="Klassen"></nav>
+  <button type="button" class="themebtn" id="setBtn" aria-label="Einstellungen und Infos" title="Einstellungen und Infos" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.3 7.3 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.8a.5.5 0 0 0 .1.6L4.6 11a7.7 7.7 0 0 0 0 2l-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.3.4.5.4h3.8c.2 0 .5-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6L19.4 13zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+</header>
+<div class="setwrap" id="setWrap" hidden>
+  <section class="setpanel" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="sethead"><h2 id="setTitle">Einstellungen</h2><button type="button" class="themebtn" id="setClose" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <h3>Hell oder dunkel</h3>
+    <div class="seg"><button type="button" class="btn ghost" data-theme="light" id="thLight"></button><button type="button" class="btn ghost" data-theme="dark" id="thDark"></button></div>
+    <h3>Töne und Animationen</h3>
+    <div class="seg"><button type="button" class="btn ghost" id="sndB"></button><button type="button" class="btn ghost" id="animB"></button></div>
+    <h3>Profil und Eltern</h3>
+    <div class="seg"><a class="btn ghost" href="#wer" id="toWho">Profil wechseln</a><a class="btn ghost" href="#eltern" id="toPar">Elternbereich</a></div>
+    <h3>Für Eltern</h3>
+    <p>Das Lernheft ist zum selbstständigen Üben für Kinder der Klassen 4 bis 7 gedacht. Ihr Kind wählt seine Klasse und dann ein Fach. Jede Übungsrunde hat wenige Aufgaben, direkte Rückmeldung und eine kurze Erklärung, wenn etwas falsch war. Ein Balken zeigt, wie viel schon richtig ist. Falsch gelöste Aufgaben kommen in späteren Runden automatisch noch einmal dran.</p>
+    <p>Jedes Kind bekommt ein eigenes Profil mit Tier-Avatar. Ein Tagesziel, eine Lernserie und Abzeichen sorgen für Motivation. Im Elternbereich (mit PIN geschützt) sehen Sie den Fortschritt jedes Kindes, stellen das Tagesziel ein und können Profile verwalten.</p>
+    <p>Klasse 4 orientiert sich am Grundschul-Lehrplan (Zahlenraum bis 1000), die Klassen 5 bis 7 am Kernlehrplan Gymnasium NRW (G9) für Mathe, Deutsch und Englisch. Neue Lesetexte können nur Eltern (mit PIN) einfügen. Dafür wird kurz Internet gebraucht, alles andere läuft offline.</p>
+    <p>Es gibt kein Konto, keine Werbung und keine Weitergabe von Daten. Der Übungsstand wird nur in diesem Browser auf diesem Gerät gespeichert.</p>
+  </section>
+</div>
+<main id="app"><p>Lernheft wird geladen …</p></main>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const fmt=n=>{const s=String(n);return s.length>4?s.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):s};
+const PRAISE=['Super!','Richtig!','Klasse!','Genau!','Prima!','Stark!'];
+
+/* ---------- speichern (nur in diesem Browser) ---------- */
+/* Geräte-Einstellungen und Profile; jedes Kind hat einen eigenen Speicher */
+let dev={profiles:[],cur:null,pin:null,sound:true,anim:true};
+try{const d=JSON.parse(localStorage.getItem('lernheft-dev')||'null');if(d)dev=Object.assign(dev,d)}catch(e){}
+const saveDev=()=>{try{localStorage.setItem('lernheft-dev',JSON.stringify(dev))}catch(e){}};
+const pkey=id=>id==='p1'?'lernheft-v1':'lernheft-p-'+id;
+const blank=()=>({stats:{},texts:[],pref:{},days:{},redo:{},perfect:0,fixed:0,badges:[],goal:20});
+const readStore=id=>{let o=blank();try{const x=JSON.parse(localStorage.getItem(pkey(id))||'null');if(x)o=Object.assign(o,x)}catch(e){}return o};
+let store=blank();
+const loadStore=()=>{store=dev.cur&&dev.profiles.some(p=>p.id===dev.cur)?readStore(dev.cur):blank();if(!dev.profiles.some(p=>p.id===dev.cur))dev.cur=null};
+loadStore();
+const save=()=>{if(!dev.cur)return;try{localStorage.setItem(pkey(dev.cur),JSON.stringify(store))}catch(e){}};
+const curProfile=()=>dev.profiles.find(p=>p.id===dev.cur)||{name:'',av:'🙂'};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+const stat=(id,ok)=>{const s=store.stats[id]||(store.stats[id]={r:0,t:0});s.t++;if(ok)s.r++;const t=today(),d=store.days[t]||(store.days[t]={t:0,r:0});d.t++;if(ok)d.r++;save();(ok?SND.ok:SND.no)();afterStat()};
+const pref=(k,d)=>store.pref[k]??d;
+const setPref=(k,v)=>{store.pref[k]=v;save()};
+
+/* ---------- KI & Vorlesen ---------- */
+let sample=null,tts=null;
+if('speechSynthesis' in window)document.body.classList.add('has-speech');
+if(window.claude&&claude.use){
+  claude.use('sample').then(s=>{if(s){sample=s;document.body.classList.add('has-ai')}}).catch(()=>{});
+  claude.use('tts').then(t=>{if(t){tts=t;document.body.classList.add('has-speech')}}).catch(()=>{});
+}
+function browserSpeak(text,rate,lang='de'){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-GB':'de-DE';u.rate=rate;u.onend=res;u.onerror=res;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){res()}})}
+function speak(text,rate=.85,lang='de'){
+  if(tts)return tts.speak(text,{rate,language:lang}).catch(e=>{if(e&&(e.code==='not_granted'||e.code==='unavailable')){tts=null;return browserSpeak(text,rate,lang)}});
+  return browserSpeak(text,rate,lang);
+}
+function stopSpeak(){try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- Rechtschreibregeln ---------- */
+const R={gross:'Nomen (Namenwörter) schreibt man groß.',ie:'Langes i schreibt man meistens ie.',ss:'Nach kurzem Vokal schreibt man ss.',sz:'Nach langem Vokal oder nach au, ei, eu schreibt man ß.',doppel:'Nach kurzem Vokal folgt oft ein doppelter Mitlaut.',ck:'Nach kurzem Vokal schreibt man ck statt kk.',tz:'Nach kurzem Vokal schreibt man tz statt zz.',ae:'ä kommt von a: Suche ein verwandtes Wort mit a.',aeu:'äu kommt von au: Suche ein verwandtes Wort mit au.',dass:'„dass“ verbindet zwei Sätze. Kannst du „dieses“ oder „welches“ einsetzen, schreibst du „das“.',h:'Das Dehnungs-h zeigt einen langen Vokal. Dieses Wort musst du dir merken.',ig:'Verlängere das Wort (gleichzeitige), dann hörst du das g am Ende.',d:'Verlängere das Wort, dann hörst du, ob es d oder t ist.',pf:'Sprich deutlich: Am Anfang steht pf.',wieder:'wieder (= noch einmal) schreibt man mit ie, wider (= gegen) ohne e.',ei:'Den Laut „ai“ schreibt man meistens ei.'};
+
+/* ---------- Lesetexte Klasse 4 (eigene Texte) ---------- */
+const TEXTS=[
+{id:'igel',title:'Der Igel macht Winterschlaf',type:'Sachtext',text:`Im Herbst sieht man Igel oft auch tagsüber durch den Garten laufen. Sie haben es eilig, denn sie müssen sich ein dickes Fettpolster anfressen. Igel fressen am liebsten Käfer, Würmer, Schnecken und Raupen. Obst und Milch sind dagegen nicht gut für sie.
+
+Wenn es draußen kälter wird und die Tiere kaum noch Futter finden, suchen sie sich ein geschütztes Versteck. Das kann ein Laubhaufen, eine Hecke oder ein Holzstapel sein. Dort bauen sie sich ein Nest aus trockenen Blättern und Gras.
+
+Im Winterschlaf schlägt das Herz des Igels nur noch sehr langsam. Statt etwa 200 Mal schlägt es nur noch fünf bis zehn Mal in der Minute. Auch seine Körpertemperatur sinkt stark. So verbraucht der Igel nur wenig Energie und kann von seinem Fettpolster leben.
+
+Erst im Frühling, wenn es wärmer wird, wacht der Igel wieder auf. Er ist dann sehr dünn und hungrig. Deshalb ist es wichtig, dass Gärten nicht zu ordentlich aufgeräumt werden. Ein Laubhaufen in der Ecke kann einem Igel das Leben retten.`,
+mc:[{q:'Warum laufen Igel im Herbst auch tagsüber herum?',o:['Sie fressen sich ein Fettpolster an.','Sie suchen einen Partner.','Sie spielen gern im Laub.','Sie wandern in den Süden.'],k:'V'},
+{q:'Was fressen Igel am liebsten?',o:['Käfer, Würmer, Schnecken und Raupen','Obst und Milch','Gras und Blätter','Nüsse und Körner'],k:'V'},
+{q:'Was passiert mit dem Herz im Winterschlaf?',o:['Es schlägt viel langsamer.','Es schlägt schneller.','Es schlägt genauso wie im Sommer.','Es hört ganz auf zu schlagen.'],k:'V'},
+{q:'Um welche Textsorte handelt es sich?',o:['Sachtext','Märchen','Gedicht','Brief'],k:'A'},
+{q:'Was will der letzte Absatz bei den Lesern erreichen?',o:['Dass sie Igeln im Garten helfen.','Dass sie Igel als Haustier halten.','Dass sie ihren Garten ordentlicher machen.','Dass sie im Winter drinnen bleiben.'],k:'A'}],
+opens:[{q:'Erkläre mit eigenen Worten, warum der Igel im Winterschlaf nicht verhungert.',m:'Der Igel hat sich im Herbst ein Fettpolster angefressen. Im Winterschlaf schlägt sein Herz langsam und sein Körper ist kühler. So braucht er wenig Energie und lebt von seinem Fett.'}],
+sp:[['draußen','drausen','sz'],['Winterschlaf','winterschlaf','gross'],['Versteck','Verstek','ck'],['trockenen','trokenen','ck'],['schlägt','schlegt','ae'],['Futter','Futer','doppel'],['Blättern','Blettern','ae'],['dass','das','dass'],['wieder','wider','wieder']],
+dict:['Im Herbst sieht man Igel oft auch tagsüber durch den Garten laufen.','Erst im Frühling, wenn es wärmer wird, wacht der Igel wieder auf.']},
+
+{id:'brotdose',title:'Die verschwundene Brotdose',type:'Erzählung',text:`Als Mia am Montag in die Pause gehen wollte, war ihre Brotdose verschwunden. Sie suchte in ihrem Ranzen, unter dem Tisch und sogar im Papierkorb. Nichts. Dabei hatte Papa ihr heute extra ein Käsebrot mit Gurke eingepackt.
+
+„Vielleicht hat sie jemand genommen“, flüsterte ihr Freund Jonas. Mia schaute misstrauisch zu Leon, der in der letzten Reihe saß und gerade in einen Apfel biss. Leon machte doch ständig Unsinn.
+
+Mia ging mit klopfendem Herzen zu ihm. „Hast du meine Brotdose?“, fragte sie leise. Leon schüttelte erstaunt den Kopf. „Nein, aber ich helfe dir suchen.“
+
+Zu dritt liefen sie den Flur entlang. Plötzlich rief Leon: „Da ist sie!“ Die blaue Dose lag auf der Fensterbank vor dem Musikraum. Jetzt fiel es Mia wieder ein: Sie hatte die Dose dort abgestellt, als sie in der ersten Stunde ihre Flöte ausgepackt hatte.
+
+Mia wurde rot. „Tut mir leid, dass ich dich verdächtigt habe“, sagte sie zu Leon. Er grinste nur. „Schon gut. Aber ein Stück Gurke bekomme ich!“ Von diesem Tag an saßen die drei in der Pause immer zusammen.`,
+mc:[{q:'Wo war die Brotdose?',o:['Auf der Fensterbank vor dem Musikraum','Im Papierkorb','In Leons Ranzen','Unter Mias Tisch'],k:'V'},
+{q:'Warum verdächtigt Mia ausgerechnet Leon?',o:['Weil er ständig Unsinn macht.','Weil er die Dose in der Hand hält.','Weil Jonas ihn gesehen hat.','Weil er Käse mag.'],k:'V'},
+{q:'Wie fühlt sich Mia, als sie zu Leon geht?',o:['aufgeregt und unsicher','gelangweilt','fröhlich und entspannt','müde'],k:'A'},
+{q:'Woran erkennst du im Text, dass jemand spricht?',o:['An den Anführungszeichen','An fett gedruckten Wörtern','An Klammern','An Zahlen am Satzanfang'],k:'A'},
+{q:'Was ist die Botschaft der Geschichte?',o:['Man soll niemanden vorschnell verdächtigen.','Man soll Brotdosen nie abstellen.','Gurken sind gesund.','In der Pause bleibt man besser allein.'],k:'A'}],
+opens:[{q:'Wie verändert sich die Beziehung zwischen Mia und Leon? Begründe mit dem Text.',m:'Am Anfang misstraut Mia Leon, weil er oft Unsinn macht. Dann hilft Leon ihr beim Suchen und findet die Dose. Mia entschuldigt sich, und am Ende sind sie Freunde und sitzen in der Pause zusammen.'}],
+sp:[['verschwunden','verschwunten','d'],['flüsterte','flüßterte','ss'],['misstrauisch','mistrauisch','doppel'],['ständig','stendig','ae'],['schüttelte','schütelte','doppel'],['Plötzlich','Plözlich','tz'],['Fensterbank','fensterbank','gross'],['dass','das','dass']],
+dict:['Zu dritt liefen sie den Flur entlang.','Die blaue Dose lag auf der Fensterbank vor dem Musikraum.']},
+
+{id:'elster',title:'Die Elster und der Maulwurf',type:'Fabel',text:`Eine Elster saß auf einem hohen Ast und betrachtete stolz ihre glänzenden Federn. Unter ihr schob ein Maulwurf gerade einen kleinen Erdhügel aus dem Boden.
+
+„Wie hässlich du bist!“, rief die Elster hinunter. „Du bist grau, schmutzig und kannst nicht einmal richtig sehen. Ich dagegen glänze in der Sonne und fliege, wohin ich will.“
+
+Der Maulwurf antwortete ruhig: „Das stimmt. Aber ich finde mit meiner Nase jeden Wurm, und unter der Erde bin ich sicher.“
+
+Die Elster lachte laut und hörte nicht auf, mit ihren Federn anzugeben. Sie bemerkte nicht, dass sich ein Habicht näherte. Erst im letzten Augenblick sah sie den Schatten über sich. Sie flatterte in Panik davon und verlor dabei drei ihrer schönsten Federn.
+
+Der Maulwurf war längst in seinem Gang verschwunden. Als die Elster am Abend zitternd zurückkam, lagen ihre Federn neben dem Erdhügel im Gras.
+
+Wer nur auf sein Aussehen achtet, übersieht leicht die Gefahr.`,
+mc:[{q:'Womit gibt die Elster an?',o:['Mit ihren glänzenden Federn','Mit ihrem schönen Gesang','Mit ihrem großen Nest','Mit ihrer guten Nase'],k:'V'},
+{q:'Was kann der Maulwurf besonders gut?',o:['Mit der Nase Würmer finden','Weit fliegen','Gut sehen','Laut singen'],k:'V'},
+{q:'Warum bemerkt die Elster den Habicht so spät?',o:['Sie ist nur mit sich selbst beschäftigt.','Es ist schon dunkel.','Der Maulwurf lenkt sie ab.','Sie schläft auf dem Ast.'],k:'V'},
+{q:'Woran erkennst du, dass dieser Text eine Fabel ist?',o:['Tiere sprechen und am Ende steht eine Lehre.','Es kommt eine Prinzessin vor.','Der Text reimt sich.','Er enthält viele Zahlen und Fakten.'],k:'A'},
+{q:'Welche Eigenschaft passt am besten zur Elster?',o:['eingebildet','bescheiden','hilfsbereit','schüchtern'],k:'A'}],
+opens:[{q:'Schreibe die Lehre der Fabel mit eigenen Worten auf und nenne ein Beispiel aus deinem Alltag.',m:'Wer nur daran denkt, wie toll er aussieht, passt nicht auf, was um ihn herum passiert. Beispiel: Wer beim Laufen nur aufs Handy schaut, sieht ein Auto vielleicht zu spät.'}],
+sp:[['hässlich','häslich','ss'],['glänze','glenze','ae'],['schmutzig','schmuzig','tz'],['Augenblick','augenblick','gross'],['näherte','neherte','h'],['Gefahr','Gefar','h'],['dass','das','dass'],['ruhig','ruhich','ig']],
+dict:['Der Maulwurf antwortete ruhig.','Wer nur auf sein Aussehen achtet, übersieht leicht die Gefahr.']},
+
+{id:'regenbogen',title:'Wie ein Regenbogen entsteht',type:'Sachtext',text:`Ein Regenbogen ist eines der schönsten Naturschauspiele. Damit er entstehen kann, braucht man zwei Dinge gleichzeitig: Sonnenschein und Regentropfen.
+
+Das Sonnenlicht sieht für uns weiß aus. In Wirklichkeit steckt in ihm aber eine Mischung aus vielen Farben. Wenn ein Lichtstrahl in einen Regentropfen fällt, wird er abgelenkt und in seine Farben zerlegt. Im Tropfen wird das Licht gespiegelt und kommt wieder heraus. Weil jede Farbe ein wenig anders abgelenkt wird, sehen wir die Farben nebeneinander: Rot, Orange, Gelb, Grün, Blau und Violett.
+
+Einen Regenbogen kann man nur sehen, wenn man die Sonne im Rücken hat und vor einem der Regen fällt. Am häufigsten zeigt er sich deshalb am Morgen oder am späten Nachmittag, wenn die Sonne tief steht.
+
+Manchmal sieht man sogar zwei Regenbögen übereinander. Beim zweiten Bogen ist die Reihenfolge der Farben genau umgekehrt.
+
+Du kannst auch selbst einen Regenbogen machen: Stell dich an einem sonnigen Tag mit dem Rücken zur Sonne und sprühe mit einem Gartenschlauch feines Wasser in die Luft.`,
+mc:[{q:'Was braucht man für einen Regenbogen?',o:['Sonnenschein und Regentropfen','Wind und Wolken','Schnee und Sonne','Dunkelheit und Regen'],k:'V'},
+{q:'Wo muss die Sonne stehen, damit du den Regenbogen siehst?',o:['In deinem Rücken','Genau vor dir','Direkt über dir','Sie muss untergegangen sein.'],k:'V'},
+{q:'Was ist beim zweiten Regenbogen anders?',o:['Die Farben sind umgekehrt angeordnet.','Er hat nur drei Farben.','Er ist viel heller.','Er ist ganz weiß.'],k:'V'},
+{q:'Wozu dient der letzte Absatz?',o:['Er erklärt einen Versuch zum Nachmachen.','Er erzählt eine Geschichte.','Er warnt vor Gefahren.','Er stellt eine Rätselfrage.'],k:'A'},
+{q:'Woran merkst du, dass dies ein Sachtext ist?',o:['Er erklärt Tatsachen aus der Natur.','Tiere sprechen miteinander.','Jede Zeile reimt sich.','Es gibt viel wörtliche Rede.'],k:'A'}],
+opens:[{q:'Erkläre einem jüngeren Kind in zwei bis drei Sätzen, wie ein Regenbogen entsteht.',m:'Im weißen Sonnenlicht stecken viele Farben. Wenn die Sonne in Regentropfen scheint, wird das Licht in seine Farben zerlegt. Deshalb siehst du einen bunten Bogen, wenn die Sonne hinter dir ist und vor dir Regen fällt.'}],
+sp:[['gleichzeitig','gleichzeitich','ig'],['weiß','weis','sz'],['Wirklichkeit','wirklichkeit','gross'],['fällt','felt','ae'],['häufigsten','heufigsten','aeu'],['Rücken','Rüken','ck'],['Reihenfolge','Reienfolge','h'],['sprühe','sprüe','h']],
+dict:['Das Sonnenlicht sieht für uns weiß aus.','Manchmal sieht man sogar zwei Regenbögen übereinander.']},
+
+{id:'herbstwind',title:'Der Herbstwind',type:'Gedicht',text:`Der Wind fegt durch die Gassen,
+er pfeift und heult und braust,
+er lässt die Blätter tanzen
+und hat den Baum zerzaust.
+
+Er klopft an alle Fenster
+und rüttelt an der Tür,
+dann flüstert er ganz leise:
+„Jetzt ruhe ich mich hier.“
+
+Am Morgen liegt der Garten
+ganz still im Sonnenlicht,
+die Blätter bunt verstreut –
+den Wind, den sieht man nicht.`,
+mc:[{q:'Wie viele Strophen hat das Gedicht?',o:['3','2','4','12'],k:'V'},
+{q:'Was macht der Wind mit den Blättern?',o:['Er lässt sie tanzen.','Er färbt sie rot.','Er sammelt sie ein.','Er versteckt sie.'],k:'V'},
+{q:'Welche Wörter reimen sich?',o:['braust – zerzaust','Gassen – tanzen','Fenster – leise','Garten – verstreut'],k:'A'},
+{q:'Der Wind „klopft“ und „flüstert“ wie ein Mensch. Wie nennt man das?',o:['Vermenschlichung (Personifikation)','Vergleich','Aufzählung','Überschrift'],k:'A'},
+{q:'Welche Stimmung hat die letzte Strophe?',o:['ruhig und friedlich','wild und laut','traurig','gefährlich'],k:'A'}],
+opens:[{q:'Welche Geräusche und Bewegungen macht der Wind? Schreibe alle Tunwörter (Verben) heraus.',m:'fegt, pfeift, heult, braust, lässt tanzen, zerzaust, klopft, rüttelt, flüstert, ruhe (mich aus)'}],
+sp:[['lässt','läst','ss'],['Blätter','Bletter','ae'],['pfeift','feift','pf'],['rüttelt','rütelt','doppel'],['flüstert','flüßtert','ss'],['Sonnenlicht','Sonenlicht','doppel'],['Fenster','fenster','gross']],
+dict:['Er klopft an alle Fenster und rüttelt an der Tür.','Den Wind, den sieht man nicht.']}
+];
+
+/* ---------- Helfer ---------- */
+const STAR=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="${f?'#f5b400':'none'}" stroke="${f?'#d79a00':'currentColor'}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+const IC_HOME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',IC_BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function navBar(parent){return `<nav class="navbtns" aria-label="Navigation">${parent?`<a class="nbtn" href="${parent[0]}" aria-label="${esc(parent[1])}">${IC_BACK}<span class="lg">${esc(parent[1])}</span><span class="sh">${esc(parent[2]||parent[1])}</span></a>`:''}<a class="nbtn home" href="#start" aria-label="Alle Klassen">${IC_HOME}<span class="lg">Alle Klassen</span><span class="sh">Alle Klassen</span></a></nav>`}
+function crumbs(kicker,k=4,parent){return navBar(parent||['#k'+k,'Zurück zu Klasse '+k,'Klasse '+k])}
+function seg(id,label,opts,cur){return `<div><span class="t">${label}</span><div class="seg" data-seg="${id}">${opts.map(([v,t])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join('')}</div></div>`}
+function bindSeg(id,fn){const s=$(`[data-seg="${id}"]`);s.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip',s).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));fn(b.dataset.v)}}
+function mark(el,ok){el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad')}
+function pct(id){const s=store.stats[id];return s&&s.t?s:null}
+
+/* ---------- Töne & Animationen ---------- */
+let AC=null;
+function tone(seq){if(!dev.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();let t=AC.currentTime+.01;
+  for(const [f,d,v] of seq){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.1,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03);t+=d*.65}}catch(e){}}
+const SND={ok:()=>tone([[660,.11],[990,.2]]),no:()=>tone([[247,.22,.06],[208,.28,.05]]),win:()=>tone([[523,.12],[659,.12],[784,.12],[1047,.34]])};
+const motionOK=()=>dev.anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function celebrate(){if(!motionOK())return;const box=document.createElement('div');box.className='confetti';box.setAttribute('aria-hidden','true');
+  const C=['#2a8ce0','#d8332a','#15925a','#e3a000','#7cc6ff','#ff7d73'];
+  for(let i=0;i<34;i++){const e=document.createElement('i');e.style.cssText=`left:${rnd(5,95)}%;background:${pick(C)};--dx:${rnd(-80,80)}px;--r:${rnd(180,720)}deg;animation-delay:${rnd(0,250)}ms;width:${rnd(6,11)}px;height:${rnd(9,15)}px`;box.appendChild(e)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),2200)}
+function toast(ic,txt){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=`<span class="tic">${ic}</span><span>${esc(txt)}</span>`;document.body.appendChild(t);requestAnimationFrame(()=>t.classList.add('in'));setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),400)},2800)}
+
+/* ---------- Auswertung, Serie, Abzeichen ---------- */
+const K4N={'k4-kopf':'Kopfrechnen','k4-schriftlich':'Schriftlich rechnen','k4-strahl':'Zahlenstrahl','k4-nachbar':'Nachbarzahlen'};
+function idInfo(id,st=store){if(K4N[id])return{k:4,f:'Mathe',n:K4N[id]};const m=id.match(/^k(\d)-(.+)$/);if(!m)return{k:0,f:'',n:id};const k=+m[1],sub=m[2];
+  if(sub.startsWith('text-')){const T=TEXTS.concat(st.texts||[]).find(t=>t.id===sub.slice(5));return{k,f:T&&T.lang==='en'?'Englisch':'Deutsch',n:T?'Text: '+T.title:'Lesetext'}}
+  const M=MODS[sub];return M?{k,f:M.en?'Englisch':M.de?'Deutsch':'Mathe',n:M.t}:{k,f:'',n:sub}}
+const dayDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+function streak(st=store){const g=st.goal||20,d=new Date();if(!((st.days[dkey(d)]||{}).t>=g))d.setDate(d.getDate()-1);let n=0;while(((st.days[dkey(d)]||{}).t||0)>=g){n++;d.setDate(d.getDate()-1)}return n}
+function summ(st=store){const s={tot:0,ok:0,f:{Mathe:0,Deutsch:0,Englisch:0},fa:{Mathe:0,Deutsch:0,Englisch:0},perfect:st.perfect||0,fixed:st.fixed||0,goals:0,best:0};
+  for(const [id,x] of Object.entries(st.stats)){s.tot+=x.t;s.ok+=x.r;const f=idInfo(id,st).f;if(f in s.f){s.f[f]+=x.r;s.fa[f]+=x.t}}
+  const g=st.goal||20;let run=0,prev=null;for(const d of Object.keys(st.days).sort()){if(st.days[d].t<g)continue;s.goals++;run=prev&&dayDiff(prev,d)===1?run+1:1;prev=d;if(run>s.best)s.best=run}
+  return s}
+const BADGES=[
+ ['start','🌱','Erste Schritte','Die erste Aufgabe gelöst',s=>s.tot>=1],
+ ['t50','✏️','Fleißig','50 Aufgaben geübt',s=>s.tot>=50],
+ ['t200','📚','Viel geübt','200 Aufgaben geübt',s=>s.tot>=200],
+ ['t500','🏅','Profi','500 Aufgaben geübt',s=>s.tot>=500],
+ ['t1000','🏆','Meister','1000 Aufgaben geübt',s=>s.tot>=1000],
+ ['goal','🎯','Tagesziel','Zum ersten Mal das Tagesziel geschafft',s=>s.goals>=1],
+ ['goal10','📅','Dranbleiber','An 10 Tagen das Tagesziel geschafft',s=>s.goals>=10],
+ ['s3','🔥','3 Tage am Stück','3 Tage hintereinander das Tagesziel',s=>s.best>=3],
+ ['s7','⚡','Eine ganze Woche','7 Tage hintereinander das Tagesziel',s=>s.best>=7],
+ ['s30','🌟','Ein ganzer Monat','30 Tage hintereinander das Tagesziel',s=>s.best>=30],
+ ['perfect','💯','Perfekte Runde','Eine Runde ohne Fehler',s=>s.perfect>=1],
+ ['perfect10','👑','Fehlerlos-König','10 Runden ohne Fehler',s=>s.perfect>=10],
+ ['math','🧮','Rechenkünstler','100 Mathe-Aufgaben richtig',s=>s.f.Mathe>=100],
+ ['de','📖','Wortprofi','100 Deutsch-Aufgaben richtig',s=>s.f.Deutsch>=100],
+ ['en','💬','English Star','100 Englisch-Aufgaben richtig',s=>s.f.Englisch>=100],
+ ['fix','🔁','Fehlerjäger','20 alte Fehler verbessert',s=>s.fixed>=20],
+ ['all','🎒','Entdecker','In jedem Fach geübt',s=>s.fa.Mathe>0&&s.fa.Deutsch>0&&s.fa.Englisch>0]];
+function afterStat(){const d=store.days[today()];if(d&&d.t===(store.goal||20)){setTimeout(()=>{toast('🎯','Tagesziel geschafft!');celebrate();SND.win()},500)}checkBadges()}
+function checkBadges(){const s=summ(),got=new Set(store.badges||[]),neu=BADGES.filter(b=>!got.has(b[0])&&b[4](s));if(!neu.length)return;store.badges=[...got,...neu.map(b=>b[0])];save();
+  setTimeout(()=>{if(neu.length>2)toast('🏅',neu.length+' neue Abzeichen!');else neu.forEach((b,i)=>setTimeout(()=>toast(b[1],'Neues Abzeichen: '+b[2]),i*1500));celebrate()},900)}
+/* Fehler merken: nur Aufgaben, die sich sauber speichern lassen */
+const pure=o=>{if(o===null||typeof o==='string'||typeof o==='boolean')return true;if(typeof o==='number')return Number.isFinite(o);if(Array.isArray(o))return o.every(x=>x!==undefined&&pure(x));if(typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype)return Object.values(o).every(x=>x===undefined||pure(x));return false};
+const redoList=id=>(store.redo||(store.redo={}))[id]||(store.redo[id]=[]);
+const redoCount=st=>Object.values(st.redo||{}).reduce((a,x)=>a+x.length,0);
+function digitsOnly(root){root.addEventListener('input',e=>{const t=e.target;if(t.matches('input[inputmode=numeric]')){t.value=t.value.replace(/\D/g,'');t.classList.remove('ok','bad')}})}
+
+/* Eine Runde mit 10 Aufgaben */
+function runRound(ex,id,gen,render,len=10){
+  const res=[];let i=0,rq=[],rqi=0,nRedo=0;
+  const plan=()=>{rq=redoList(id).slice(0,3);rqi=0;nRedo=0};plan();
+  const dots=()=>Array.from({length:len},(_,k)=>`<i class="${k<res.length?(res[k]?'r':'w'):k===i?'now':''}"></i>`).join('');
+  function next(){
+    if(i>=len)return summary();
+    let task,snap=null,isRedo=false;
+    if(rqi<rq.length&&i%3===1){snap=rq[rqi++];try{task=JSON.parse(snap);isRedo=true;nRedo++}catch(e){task=null}}
+    if(!task){task=gen();try{snap=pure(task)?JSON.stringify(task):null}catch(e){snap=null}}
+    ex.innerHTML=`<div class="dots" aria-label="Aufgabe ${i+1} von ${len}">${dots()}</div>${isRedo?'<div class="rep">🔁 Diese Aufgabe war beim letzten Mal falsch. Neuer Versuch!</div>':''}<div class="body"></div><div class="fb" aria-live="polite"></div><div class="actions"><button type="button" class="btn chk">Prüfen</button><button type="button" class="btn ghost sol">Lösung zeigen</button><button type="button" class="btn nxt" hidden>Weiter</button></div>`;
+    const body=$('.body',ex),fb=$('.fb',ex),chk=$('.chk',ex),sol=$('.sol',ex),nxt=$('.nxt',ex);
+    const api=render(body,task);let done=false,tried=false;
+    const fin=ok=>{done=true;res.push(ok);
+      if(snap){const L=redoList(id),at=L.indexOf(snap);if(isRedo){if(at>=0)L.splice(at,1);if(ok)store.fixed=(store.fixed||0)+1;else L.push(snap)}else if(!ok&&at<0){L.push(snap);if(L.length>15)L.shift()}}
+      stat(id,ok);if(ok&&motionOK()){fb.classList.remove('pop');void fb.offsetWidth}if(!ok)api.show();if(api.after)api.after();fb.className='fb '+(ok?'good'+(motionOK()?' pop':''):'no');fb.textContent=ok?pick(PRAISE):'Hier siehst du die richtige Lösung.';chk.hidden=sol.hidden=true;nxt.hidden=false;$('.dots',ex).innerHTML=dots();nxt.focus()};
+    chk.onclick=()=>{if(done)return;const ok=api.check();if(ok===null){fb.className='fb no';fb.textContent=api.empty||'Bitte erst alles ausfüllen.';return}
+      if(!ok&&!tried&&!api.noRetry){tried=true;fb.className='fb no';fb.textContent=api.msg||'Noch nicht ganz. Schau noch einmal genau hin!';return}fin(ok)};
+    if(api.auto)chk.hidden=true;
+    sol.onclick=()=>{if(!done)fin(false)};
+    nxt.onclick=()=>{i++;next()};
+    ex.onkeydown=e=>{if(e.key==='Enter'&&!e.target.matches('textarea,button')){e.preventDefault();done?nxt.click():chk.click()}};
+    const f=$('input:not(.cy)',body);if(f)f.focus({preventScroll:true});
+  }
+  function summary(){
+    const r=res.filter(Boolean).length,st=r>=9?3:r>=7?2:r>=5?1:0;
+    if(r===len&&len>=5){store.perfect=(store.perfect||0)+1;save();checkBadges()}
+    if(st>=2)setTimeout(SND.win,250);if(st===3)celebrate();
+    ex.innerHTML=`<div class="sum"><div>${[0,1,2].map(k=>STAR(k<st)).join('')}</div><p class="big">${r} von ${len}</p>${nRedo?`<p class="note">${nRedo} ${nRedo===1?'alte Aufgabe':'alte Aufgaben'} zum Wiederholen waren dabei.</p>`:''}<p>${st===3?'Ausgezeichnet! Du kannst das richtig gut.':st===2?'Gut gemacht! Noch ein bisschen üben, dann sitzt es.':st===1?'Ein guter Anfang. Probier gleich noch eine Runde.':'Nicht aufgeben! Probier eine leichtere Stufe oder schau dir die Lösungen genau an.'}</p><div class="actions"><button type="button" class="btn again">Neue Runde</button><a class="btn ghost" href="#${location.hash.slice(1,3)||'k4'}" style="text-decoration:none;display:inline-flex;align-items:center">Zur Übersicht</a></div></div>`;
+    $('.again',ex).onclick=()=>{res.length=0;i=0;plan();next()};ex.onkeydown=null;
+  }
+  next();
+}
+
+/* ---------- Gymnasium Klassen 5–7 (Kernlehrplan NRW, G9) ---------- */
+TEXTS.push(
+{id:'karim',cls:5,title:'Der Neue',type:'Erzählung',text:`Am ersten Schultag nach den Herbstferien stand plötzlich ein fremder Junge vor unserer Klasse. Er trug einen viel zu großen Kapuzenpullover und hielt seinen Rucksack fest umklammert, als könnte ihn jemand wegreißen.
+
+„Das ist Karim“, sagte Frau Behrens. „Er ist mit seiner Familie aus Hamburg hergezogen.“ Karim nickte nur und starrte auf seine Schuhe. Der einzige freie Platz war neben mir.
+
+In der ersten Stunde sagte er kein einziges Wort. Ich schob ihm mein Mathebuch hin, weil er noch keins hatte. Er schob es zurück. Na toll, dachte ich, der ist ja freundlich.
+
+In der großen Pause stand Karim allein an der Mauer. Ein paar Jungs aus der Siebten machten sich über seinen Pulli lustig. Ich überlegte kurz. Dann ging ich hinüber und fragte laut: „Spielst du mit uns Fußball? Wir brauchen noch einen Torwart.“
+
+Karim sah mich überrascht an. „Ich bin aber nicht gut“, murmelte er. „Egal“, sagte ich. „Schlechter als Jonas kannst du gar nicht sein.“ Zum ersten Mal grinste er.
+
+Karim war nicht schlecht. Er war unglaublich. Er hielt drei Schüsse hintereinander, und sogar die Siebtklässler schauten zu. Nach der Pause setzte er sich neben mich und flüsterte: „Danke. Ich hatte heute Morgen richtig Angst.“
+
+Seitdem teilen wir uns nicht nur das Mathebuch, sondern auch die Pausenbrote.`,
+mc:[{q:'Woher kommt Karim?',o:['Aus Hamburg','Aus Berlin','Aus einer anderen Schule in der Stadt','Aus der siebten Klasse'],k:'V'},
+{q:'Warum schiebt der Erzähler Karim das Mathebuch hin?',o:['Weil Karim noch keins hat.','Weil er es selbst nicht braucht.','Weil die Lehrerin es verlangt.','Weil Karim danach fragt.'],k:'V'},
+{q:'Was passiert in der großen Pause?',o:['Ältere Schüler machen sich über Karim lustig.','Karim spielt allein Fußball.','Karim läuft nach Hause.','Frau Behrens schimpft mit Karim.'],k:'V'},
+{q:'Aus welcher Sicht wird erzählt?',o:['Ein Mitschüler erzählt als Ich-Erzähler.','Ein Er-Erzähler, der alles weiß.','Karim erzählt selbst.','Die Lehrerin erzählt.'],k:'A'},
+{q:'Warum ist Karim am Anfang so abweisend?',o:['Er hat Angst in der neuen Schule.','Er mag den Erzähler nicht.','Er ist müde.','Er will lieber allein sitzen.'],k:'A'},
+{q:'Wo liegt der Höhepunkt der Geschichte?',o:['Als Karim im Tor drei Schüsse hält.','Als Frau Behrens Karim vorstellt.','In der ersten Stunde.','Beim letzten Satz.'],k:'A'}],
+opens:[{q:'Wie verändert sich Karim im Laufe der Geschichte? Belege deine Antwort mit zwei Textstellen.',m:'Am Anfang ist Karim verschlossen und ängstlich: Er „starrte auf seine Schuhe“ und sagt kein Wort. Nach dem Fußballspiel taut er auf, er „grinste“ und bedankt sich. Am Ende sind er und der Erzähler Freunde.'}],
+sp:[['plötzlich','plözlich','tz'],['umklammert','umklamert','doppel'],['wegreißen','wegreisen','sz'],['Pause','pause','gross'],['überrascht','überascht','doppel'],['Schüsse','Schüße','ss'],['flüsterte','flüßterte','ss'],['Angst','angst','gross']],
+dict:['Karim nickte nur und starrte auf seine Schuhe.','Er hielt drei Schüsse hintereinander.']},
+
+{id:'sterntaler',cls:6,title:'Die Sterntaler',by:'Brüder Grimm (in heutiger Rechtschreibung)',type:'Märchen',text:`Es war einmal ein kleines Mädchen, dem war Vater und Mutter gestorben, und es war so arm, dass es kein Kämmerchen mehr hatte, darin zu wohnen, und kein Bettchen mehr, darin zu schlafen, und endlich gar nichts mehr als die Kleider auf dem Leib und ein Stückchen Brot in der Hand, das ihm ein mitleidiges Herz geschenkt hatte. Es war aber gut und fromm. Und weil es so von aller Welt verlassen war, ging es im Vertrauen auf den lieben Gott hinaus ins Feld.
+
+Da begegnete ihm ein armer Mann, der sprach: „Ach, gib mir etwas zu essen, ich bin so hungrig.“ Es reichte ihm das ganze Stückchen Brot und sagte: „Gott segne dir's“, und ging weiter.
+
+Da kam ein Kind, das jammerte und sprach: „Es friert mich so an meinem Kopfe, schenk mir etwas, womit ich ihn bedecken kann.“ Da tat es seine Mütze ab und gab sie ihm.
+
+Und als es noch eine Weile gegangen war, kam wieder ein Kind und hatte kein Leibchen an und fror: Da gab es ihm seins; und noch weiter, da bat eins um ein Röcklein, das gab es auch von sich hin.
+
+Endlich gelangte es in einen Wald, und es war schon dunkel geworden, da kam noch eins und bat um ein Hemdlein, und das fromme Mädchen dachte: „Es ist dunkle Nacht, da sieht dich niemand, du kannst wohl dein Hemd weggeben“, und zog das Hemd ab und gab es auch noch hin.
+
+Und wie es so stand und gar nichts mehr hatte, fielen auf einmal die Sterne vom Himmel, und waren lauter harte, blanke Taler; und ob es gleich sein Hemdlein weggegeben, so hatte es ein neues an, und das war vom allerfeinsten Linnen. Da sammelte es sich die Taler hinein und war reich für sein Lebtag.`,
+mc:[{q:'Was gibt das Mädchen dem armen Mann?',o:['Sein ganzes Stückchen Brot','Seine Mütze','Sein Hemd','Einen Taler'],k:'V'},
+{q:'Warum gibt es im Wald sogar sein Hemd weg?',o:['Es ist dunkel, und niemand sieht es.','Das Hemd ist ihm zu groß.','Ein Mann verlangt es.','Es will ein neues Hemd kaufen.'],k:'V'},
+{q:'Was geschieht am Ende?',o:['Sterne fallen als Taler herab, und es hat ein neues Hemd an.','Es findet seine Eltern wieder.','Ein Prinz heiratet es.','Es kehrt in sein Haus zurück.'],k:'V'},
+{q:'Welches typische Märchenmerkmal steht am Anfang?',o:['Die Formel „Es war einmal“','Eine genaue Jahreszahl','Ein Reim','Ein Ortsname mit Straße'],k:'A'},
+{q:'Welche Eigenschaft zeichnet das Mädchen aus?',o:['Selbstlosigkeit','Neugier','Mut im Kampf','List'],k:'A'},
+{q:'Welche Botschaft hat das Märchen?',o:['Wer selbstlos hilft, wird belohnt.','Man soll nichts verschenken.','Reichtum macht glücklich.','Man soll nachts nicht in den Wald gehen.'],k:'A'}],
+opens:[{q:'Nenne drei Merkmale, an denen du erkennst, dass „Die Sterntaler“ ein Märchen ist. Belege sie mit dem Text.',m:'Formelhafter Anfang „Es war einmal“; ein Wunder: Die Sterne werden zu Talern; das Gute wird belohnt; die Hauptfigur hat keinen Namen; Ort und Zeit bleiben unbestimmt („ins Feld“, „in einen Wald“).'}],
+sp:[['Mädchen','mädchen','gross'],['hungrig','hungrich','ig'],['Mütze','Müze','tz'],['Himmel','Himel','doppel'],['dass','das','dass'],['Wald','Walt','d'],['niemand','niemant','d']],
+dict:['Da tat es seine Mütze ab und gab sie ihm.','Endlich gelangte es in einen Wald.']},
+
+{id:'ribbeck',cls:7,title:'Herr von Ribbeck auf Ribbeck im Havelland',by:'Theodor Fontane (1889)',type:'Ballade',text:`Herr von Ribbeck auf Ribbeck im Havelland,
+Ein Birnbaum in seinem Garten stand,
+Und kam die goldene Herbsteszeit,
+Und die Birnen leuchteten weit und breit,
+Da stopfte, wenn's Mittag vom Turme scholl,
+Der von Ribbeck sich beide Taschen voll,
+Und kam in Pantinen ein Junge daher,
+So rief er: „Junge, wiste 'ne Beer?“
+Und kam ein Mädel, so rief er: „Lütt Dirn,
+Kumm man röwer, ick hebb 'ne Birn.“
+
+So ging es viel Jahre, bis lobesam
+Der von Ribbeck auf Ribbeck zu sterben kam.
+Er fühlte sein Ende. 's war Herbsteszeit,
+Wieder lachten die Birnen weit und breit;
+Da sagte von Ribbeck: „Ich scheide nun ab.
+Legt mir eine Birne mit ins Grab.“
+Und drei Tage drauf, aus dem Doppeldachhaus,
+Trugen von Ribbeck sie hinaus,
+Alle Bauern und Büdner mit Feiergesicht
+Sangen „Jesus meine Zuversicht“,
+Und die Kinder klagten, das Herze schwer:
+„He is dod nu. Wer giwt uns nu 'ne Beer?“
+
+So klagten die Kinder. Das war nicht recht –
+Ach, sie kannten den alten Ribbeck schlecht;
+Der neue freilich, der knausert und spart,
+Hält Park und Birnbaum strenge verwahrt.
+Aber der alte, vorahnend schon
+Und voll Mißtraun gegen den eigenen Sohn,
+Der wußte genau, was damals er tat,
+Als um eine Birn' ins Grab er bat,
+Und im dritten Jahr aus dem stillen Haus
+Ein Birnbaumsprößling sproßt heraus.
+
+Und die Jahre gingen wohl auf und ab,
+Längst wölbt sich ein Birnbaum über dem Grab,
+Und in der goldenen Herbsteszeit
+Leuchtet's wieder weit und breit.
+Und kommt ein Jung' übern Kirchhof her,
+So flüstert's im Baume: „Wiste 'ne Beer?“
+Und kommt ein Mädel, so flüstert's: „Lütt Dirn,
+Kumm man röwer, ick gew' di 'ne Birn.“
+
+So spendet Segen noch immer die Hand
+Des von Ribbeck auf Ribbeck im Havelland.`,
+mc:[{q:'Was macht Herr von Ribbeck im Herbst mit den Birnen?',o:['Er verschenkt sie an Kinder.','Er verkauft sie auf dem Markt.','Er isst sie alle selbst.','Er lässt sie verfaulen.'],k:'V'},
+{q:'Worum bittet Ribbeck vor seinem Tod?',o:['Dass man ihm eine Birne mit ins Grab legt.','Dass man den Birnbaum fällt.','Dass sein Sohn die Birnen verkauft.','Dass die Kinder für ihn singen.'],k:'V'},
+{q:'Wie verhält sich der Sohn?',o:['Er ist geizig und hält Park und Birnbaum verschlossen.','Er verschenkt noch mehr Birnen.','Er pflanzt neue Bäume.','Er zieht weg.'],k:'V'},
+{q:'Warum war Ribbecks Bitte klug?',o:['Aus der Birne wächst ein Baum, und die Kinder bekommen weiter Birnen.','Er wollte die Birne im Grab essen.','Er wollte den Sohn bestrafen.','Er mochte keine Birnen mehr.'],k:'A'},
+{q:'Woran erkennst du, dass das Gedicht eine Ballade ist?',o:['Es erzählt eine Geschichte in Strophen, mit Reimen und wörtlicher Rede.','Es hat nur eine einzige Strophe.','Es ist ein Sachtext über Obstbäume.','Es hat weder Reime noch Handlung.'],k:'A'},
+{q:'Wie sprechen Ribbeck und die Kinder miteinander?',o:['In Plattdeutsch, einer Mundart','In Englisch','In Latein','In Hochdeutsch mit Fremdwörtern'],k:'A'},
+{q:'Was bedeuten die letzten beiden Verse?',o:['Ribbecks Güte wirkt über seinen Tod hinaus.','Ribbeck lebt noch.','Der Sohn ist großzügig geworden.','Die Bauern sind reich geworden.'],k:'A'}],
+opens:[{q:'Vergleiche den alten Ribbeck mit seinem Sohn. Belege deine Aussagen mit zwei Textstellen.',m:'Der alte Ribbeck ist großzügig: Er stopft sich „beide Taschen voll“, um den Kindern Birnen zu schenken. Der Sohn ist geizig: Er „knausert und spart“ und hält den Birnbaum „strenge verwahrt“. Der Vater ahnt das („voll Mißtraun gegen den eigenen Sohn“) und sorgt mit der Birne im Grab vor.'}],
+sp:[['Garten','garten','gross'],['Kinder','kinder','gross'],['wieder','wider','wieder'],['Grab','Grap','Verlängern: die Gräber – man hört das b.']],
+dict:['Längst wölbt sich ein Birnbaum über dem Grab.']}
+);
+
+/* Erklärungen */
+const DEF={Nomen:'Nomen benennen Lebewesen, Dinge, Gefühle oder Gedanken. Man kann einen Artikel davorsetzen.',Verb:'Verben sagen, was jemand tut oder was geschieht. Man kann sie konjugieren: ich gehe, du gehst.',Adjektiv:'Adjektive beschreiben, wie etwas ist. Man kann sie steigern: schnell, schneller, am schnellsten.',Artikel:'Artikel begleiten Nomen: der, die, das, ein, eine.',Pronomen:'Pronomen stehen für ein Nomen oder begleiten es: ich, sie, mir, mein, wer.',Präposition:'Präpositionen zeigen Verhältnisse an, zum Beispiel Ort oder Zeit: auf, über, nach.',Konjunktion:'Konjunktionen verbinden Wörter oder Sätze: und, aber, weil, bis.',Adverb:'Adverbien sagen genauer, wann, wo oder wie etwas geschieht, und werden nicht gebeugt: morgen, hier, sehr.',
+Subjekt:'Frage: Wer oder was …?',Prädikat:'Das Prädikat ist das Verb des Satzes, manchmal zweiteilig.',Akkusativobjekt:'Frage: Wen oder was …?',Dativobjekt:'Frage: Wem …?','Adverbiale der Zeit':'Frage: Wann? Wie lange? Seit wann?','Adverbiale des Ortes':'Frage: Wo? Wohin? Woher?','Adverbiale der Art und Weise':'Frage: Wie? Auf welche Weise?','Adverbiale des Grundes':'Frage: Warum? Weshalb?',
+Präsens:'Präsens: ich spiele.',Präteritum:'Präteritum: ich spielte.',Perfekt:'Perfekt: haben/sein im Präsens + Partizip II, ich habe gespielt.',Plusquamperfekt:'Plusquamperfekt: haben/sein im Präteritum + Partizip II, ich hatte gespielt.','Futur I':'Futur I: werden + Infinitiv, ich werde spielen.',
+Subjektsatz:'Der Nebensatz ersetzt das Subjekt: Wer oder was …?',Objektsatz:'Der Nebensatz ersetzt ein Objekt: Wen oder was …?',Adverbialsatz:'Der Nebensatz gibt Zeit, Grund, Bedingung oder Gegensatz an (als, weil, wenn, obwohl).','Attributsatz (Relativsatz)':'Der Nebensatz beschreibt ein Nomen genauer und beginnt oft mit der, die, das.',
+Vergleich:'Zwei Dinge werden mit „wie“ oder „als“ verglichen.',Metapher:'Ein Bild ohne „wie“: Ein Wort steht in übertragener Bedeutung.',Personifikation:'Dinge oder Naturerscheinungen handeln wie Menschen.',Alliteration:'Mehrere Wörter hintereinander beginnen mit demselben Laut.',Wiederholung:'Ein Wort wird mehrmals wiederholt, um es zu betonen.','Rhetorische Frage':'Eine Frage, auf die man keine Antwort erwartet.',
+'Einfacher Satz':'Ein Satz mit nur einem Prädikat.',Satzreihe:'Zwei Hauptsätze, verbunden mit Komma oder und, aber, denn.',Satzgefüge:'Hauptsatz + Nebensatz. Im Nebensatz steht das Verb am Ende.'};
+const WA=['Nomen','Verb','Adjektiv','Artikel','Pronomen','Präposition','Konjunktion','Adverb'];
+const SGL=['Subjekt','Prädikat','Akkusativobjekt','Dativobjekt','Adverbiale der Zeit','Adverbiale des Ortes','Adverbiale der Art und Weise','Adverbiale des Grundes'];
+const TPS=['Präsens','Präteritum','Perfekt','Plusquamperfekt','Futur I'];
+const GSL=['Subjektsatz','Objektsatz','Adverbialsatz','Attributsatz (Relativsatz)'];
+const SML=['Vergleich','Metapher','Personifikation','Alliteration','Wiederholung','Rhetorische Frage'];
+const SAL=['Einfacher Satz','Satzreihe','Satzgefüge'];
+const mk=s=>s.replace(/<m>/g,'<mark>').replace(/<\/m>/g,'</mark>');
+const setItem=(set,p)=>([s,c])=>({p,s:mk(s),o:[c].concat(shuffle(set.filter(x=>x!==c)).slice(0,3)),sol:DEF[c]||''});
+const gapItem=p=>([s,c,w,rule])=>({p,s:esc(s).replace('___','<span class="gap">?</span>'),o:[c,w],gap:c,sol:rule});
+const mcItem=p=>([s,o,sol])=>({p,s:s?(s.includes('___')?esc(s).replace('___','<span class="gap">?</span>'):esc(s)):'',o,gap:s&&s.includes('___')?o[0]:null,sol:sol||''});
+
+const B={
+wortarten:[['Der <m>Hund</m> bellt laut.','Nomen'],['Der Hund <m>bellt</m> laut.','Verb'],['Der Hund bellt <m>laut</m>.','Adjektiv'],['<m>Die</m> Katze schläft.','Artikel'],['<m>Sie</m> schläft auf dem Sofa.','Pronomen'],['Sie schläft <m>auf</m> dem Sofa.','Präposition'],['Ich lese, <m>weil</m> es regnet.','Konjunktion'],['Tom <m>und</m> Lea spielen Fußball.','Konjunktion'],['Wir fahren <m>morgen</m> ans Meer.','Adverb'],['Das <m>rote</m> Fahrrad gehört mir.','Adjektiv'],['Das rote Fahrrad gehört <m>mir</m>.','Pronomen'],['Die Kinder <m>rannten</m> über den Hof.','Verb'],['Die Kinder rannten <m>über</m> den Hof.','Präposition'],['Meine <m>Freundin</m> heißt Aylin.','Nomen'],['Der Kuchen schmeckt <m>süß</m>.','Adjektiv'],['Wir warten <m>hier</m> auf den Bus.','Adverb'],['Er lacht, <m>aber</m> sie weint.','Konjunktion'],['Das <m>Lesen</m> macht mir Spaß.','Nomen'],['Ich habe <m>einen</m> Brief geschrieben.','Artikel'],['Ich habe einen Brief <m>geschrieben</m>.','Verb'],['<m>Nach</m> der Schule gehen wir schwimmen.','Präposition'],['Der Film war <m>sehr</m> spannend.','Adverb'],['<m>Wer</m> hat das Fenster geöffnet?','Pronomen'],['Die <m>Freundschaft</m> ist wichtig.','Nomen'],['Wir spielen, <m>bis</m> es dunkel wird.','Konjunktion']],
+rs5:[['Im Winter ist es ___.','kalt','kald','Verlängern: kälter – man hört das t.'],['Unser ___ hat einen Garten.','Haus','Hauß','Verlängern: die Häuser – man hört ein weiches s.'],['Sie ___ einen Brief.','schreibt','schreipt','Verlängern: schreiben – man hört das b.'],['Der ___ ist sehr hoch.','Berg','Berk','Verlängern: die Berge – man hört das g.'],['Im Herbst fallen die ___.','Blätter','Bletter','Ableiten: das Blatt – darum ä.'],['Am Waldrand stehen alte ___.','Bäume','Beume','Ableiten: der Baum – darum äu.'],['Er ___ über den Zaun.','springt','sprinkt','Verlängern: springen – man hört das g.'],['Der Ball ist ___.','rund','runt','Verlängern: runde – man hört das d.'],['Mein ___ heißt Ali.','Freund','Freunt','Verlängern: die Freunde – man hört das d.'],['Die ___ ist nass.','Straße','Strasse','Nach langem Vokal schreibt man ß.'],['Wir ___ im Garten.','spielen','spilen','Langes i schreibt man meistens ie.'],['Die Tür ist ___.','offen','ofen','Nach kurzem Vokal folgt ein doppelter Mitlaut.'],['Er ___ das Fenster.','schließt','schliesst','Nach langem Vokal (ie) schreibt man ß.'],['Sie ___ den Ball weit.','wirft','wierft','Das i ist kurz: kein ie.'],['Ich wünsche dir viel ___.','Glück','Glük','Nach kurzem Vokal schreibt man ck.'],['Der ___ fährt pünktlich ab.','Zug','Zuk','Verlängern: die Züge – man hört das g.'],['Am ___ lesen wir.','Abend','abend','Nach „am“ steht ein Nomen: groß.'],['Beim ___ trage ich einen Helm.','Radfahren','radfahren','Nach „beim“ wird das Verb zum Nomen: groß.'],['Das ___ im See ist kalt.','Wasser','Waser','Nach kurzem Vokal folgt ein doppelter Mitlaut.'],['Die Katze ___ gern Milch.','trinkt','trinckt','Nach einem Mitlaut (hier n) steht nie ck.']],
+rede5:[['',['Lea fragt: „Kommst du mit?“','Lea fragt „Kommst du mit?“','Lea fragt: „kommst du mit?“','Lea fragt: „Kommst du mit“?'],'Begleitsatz vorne: Doppelpunkt, dann die Rede in Anführungszeichen. Das Fragezeichen gehört in die Rede.'],['',['„Ich habe Hunger“, sagt Tom.','„Ich habe Hunger,“ sagt Tom.','„Ich habe Hunger.“, sagt Tom.','„Ich habe Hunger“ sagt Tom.'],'Begleitsatz hinten: Der Punkt der Rede fällt weg, nach dem Schlusszeichen kommt ein Komma.'],['',['„Wo bist du?“, ruft Mama.','„Wo bist du“?, ruft Mama.','„Wo bist du?“. ruft Mama.','„Wo bist du“ ruft Mama?'],'Frage- und Ausrufezeichen bleiben in der Rede. Danach folgt trotzdem ein Komma.'],['',['„Komm“, sagt Opa, „wir gehen los.“','„Komm“ sagt Opa „wir gehen los.“','„Komm,“ sagt Opa, „Wir gehen los.“','„Komm“, sagt Opa. „wir gehen los.“'],'Begleitsatz in der Mitte: Komma davor und dahinter, die Rede geht klein weiter.'],['',['Der Lehrer sagt: „Packt eure Hefte ein.“','Der Lehrer sagt, „Packt eure Hefte ein.“','Der Lehrer sagt: „packt eure Hefte ein.“','Der Lehrer sagt: Packt eure Hefte ein.'],'Nach dem Doppelpunkt beginnt die wörtliche Rede groß und steht in Anführungszeichen.'],['',['„Das ist toll!“, ruft Ben.','„Das ist toll“!, ruft Ben.','„Das ist toll!“ ruft Ben.','„Das ist toll!,“ ruft Ben.'],'Das Ausrufezeichen bleibt in der Rede, nach dem Schlusszeichen folgt ein Komma.'],['',['Mia flüstert: „Sei leise!“','Mia flüstert: „Sei leise“!','Mia flüstert „Sei leise!“','Mia flüstert: „sei leise!“'],'Doppelpunkt nach dem Begleitsatz, das Satzzeichen der Rede steht vor dem Schlusszeichen.'],['',['„Morgen regnet es“, meint Papa.','„Morgen regnet es.“ meint Papa.','„Morgen regnet es“ meint Papa.','„Morgen regnet es,“ meint Papa.'],'Begleitsatz hinten: kein Punkt in der Rede, aber ein Komma nach dem Schlusszeichen.']],
+satzglieder:[['<m>Der Lehrer</m> erklärt die Aufgabe.','Subjekt'],['Der Lehrer <m>erklärt</m> die Aufgabe.','Prädikat'],['Der Lehrer erklärt <m>die Aufgabe</m>.','Akkusativobjekt'],['Ich schenke <m>meiner Schwester</m> ein Buch.','Dativobjekt'],['Ich schenke meiner Schwester <m>ein Buch</m>.','Akkusativobjekt'],['<m>Am Montag</m> schreiben wir eine Arbeit.','Adverbiale der Zeit'],['Die Katze schläft <m>im Korb</m>.','Adverbiale des Ortes'],['Der Junge rennt <m>sehr schnell</m>.','Adverbiale der Art und Weise'],['<m>Wegen des Regens</m> fällt das Spiel aus.','Adverbiale des Grundes'],['Das Buch gehört <m>meinem Bruder</m>.','Dativobjekt'],['<m>Meine Eltern</m> fahren nach Spanien.','Subjekt'],['Meine Eltern fahren <m>nach Spanien</m>.','Adverbiale des Ortes'],['Wir helfen <m>dem alten Mann</m>.','Dativobjekt'],['Sie <m>hat</m> den Hund <m>gefüttert</m>.','Prädikat'],['Sie hat <m>den Hund</m> gefüttert.','Akkusativobjekt'],['Er singt <m>fröhlich</m> ein Lied.','Adverbiale der Art und Weise'],['<m>Seit drei Jahren</m> spielt Mia Geige.','Adverbiale der Zeit'],['<m>Aus Angst</m> versteckt sich die Maus.','Adverbiale des Grundes'],['Im Sommer baden <m>die Kinder</m> im See.','Subjekt']],
+satzarten:[['Ich gehe nach Hause, weil ich müde bin.','Satzgefüge'],['Es regnet, und wir bleiben drinnen.','Satzreihe'],['Der Hund bellt laut.','Einfacher Satz'],['Lea liest ein Buch, Tom spielt Gitarre.','Satzreihe'],['Als es dunkel wurde, gingen wir heim.','Satzgefüge'],['Ich weiß, dass du recht hast.','Satzgefüge'],['Am Abend sehen wir einen Film.','Einfacher Satz'],['Wir wollten schwimmen, aber das Freibad war geschlossen.','Satzreihe'],['Das Mädchen, das neben mir sitzt, heißt Emma.','Satzgefüge'],['Er lernt viel, denn er will eine gute Note.','Satzreihe'],['Obwohl ich krank war, ging ich zur Schule.','Satzgefüge']],
+komma:[['',['Ich freue mich, weil die Ferien beginnen.','Ich freue mich weil die Ferien beginnen.','Ich freue mich weil, die Ferien beginnen.'],'Vor „weil“ beginnt ein Nebensatz: Komma.'],['',['Wenn du Zeit hast, komm vorbei.','Wenn du Zeit hast komm vorbei.','Wenn, du Zeit hast komm vorbei.'],'Der Nebensatz steht vorne: Komma nach dem Nebensatz.'],['',['Sie hofft, dass es schneit.','Sie hofft dass es schneit.','Sie hofft dass, es schneit.'],'Vor „dass“ steht ein Komma.'],['',['Der Junge, der dort steht, ist mein Bruder.','Der Junge der dort steht, ist mein Bruder.','Der Junge, der dort steht ist mein Bruder.'],'Ein eingeschobener Relativsatz wird vorne und hinten mit Komma abgetrennt.'],['',['Wir kaufen Äpfel, Birnen und Bananen.','Wir kaufen Äpfel, Birnen, und Bananen.','Wir kaufen Äpfel Birnen und Bananen.'],'Aufzählung: Komma zwischen den Gliedern, aber nicht vor „und“.']],
+tempus:[['Ich <m>spiele</m> Fußball.','Präsens'],['Ich <m>spielte</m> Fußball.','Präteritum'],['Ich <m>habe</m> Fußball <m>gespielt</m>.','Perfekt'],['Ich <m>hatte</m> Fußball <m>gespielt</m>.','Plusquamperfekt'],['Ich <m>werde</m> Fußball <m>spielen</m>.','Futur I'],['Sie <m>lief</m> nach Hause.','Präteritum'],['Nachdem wir <m>gegessen hatten</m>, gingen wir spazieren.','Plusquamperfekt'],['Er <m>ist</m> nach Berlin <m>gefahren</m>.','Perfekt'],['Wir <m>waren</m> schon <m>gegangen</m>.','Plusquamperfekt'],['Morgen <m>wird</m> es <m>regnen</m>.','Futur I'],['Der Zug <m>kam</m> pünktlich an.','Präteritum'],['Du <m>liest</m> ein Buch.','Präsens']],
+formen:[['Präteritum von „gehen“ (er)',['ging','gehte','ist gegangen','geht']],['Präteritum von „bringen“ (sie)',['brachte','bringte','brang','hat gebracht']],['Plusquamperfekt von „laufen“ (wir)',['waren gelaufen','hatten gelaufen','sind gelaufen','liefen']],['Präteritum von „denken“ (ich)',['dachte','denkte','dank','habe gedacht']],['Präteritum von „schwimmen“ (er)',['schwamm','schwimmte','schwomm','ist geschwommen']],['Plusquamperfekt von „essen“ (ich)',['hatte gegessen','war gegessen','habe gegessen','aß']],['Perfekt von „fahren“ (du)',['bist gefahren','hast gefahren','fuhrst','warst gefahren']]],
+passiv:[['Das Auto wird repariert.',['Passiv','Aktiv'],'Passiv: werden + Partizip II. Wichtig ist, was geschieht.'],['Der Mechaniker repariert das Auto.',['Aktiv','Passiv'],'Aktiv: Jemand handelt selbst.'],['Der Kuchen wurde gebacken.',['Passiv','Aktiv'],'Passiv im Präteritum: wurde + Partizip II.'],['Oma backt einen Kuchen.',['Aktiv','Passiv'],'Aktiv: Oma handelt selbst.'],['Wir haben das Spiel gewonnen.',['Aktiv','Passiv'],'Aktiv im Perfekt: haben + Partizip II. Nicht mit „werden“ verwechseln!'],['Der Brief ist geschrieben worden.',['Passiv','Aktiv'],'Passiv im Perfekt: sein + Partizip II + worden.'],['Wandle ins Passiv um: „Der Hausmeister schließt die Tür.“',['Die Tür wird vom Hausmeister geschlossen.','Die Tür wurde vom Hausmeister geschlossen.','Der Hausmeister wird die Tür schließen.','Die Tür ist vom Hausmeister schließen.'],'Präsens Aktiv wird zu Präsens Passiv: wird + Partizip II. Wer handelt, steht mit „von“.'],['Wandle ins Passiv um: „Die Schüler schrieben einen Test.“',['Ein Test wurde von den Schülern geschrieben.','Ein Test wird von den Schülern geschrieben.','Ein Test war von den Schülern schreiben.','Die Schüler wurden einen Test geschrieben.'],'Präteritum Aktiv wird zu Präteritum Passiv: wurde + Partizip II.'],['Wandle ins Aktiv um: „Der Ball wird von Tim geworfen.“',['Tim wirft den Ball.','Tim warf den Ball.','Der Ball wirft Tim.','Tim wird den Ball werfen.'],'Wer handelt (Tim), wird im Aktiv zum Subjekt. Die Zeitform bleibt gleich.'],['Wandle ins Passiv um: „Der Arzt untersucht das Kind.“',['Das Kind wird vom Arzt untersucht.','Das Kind wurde vom Arzt untersucht.','Das Kind untersucht den Arzt.','Das Kind wird den Arzt untersuchen.'],'wird + Partizip II, wer handelt, steht mit „von“.']],
+konj:[['Tom sagt: „Ich bin müde.“ → Tom sagt, er ___ müde.',['sei','ist','war','seid'],'Indirekte Rede steht im Konjunktiv I: sein → er sei.'],['Lea sagt: „Ich habe keine Zeit.“ → Lea sagt, sie ___ keine Zeit.',['habe','hat','hatte','haben'],'Konjunktiv I von haben: sie habe.'],['Mia sagt: „Ich komme morgen.“ → Mia sagt, sie ___ morgen.',['komme','kommt','kam','kommen'],'Konjunktiv I: Stamm + e, also sie komme.'],['Der Arzt sagt: „Du musst im Bett bleiben.“ → Der Arzt sagt, ich ___ im Bett bleiben.',['müsse','muss','musste','müssen'],'Konjunktiv I von müssen: ich müsse.'],['Ben erzählt: „Ich war im Kino.“ → Ben erzählt, er ___ im Kino gewesen.',['sei','war','ist','hat'],'Vergangenes in indirekter Rede: sei oder habe + Partizip II.'],['Paul fragt: „Kannst du mir helfen?“ → Paul fragt, ob ich ihm helfen ___.',['könne','kann','konnte','können'],'Konjunktiv I von können: ich könne.'],['Anna sagt: „Ich weiß die Antwort.“ → Anna sagt, sie ___ die Antwort.',['wisse','weiß','wusste','wissen'],'Konjunktiv I von wissen: sie wisse.'],['Der Reporter berichtet: „Der Bürgermeister hat das Fest eröffnet.“ → Der Reporter berichtet, der Bürgermeister ___ das Fest eröffnet.',['habe','hat','hatte','haben'],'Konjunktiv I von haben: er habe.'],['Lisa sagt: „Er spielt Gitarre.“ → Lisa sagt, er ___ Gitarre.',['spiele','spielt','spielte','spielen'],'Konjunktiv I: er spiele.'],['Der Trainer sagt: „Wir gewinnen das Spiel.“ Welche indirekte Rede ist richtig?',['Der Trainer sagt, sie würden das Spiel gewinnen.','Der Trainer sagt, wir gewinnen das Spiel.','Der Trainer sagt, sie gewannen das Spiel.','Der Trainer sagt: sie gewinnen das Spiel.'],'Klingt der Konjunktiv I wie der Indikativ (sie gewinnen), nimmt man „würde“ oder den Konjunktiv II. Das Pronomen ändert sich: wir → sie.']],
+glied:[['<m>Wer zu spät kommt</m>, muss nachsitzen.','Subjektsatz'],['Ich weiß, <m>dass du recht hast</m>.','Objektsatz'],['<m>Weil es regnet</m>, bleiben wir zu Hause.','Adverbialsatz'],['Das Buch, <m>das auf dem Tisch liegt</m>, gehört mir.','Attributsatz (Relativsatz)'],['<m>Dass du kommst</m>, freut mich.','Subjektsatz'],['Er fragt, <m>ob wir mitkommen</m>.','Objektsatz'],['<m>Als die Sonne unterging</m>, wurde es kalt.','Adverbialsatz'],['Der Junge, <m>der dort steht</m>, ist neu.','Attributsatz (Relativsatz)'],['Wir gehen raus, <m>obwohl es kalt ist</m>.','Adverbialsatz'],['Ich hoffe, <m>dass morgen die Sonne scheint</m>.','Objektsatz'],['Die Stadt, <m>in der ich wohne</m>, ist klein.','Attributsatz (Relativsatz)'],['<m>Was du sagst</m>, stimmt nicht.','Subjektsatz']],
+dass:[['Ich glaube, ___ es morgen regnet.','dass','das','„dass“ leitet einen Nebensatz ein. Du kannst weder „dieses“ noch „welches“ einsetzen.'],['Das Fahrrad, ___ dort steht, gehört mir.','das','dass','Relativpronomen: Du kannst „welches“ einsetzen.'],['Sie hofft, ___ sie gewinnt.','dass','das','Konjunktion „dass“: weder „dieses“ noch „welches“ passt.'],['Ist ___ dein Buch?','das','dass','Hier ist „das“ ein Pronomen: Du kannst „dies“ einsetzen.'],['Er sagt, ___ er krank ist.','dass','das','Konjunktion „dass“ nach einem Verb des Sagens.'],['Das Haus, ___ wir gekauft haben, ist alt.','das','dass','Relativpronomen: „welches“ passt.'],['___ du kommst, freut mich.','Dass','Das','Der dass-Satz ist hier das Subjekt. „Dieses“ oder „welches“ passen nicht.'],['Ich weiß, ___ das stimmt.','dass','das','Konjunktion „dass“, danach folgt das Pronomen „das“.'],['___ ist eine gute Idee.','Das','Dass','Pronomen: Du kannst „dies“ einsetzen.'],['Das Lied, ___ im Radio läuft, mag ich.','das','dass','Relativpronomen: „welches“ passt.'],['Es ist wichtig, ___ du pünktlich bist.','dass','das','Konjunktion „dass“ leitet den Nebensatz ein.']],
+zeit:[['Wir treffen uns am ___.','Montagabend','montagabend','Nach „am“ steht ein Nomen: groß.'],['Ich gehe ___ zum Training.','montags','Montags','Zeitangaben mit -s sind Adverbien: klein.'],['Wir sehen uns heute ___.','Abend','abend','Nach heute, gestern und morgen schreibt man die Tageszeit groß: heute Abend.'],['Wir fahren ___ in die Stadt.','morgen','Morgen','„morgen“ im Sinn von „am nächsten Tag“ ist ein Adverb: klein.'],['Am ___ war es noch kalt.','Morgen','morgen','„der Morgen“ ist ein Nomen: groß.'],['Sie arbeitet oft ___.','nachts','Nachts','Adverb mit -s: klein.'],['Gestern ___ habe ich gelesen.','Abend','abend','gestern Abend: Die Tageszeit wird großgeschrieben.'],['Jeden ___ joggt sie.','Morgen','morgen','Nach „jeden“ steht ein Nomen: groß.'],['Er kommt ___ früh zurück.','morgen','Morgen','morgen früh: Beides sind Adverbien, also klein.'],['Das Fest ist am ___ Samstag.','kommenden','Kommenden','Ein Adjektiv vor einem Nomen schreibt man klein.']],
+stil:[['Er ist stark wie ein Bär.','Vergleich'],['Sie hat ein Herz aus Gold.','Metapher'],['Der Wind heult ums Haus.','Personifikation'],['Milch macht müde Männer munter.','Alliteration'],['Wer will schon verlieren?','Rhetorische Frage'],['Nie, nie, nie wieder gebe ich auf!','Wiederholung'],['Seine Augen leuchteten wie Sterne.','Vergleich'],['Die Sonne lacht vom Himmel.','Personifikation'],['Das Leben ist eine Achterbahn.','Metapher'],['Frische Fische fischt Fritz.','Alliteration'],['Ist das nicht wunderbar?','Rhetorische Frage'],['Warte, warte, warte nur ab!','Wiederholung']]
+};
+
+/* Mathe-Generatoren */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const red=(z,n)=>{const g=gcd(z,n);return [z/g,n/g]};
+const fmtD=n=>String(Math.round(n*1e6)/1e6).replace('.',',').replace('-','−');
+const sg=n=>n<0?'−'+(-n):String(n);
+const pn=n=>n<0?`(−${-n})`:String(n);
+const F=(z,n)=>`<span class="frac"><span>${z}</span><i></i><span>${n}</span></span>`;
+const FI='<span class="frac">{0}<i></i>{1}</span>';
+const parseNum=v=>{const s=String(v).trim().replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');return s===''?NaN:Number(s)};
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+const nz=(a,b)=>{let v;do v=rnd(a,b);while(!v);return v};
+const qsum=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
+const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const tx=a=>a===1?'x':a===-1?'−x':`${sg(a)}x`;
+const tc=b=>b===0?'':b>0?` + ${b}`:` − ${-b}`;
+
+function g5terme(l){for(;;){const a=rnd(2,60),b=rnd(2,12),c=rnd(2,12),d=rnd(2,9);let s,v;
+  if(l==1)[s,v]=pick([[`${a} + ${b} · ${c}`,a+b*c],[`${b} · ${c} − ${a}`,b*c-a],[`${a} + ${b*c} : ${c}`,a+b],[`${b*c} : ${b} + ${a}`,c+a]]);
+  else if(l==2)[s,v]=pick([[`(${a} + ${b}) · ${c}`,(a+b)*c],[`${c} · (${a} − ${b})`,c*(a-b)],[`(${b*c} + ${c*d}) : ${c}`,b+d],[`${a+b+c} − (${b} + ${c})`,a]]);
+  else [s,v]=pick([[`${b} · ${c} + ${d} · ${b}`,b*c+d*b],[`(${a} + ${b}) · (${c} − ${d})`,(a+b)*(c-d)],[`${d}² + ${b} · ${c}`,d*d+b*c],[`2³ · ${b} − ${c}`,8*b-c],[`10² − ${a}`,100-a]]);
+  if(v>0&&v<=5000)return {p:'Berechne. Klammern zuerst, dann Potenzen, dann Punkt vor Strich.',t:`${s} = {0}`,ans:[v]}}}
+function g5teiler(l){const m=l==='mix'?pick(['t','p','f']):l;
+  if(m==='t'){const d=pick([2,3,4,5,9,10]),n=Math.random()<.5?d*rnd(12,999):rnd(100,9999),ok=n%d===0;
+    const why={2:'Teilbar durch 2, wenn die letzte Ziffer gerade ist.',3:`Teilbar durch 3, wenn die Quersumme durch 3 teilbar ist. Quersumme von ${n}: ${qsum(n)}.`,4:'Teilbar durch 4, wenn die Zahl aus den letzten beiden Ziffern durch 4 teilbar ist.',5:'Teilbar durch 5, wenn die letzte Ziffer 0 oder 5 ist.',9:`Teilbar durch 9, wenn die Quersumme durch 9 teilbar ist. Quersumme von ${n}: ${qsum(n)}.`,10:'Teilbar durch 10, wenn die letzte Ziffer 0 ist.'}[d];
+    return {p:'Teilbarkeitsregeln',s:`Ist <b>${n}</b> durch <b>${d}</b> teilbar?`,o:ok?['ja','nein']:['nein','ja'],sol:why}}
+  if(m==='p'){const a=rnd(2,10),e=a===10?rnd(2,6):a<=3?rnd(2,6):a<=5?rnd(2,4):rnd(2,3);return {p:'Berechne die Potenz.',t:`${a}<sup>${e}</sup> = {0}`,ans:[a**e],sol:`${a}<sup>${e}</sup> = ${Array(e).fill(a).join(' · ')} = ${a**e}`}}
+  let f,n;do{f=[];const k=rnd(3,5);for(let i=0;i<k;i++)f.push(pick([2,2,2,3,3,5,7,11,13]));n=f.reduce((a,b)=>a*b,1)}while(n>1000||n<20);f.sort((a,b)=>a-b);
+  return {p:'Zerlege in Primfaktoren. Schreibe mit Malpunkt, * oder Leerzeichen, z. B. 2·2·3.',t:`${n} = {0}`,w:['wide'],im:'text',ans:[f.join('·')],chk:v=>{const xs=(v[0].match(/\d+/g)||[]).map(Number);return xs.length>1&&xs.every(isPrime)&&xs.reduce((a,b)=>a*b,1)===n},sol:`${n} = ${f.join(' · ')}`}}
+const UN=[['km','m',1000],['m','cm',100],['cm','mm',10],['kg','g',1000],['t','kg',1000],['h','min',60],['min','s',60],['€','ct',100]];
+function g5groessen(l){const [U,u,f]=pick(UN),a=rnd(2,l==1?20:9),b=rnd(1,f-1);
+  if(l==1)return {p:'Wandle in die kleinere Einheit um.',t:`${a} ${U} = {0} ${u}`,ans:[a*f],sol:`1 ${U} = ${f} ${u}, also ${a} · ${f} = ${a*f}`};
+  if(l==2)return {p:'Wandle in die kleinere Einheit um.',t:`${a} ${U} ${b} ${u} = {0} ${u}`,ans:[a*f+b],sol:`${a} ${U} = ${a*f} ${u}, dazu ${b} ${u}: ${a*f+b} ${u}`};
+  return {p:'Schreibe mit zwei Einheiten.',t:`${a*f+b} ${u} = {0} ${U} {1} ${u}`,w:['sm','sm'],ans:[a,b],sol:`1 ${U} = ${f} ${u}. In ${a*f+b} steckt ${a}-mal ${f}, Rest ${b}.`}}
+function g5flaeche(l){const m=l==='mix'?pick(['r','q']):l;
+  if(m==='r'){const a=rnd(3,25),b=rnd(2,20),k=rnd(1,4);
+    if(k===1)return {p:`Ein Rechteck ist ${a} cm lang und ${b} cm breit. Wie groß ist der Flächeninhalt?`,t:'A = {0} cm²',ans:[a*b],sol:`A = Länge · Breite = ${a} cm · ${b} cm = ${a*b} cm²`};
+    if(k===2)return {p:`Ein Rechteck ist ${a} cm lang und ${b} cm breit. Wie groß ist der Umfang?`,t:'u = {0} cm',ans:[2*(a+b)],sol:`u = 2 · (${a} cm + ${b} cm) = ${2*(a+b)} cm`};
+    if(k===3)return {p:`Ein Quadrat hat die Seitenlänge ${b} cm. Berechne den Flächeninhalt.`,t:'A = {0} cm²',ans:[b*b],sol:`A = ${b} cm · ${b} cm = ${b*b} cm²`};
+    return {p:`Ein Rechteck hat den Flächeninhalt ${a*b} cm² und ist ${a} cm lang. Wie breit ist es?`,t:'b = {0} cm',ans:[b],sol:`Breite = A : Länge = ${a*b} : ${a} = ${b} cm`}}
+  const a=rnd(2,12),b=rnd(2,12),c=rnd(2,12),k=rnd(1,3);
+  if(k===1)return {p:`Ein Quader ist ${a} cm lang, ${b} cm breit und ${c} cm hoch. Berechne das Volumen.`,t:'V = {0} cm³',ans:[a*b*c],sol:`V = ${a} · ${b} · ${c} = ${a*b*c} cm³`};
+  if(k===2)return {p:`Ein Würfel hat die Kantenlänge ${a} cm. Berechne den Oberflächeninhalt.`,t:'O = {0} cm²',ans:[6*a*a],sol:`O = 6 · ${a} · ${a} = ${6*a*a} cm²`};
+  return {p:`Ein Quader ist ${a} cm lang, ${b} cm breit und ${c} cm hoch. Berechne den Oberflächeninhalt.`,t:'O = {0} cm²',ans:[2*(a*b+a*c+b*c)],sol:`O = 2 · (${a}·${b} + ${a}·${c} + ${b}·${c}) = ${2*(a*b+a*c+b*c)} cm²`}}
+function g5koord(){const x=rnd(0,10),y=rnd(0,10),L=pick(['A','B','C','P','Q']);
+  return {p:`Lies die Koordinaten von Punkt ${L} ab.`,t:`${L}( {0} | {1} )`,w:['sm','sm'],ans:[x,y],sol:`Erst nach rechts (x = ${x}), dann nach oben (y = ${y}).`,
+  draw:svg=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const s=Math.min((W-50)/10.6,(H-34)/10.6),ox=(W-s*10)/2+8,oy=H-24;let h='';
+    for(let i=0;i<=10;i++){h+=`<line x1="${ox+i*s}" y1="${oy}" x2="${ox+i*s}" y2="${oy-10*s}" stroke="var(--line)"/><line x1="${ox}" y1="${oy-i*s}" x2="${ox+10*s}" y2="${oy-i*s}" stroke="var(--line)"/>`;
+      if(i%2===0)h+=`<text x="${ox+i*s}" y="${oy+18}" text-anchor="middle" font-size="13" fill="currentColor">${i}</text>`+(i?`<text x="${ox-8}" y="${oy-i*s+4}" text-anchor="end" font-size="13" fill="currentColor">${i}</text>`:'')}
+    h+=`<line x1="${ox}" y1="${oy}" x2="${ox+10.4*s}" y2="${oy}" stroke="currentColor" stroke-width="2"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-10.4*s}" stroke="currentColor" stroke-width="2"/><text x="${ox+10.4*s}" y="${oy-6}" font-size="13" text-anchor="end" fill="currentColor">x</text><text x="${ox+6}" y="${oy-10.2*s}" font-size="13" fill="currentColor">y</text>`;
+    h+=`<circle cx="${ox+x*s}" cy="${oy-y*s}" r="6" fill="var(--red)"/><text x="${ox+x*s+(x>8?-10:9)}" y="${oy-y*s-9}" text-anchor="${x>8?'end':'start'}" font-size="17" font-weight="700" fill="var(--red)">${L}</text>`;svg.innerHTML=h}}}
+function g6kuerzen(l){const m=l==='mix'?pick(['k','e','a']):l;let y=rnd(2,12),x=rnd(1,y-1);[x,y]=red(x,y);if(y===1){x=1;y=2}const k=rnd(2,9);
+  if(m==='k')return {p:'Kürze vollständig.',t:`${F(x*k,y*k)} = ${FI}`,w:['sm','sm'],ans:[x,y],frac:1,sol:`Teile Zähler und Nenner durch ${k}: ${x*k} : ${k} = ${x}, ${y*k} : ${k} = ${y}.`};
+  if(m==='e')return {p:'Erweitere den Bruch.',t:`${F(x,y)} = <span class="frac">{0}<i></i><span>${y*k}</span></span>`,w:['sm'],ans:[x*k],sol:`Der Nenner wurde mit ${k} multipliziert, also auch der Zähler: ${x} · ${k} = ${x*k}.`};
+  const u=pick(['m','kg','€','min','l']),mm=rnd(2,12);return {p:'Berechne den Anteil.',t:`${F(x,y)} von ${y*mm} ${u} = {0} ${u}`,ans:[x*mm],sol:`${y*mm} : ${y} = ${mm}, dann ${mm} · ${x} = ${x*mm}`}}
+function g6bruch(l){for(;;){let a,b,c,d,op,z,n;
+  if(l==1){b=d=rnd(3,12);a=rnd(1,b-1);c=rnd(1,b-1);op=pick(['+','−'])}
+  else if(l==2){b=pick([2,3,4,5,6,8,10,12]);d=pick([2,3,4,5,6,8,10,12]);if(b===d)continue;a=rnd(1,b-1);c=rnd(1,d-1);op=pick(['+','−'])}
+  else{b=rnd(2,10);d=rnd(2,10);a=rnd(1,b-1);c=rnd(1,d-1);op=pick(['·',':'])}
+  if(op==='+'){z=a*d+c*b;n=b*d}else if(op==='−'){z=a*d-c*b;n=b*d}else if(op==='·'){z=a*c;n=b*d}else{z=a*d;n=b*c}
+  if(z<=0)continue;[z,n]=red(z,n);if(n===1)continue;
+  const how={'+':'Gemeinsamen Nenner suchen, Zähler addieren, kürzen.','−':'Gemeinsamen Nenner suchen, Zähler subtrahieren, kürzen.','·':'Zähler mal Zähler, Nenner mal Nenner, dann kürzen.',':':'Mit dem Kehrwert des zweiten Bruchs malnehmen, dann kürzen.'}[op];
+  return {p:'Berechne und kürze vollständig. Ein unechter Bruch wie 7/4 ist erlaubt.',t:`${F(a,b)} ${op} ${F(c,d)} = ${FI}`,w:['sm','sm'],ans:[z,n],frac:1,sol:`${how} Ergebnis: ${z}/${n}`}}}
+function g6dez(l){const m=l==='mix'?pick(['b','p','k','r']):l;
+  if(m==='b'){const [x,y]=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,8],[3,8],[5,8],[7,10],[3,10],[1,20],[7,20],[9,25],[3,50],[11,20],[1,25]]);return {p:'Schreibe als Dezimalzahl.',t:`${F(x,y)} = {0}`,im:'decimal',ans:[x/y],sol:`Erweitere auf 10, 100 oder 1000, oder rechne ${x} : ${y} = ${fmtD(x/y)}.`}}
+  if(m==='p'){if(Math.random()<.5){const d=rnd(1,99);return {p:'Schreibe als Prozent.',t:`${fmtD(d/100)} = {0} %`,im:'decimal',ans:[d],sol:`Mal 100: ${fmtD(d/100)} = ${d} %`}}const p=rnd(1,150);return {p:'Schreibe als Dezimalzahl.',t:`${p} % = {0}`,im:'decimal',ans:[p/100],sol:`Prozent heißt „von Hundert“: ${p} : 100 = ${fmtD(p/100)}`}}
+  if(m==='k'){const v=rnd(1,9999)/100,e=pick([10,100,1000]),mul=Math.random()<.5,r=mul?v*e:v/e;return {p:'Verschiebe das Komma.',t:`${fmtD(v)} ${mul?'·':':'} ${e} = {0}`,im:'decimal',ans:[Math.round(r*1e6)/1e6],sol:`${mul?'Mal':'Geteilt durch'} ${e}: Komma um ${String(e).length-1} Stelle${e>10?'n':''} nach ${mul?'rechts':'links'}.`}}
+  const k=pick(['+','−','·']);let a,b,r;
+  if(k==='·'){a=Math.random()<.5?rnd(1,9)/10:rnd(11,99)/10;b=rnd(2,9)/10;r=a*b}else{a=rnd(100,9999)/100;b=rnd(10,999)/100;if(k==='−'&&b>a)[a,b]=[b,a];r=k==='+'?a+b:a-b}
+  r=Math.round(r*1e6)/1e6;return {p:'Rechne mit Dezimalzahlen.',t:`${fmtD(a)} ${k} ${fmtD(b)} = {0}`,im:'decimal',ans:[r],sol:k==='·'?'Rechne ohne Komma. Das Ergebnis hat so viele Nachkommastellen wie beide Faktoren zusammen.':'Komma unter Komma schreiben und stellenweise rechnen.'}}
+function g6daten(l){const m=l==='mix'?pick(['m','z','s']):l,n=rnd(5,9),xs=Array.from({length:n},()=>rnd(1,20));
+  if(m==='m'){const s=xs.slice(0,n-1).reduce((a,b)=>a+b,0),c=[];for(let v=1;v<=20;v++)if((s+v)%n===0)c.push(v);xs[n-1]=pick(c)}
+  const ctx=pick(['Tore pro Spiel','Punkte im Test','Minuten Schulweg','Bücher im Jahr']),so=xs.slice().sort((a,b)=>a-b),sum=xs.reduce((a,b)=>a+b,0);
+  if(m==='m')return {p:'Berechne den Mittelwert (Durchschnitt).',s:`${ctx}: ${xs.join(', ')}`,t:'Mittelwert = {0}',im:'decimal',ans:[sum/n],sol:`Summe ${sum} : ${n} Werte = ${fmtD(sum/n)}`};
+  if(m==='z'){const med=n%2?so[(n-1)/2]:(so[n/2-1]+so[n/2])/2;return {p:'Bestimme den Median (Zentralwert).',s:`${ctx}: ${xs.join(', ')}`,t:'Median = {0}',im:'decimal',ans:[med],sol:`Geordnet: ${so.join(', ')}. ${n%2?'Der mittlere Wert':'Der Mittelwert der beiden mittleren Werte'} ist ${fmtD(med)}.`}}
+  return {p:'Bestimme die Spannweite.',s:`${ctx}: ${xs.join(', ')}`,t:'Spannweite = {0}',ans:[so[n-1]-so[0]],sol:`Größter minus kleinster Wert: ${so[n-1]} − ${so[0]} = ${so[n-1]-so[0]}`}}
+function g7rat(l){let s,v;
+  if(l==1){const a=nz(-20,20),b=nz(-20,20),op=pick(['+','−']);s=`${sg(a)} ${op} ${pn(b)}`;v=op==='+'?a+b:a-b}
+  else if(l==2){const a=nz(-12,12),b=nz(-12,12);if(Math.random()<.5){s=`${sg(a)} · ${pn(b)}`;v=a*b}else{s=`${sg(a*b)} : ${pn(b)}`;v=a}}
+  else{const a=nz(-10,10),b=nz(-10,10),c=nz(-6,6),d=nz(-6,6);[s,v]=pick([[`(${sg(a)} + ${pn(b)}) · ${pn(c)}`,(a+b)*c],[`${sg(a)} · ${pn(b)} − ${pn(c)} · ${pn(d)}`,a*b-c*d],[`${sg(a)} − ${pn(b)} · ${pn(c)}`,a-b*c]])}
+  return {p:'Rechne mit ganzen Zahlen. Ein Minus tippst du mit der Minustaste.',t:`${s} = {0}`,im:'text',ans:[v],sol:l==2?'Gleiche Vorzeichen ergeben Plus, verschiedene Vorzeichen ergeben Minus.':l==1?'Minus eine negative Zahl ist dasselbe wie Plus die positive Zahl.':'Klammern zuerst, dann Punkt vor Strich. Achte auf die Vorzeichen.'}}
+function g7zuord(l){const m=l==='mix'?pick(['p','a']):l;
+  if(m==='p'){const a=rnd(2,9);let c;do c=rnd(2,12);while(c===a);const k=rnd(0,2);
+    if(k===0){const p=pick([0.5,0.75,1.2,1.5,2.5,0.8]);return {p:`${a} Hefte kosten ${fmtD(a*p)} €. Wie viel kosten ${c} Hefte?`,t:'{0} €',im:'decimal',ans:[Math.round(c*p*100)/100],sol:`1 Heft: ${fmtD(a*p)} € : ${a} = ${fmtD(p)} €. ${c} Hefte: ${c} · ${fmtD(p)} € = ${fmtD(c*p)} €.`}}
+    if(k===1){const p=rnd(4,15);return {p:`In ${a} Minuten fließen ${a*p} Liter Wasser in ein Becken. Wie viele Liter sind es in ${c} Minuten?`,t:'{0} Liter',ans:[c*p],sol:`In 1 Minute: ${a*p} : ${a} = ${p} Liter. In ${c} Minuten: ${c} · ${p} = ${c*p} Liter.`}}
+    const p=rnd(12,20)*5;return {p:`Ein Auto fährt in ${a} Stunden ${a*p} km. Wie weit kommt es bei gleicher Geschwindigkeit in ${c} Stunden?`,t:'{0} km',ans:[c*p],sol:`In 1 Stunde: ${a*p} : ${a} = ${p} km. In ${c} Stunden: ${c*p} km.`}}
+  const A=pick([2,3,4,5,6,8]),C=pick([2,3,4,5,6,8,10,12].filter(x=>x!==A)),K=A*C*rnd(1,3);
+  const T=pick([[`${A} Personen brauchen ${K/A} Tage für eine Arbeit. Wie viele Tage brauchen ${C} Personen?`,'Tage','1 Person bräuchte'],[`Ein Futtervorrat reicht für ${A} Pferde ${K/A} Tage. Wie lange reicht er für ${C} Pferde?`,'Tage','Für 1 Pferd reicht er'],[`Mit ${A} Pumpen ist ein Becken in ${K/A} Stunden leer. Wie lange dauert es mit ${C} Pumpen?`,'Stunden','Mit 1 Pumpe dauert es']]);
+  return {p:T[0],t:`{0} ${T[1]}`,ans:[K/C],sol:`${T[2]} ${A} · ${K/A} = ${K} ${T[1]}. Mit ${C}: ${K} : ${C} = ${K/C} ${T[1]}. Antiproportional: doppelt so viele, halb so lange.`}}
+function g7proz(l){const m=l==='mix'?pick(['w','p','g','v']):l;let G,p;do{p=pick([5,10,12,15,20,25,30,40,50,60,75,80]);G=rnd(2,40)*20}while(G*p%100);const W=G*p/100;
+  if(m==='w')return Math.random()<.5?{p:`Von ${G} Schülerinnen und Schülern kommen ${p} % mit dem Fahrrad. Wie viele sind das?`,t:'W = {0}',ans:[W],sol:`W = G · p : 100 = ${G} · ${p} : 100 = ${W}`}:{p:'Berechne den Prozentwert.',t:`${p} % von ${G} € = {0} €`,ans:[W],sol:`W = ${G} · ${p} : 100 = ${W}`};
+  if(m==='p')return {p:`${W} von ${G} Losen sind Gewinne. Wie viel Prozent sind das?`,t:'p = {0} %',ans:[p],sol:`p = W : G · 100 = ${W} : ${G} · 100 = ${p} %`};
+  if(m==='g')return {p:`${p} % einer Strecke sind ${W} km. Wie lang ist die ganze Strecke?`,t:'G = {0} km',ans:[G],sol:`G = W : p · 100 = ${W} : ${p} · 100 = ${G} km`};
+  const up=Math.random()<.5;return {p:`Ein Fahrrad kostet ${G} €. Der Preis wird um ${p} % ${up?'erhöht':'gesenkt'}. Wie hoch ist der neue Preis?`,t:'{0} €',ans:[up?G+W:G-W],sol:`${p} % von ${G} € sind ${W} €. Neuer Preis: ${G} € ${up?'+':'−'} ${W} € = ${up?G+W:G-W} €`}}
+function g7gl(l){const x=rnd(-10,10);let s,lhs;
+  if(l==1){let a;do a=nz(-9,9);while(Math.abs(a)<2);const b=rnd(-20,20);lhs=a*x+b;s=`${tx(a)}${tc(b)} = ${sg(lhs)}`}
+  else if(l==2){let a,c;do{a=nz(-9,9);c=nz(-9,9)}while(a===c);const b=rnd(-15,15),d=a*x+b-c*x;lhs=a*x+b;s=`${tx(a)}${tc(b)} = ${tx(c)}${tc(d)}`}
+  else{let a;do a=nz(-6,6);while(Math.abs(a)<2);const b=nz(-9,9);lhs=a*(x+b);s=`${sg(a)} · (x${tc(b)}) = ${sg(lhs)}`}
+  return {p:'Löse die Gleichung.',s,t:'x = {0}',im:'text',ans:[x],sol:`x = ${sg(x)}. Probe: Setze ${sg(x)} für x ein, dann ergeben beide Seiten ${sg(lhs)}.`}}
+function g7winkel(l){const m=l==='mix'?pick(['n','p','d']):l;
+  if(m==='n'){const a=rnd(20,160);return Math.random()<.5?{p:`Zwei Geraden schneiden sich. Ein Winkel ist α = ${a}°. Wie groß ist sein Nebenwinkel β?`,t:'β = {0}°',ans:[180-a],sol:`Nebenwinkel ergänzen sich zu 180°: 180° − ${a}° = ${180-a}°`}:{p:`Zwei Geraden schneiden sich. Ein Winkel ist α = ${a}°. Wie groß ist sein Scheitelwinkel?`,t:'{0}°',ans:[a],sol:'Scheitelwinkel sind gleich groß.'}}
+  if(m==='p'){const a=rnd(25,155),k=rnd(0,2),nm=['Stufenwinkel','Wechselwinkel','Nebenwinkel des Stufenwinkels'][k];return {p:`Zwei parallele Geraden werden von einer dritten Geraden geschnitten. Ein Winkel ist α = ${a}°. Wie groß ist der ${nm}?`,t:'{0}°',ans:[k<2?a:180-a],sol:k<2?`An geschnittenen Parallelen sind ${nm} gleich groß.`:`Der Stufenwinkel ist ${a}°, sein Nebenwinkel 180° − ${a}° = ${180-a}°.`}}
+  const k=rnd(0,3);
+  if(k===0){const a=rnd(20,110),b=rnd(20,150-a);return {p:`In einem Dreieck ist α = ${a}° und β = ${b}°. Wie groß ist γ?`,t:'γ = {0}°',ans:[180-a-b],sol:`Winkelsumme im Dreieck: 180° − ${a}° − ${b}° = ${180-a-b}°`}}
+  if(k===1){const b=rnd(20,85);return {p:`Ein gleichschenkliges Dreieck hat zwei Basiswinkel von je ${b}°. Wie groß ist der Winkel an der Spitze?`,t:'{0}°',ans:[180-2*b],sol:`180° − 2 · ${b}° = ${180-2*b}°`}}
+  if(k===2){const s=rnd(10,80)*2;return {p:`In einem gleichschenkligen Dreieck ist der Winkel an der Spitze ${s}°. Wie groß ist ein Basiswinkel?`,t:'{0}°',ans:[(180-s)/2],sol:`Die Basiswinkel sind gleich groß: (180° − ${s}°) : 2 = ${(180-s)/2}°`}}
+  const a=rnd(15,75);return {p:`Ein rechtwinkliges Dreieck hat einen Winkel von ${a}°. Wie groß ist der dritte Winkel?`,t:'{0}°',ans:[90-a],sol:`180° − 90° − ${a}° = ${90-a}°`}}
+
+const MODS={
+'m5-terme':{k:5,t:'Terme und Rechenregeln',s:'Punkt vor Strich, Klammern, Potenzen',ic:'( )',lv:[[1,'Punkt vor Strich'],[2,'Klammern'],[3,'Mit Potenzen']],g:g5terme},
+'m5-teiler':{k:5,t:'Teiler und Primzahlen',s:'Teilbarkeitsregeln, Potenzen, Primfaktorzerlegung',ic:'2·3',lv:[['t','Teilbarkeit'],['p','Potenzen'],['f','Primfaktoren'],['mix','Gemischt']],g:g5teiler},
+'m5-groessen':{k:5,t:'Größen umrechnen',s:'Länge, Masse, Zeit, Geld',ic:'km',lv:[[1,'Einfach'],[2,'Zwei Einheiten'],[3,'Zurück umwandeln']],g:g5groessen},
+'m5-flaeche':{k:5,t:'Flächen und Körper',s:'Rechteck, Quadrat, Quader, Würfel',ic:'cm²',lv:[['r','Rechteck und Quadrat'],['q','Quader und Würfel'],['mix','Gemischt']],g:g5flaeche},
+'m5-koord':{k:5,t:'Koordinatensystem',s:'Punkte ablesen',ic:'x|y',g:g5koord},
+'d5-wortarten':{k:5,de:1,t:'Wortarten',s:'Nomen, Verb, Adjektiv, Pronomen und mehr',ic:'Wa',bank:()=>B.wortarten.map(setItem(WA,'Welche Wortart hat das markierte Wort?'))},
+'d5-rs':{k:5,de:1,t:'Rechtschreibstrategien',s:'Verlängern, Ableiten, ss/ß, groß oder klein',ic:'ß',bank:()=>B.rs5.map(gapItem('Welche Schreibweise ist richtig?'))},
+'d5-rede':{k:5,de:1,t:'Wörtliche Rede',s:'Satzzeichen richtig setzen',ic:'„“',bank:()=>B.rede5.map(mcItem('Welcher Satz ist richtig gesetzt?'))},
+'m6-kuerzen':{k:6,t:'Brüche: Kürzen und Anteile',s:'Kürzen, Erweitern, Anteile berechnen',ic:'½',lv:[['k','Kürzen'],['e','Erweitern'],['a','Anteile'],['mix','Gemischt']],g:g6kuerzen},
+'m6-bruch':{k:6,t:'Rechnen mit Brüchen',s:'Plus, Minus, Mal, Geteilt',ic:'¾',lv:[[1,'Gleiche Nenner'],[2,'Verschiedene Nenner'],[3,'Mal und Geteilt']],g:g6bruch},
+'m6-dezimal':{k:6,t:'Dezimalzahlen und Prozent',s:'Umwandeln, Komma verschieben, rechnen',ic:'0,5',lv:[['b','Bruch → Dezimal'],['p','Prozent'],['k','Komma verschieben'],['r','Rechnen'],['mix','Gemischt']],g:g6dez},
+'m6-daten':{k:6,t:'Daten auswerten',s:'Mittelwert, Median, Spannweite',ic:'Ø',lv:[['m','Mittelwert'],['z','Median'],['s','Spannweite'],['mix','Gemischt']],g:g6daten},
+'d6-satzglieder':{k:6,de:1,t:'Satzglieder',s:'Subjekt, Prädikat, Objekte, Adverbiale',ic:'S P O',bank:()=>B.satzglieder.map(setItem(SGL,'Welches Satzglied ist markiert?'))},
+'d6-saetze':{k:6,de:1,t:'Satzreihe, Satzgefüge, Komma',s:'Haupt- und Nebensätze, Kommasetzung',ic:', ,',bank:()=>B.satzarten.map(setItem(SAL,'Welche Satzart ist das?')).concat(B.komma.map(mcItem('Welcher Satz hat die Kommas richtig?')))},
+'d6-tempus':{k:6,de:1,t:'Zeitformen',s:'Präteritum, Perfekt, Plusquamperfekt, Futur',ic:'⟲',bank:()=>B.tempus.map(setItem(TPS,'Welche Zeitform ist markiert?')).concat(B.formen.map(mcItem('Welche Form ist richtig?')))},
+'d6-passiv':{k:6,de:1,t:'Aktiv und Passiv',s:'Erkennen und umformen',ic:'A/P',bank:()=>B.passiv.map(mcItem('Aktiv oder Passiv?'))},
+'m7-rational':{k:7,t:'Rationale Zahlen',s:'Rechnen mit negativen Zahlen',ic:'±',lv:[[1,'Plus und Minus'],[2,'Mal und Geteilt'],[3,'Gemischt']],g:g7rat},
+'m7-zuordnung':{k:7,t:'Zuordnungen und Dreisatz',s:'proportional und antiproportional',ic:'↔',lv:[['p','proportional'],['a','antiproportional'],['mix','Gemischt']],g:g7zuord},
+'m7-prozent':{k:7,t:'Prozentrechnung',s:'Prozentwert, Prozentsatz, Grundwert',ic:'%',lv:[['w','Prozentwert'],['p','Prozentsatz'],['g','Grundwert'],['v','Preise ändern'],['mix','Gemischt']],g:g7proz},
+'m7-gleichung':{k:7,t:'Lineare Gleichungen',s:'Gleichungen umformen und lösen',ic:'x=',lv:[[1,'ax + b = c'],[2,'x auf beiden Seiten'],[3,'Mit Klammern']],g:g7gl},
+'m7-winkel':{k:7,t:'Winkel',s:'Nebenwinkel, Parallelen, Dreiecke',ic:'∠',lv:[['n','Neben- und Scheitelwinkel'],['p','An Parallelen'],['d','Im Dreieck'],['mix','Gemischt']],g:g7winkel},
+'d7-konj':{k:7,de:1,t:'Indirekte Rede',s:'Konjunktiv I richtig bilden',ic:'„…“',bank:()=>B.konj.map(mcItem('Setze die indirekte Rede richtig.'))},
+'d7-glied':{k:7,de:1,t:'Gliedsätze',s:'Subjekt-, Objekt-, Adverbial-, Attributsatz',ic:'NS',bank:()=>B.glied.map(setItem(GSL,'Welcher Gliedsatz ist markiert?'))},
+'d7-dass':{k:7,de:1,t:'das oder dass?',s:'Pronomen oder Konjunktion',ic:'ss',bank:()=>B.dass.map(gapItem('Setze richtig ein.'))},
+'d7-zeit':{k:7,de:1,t:'Zeitangaben: groß oder klein?',s:'am Abend, abends, heute Abend',ic:'Aa',bank:()=>B.zeit.map(gapItem('Groß oder klein?'))},
+'d7-stil':{k:7,de:1,t:'Sprachliche Mittel',s:'Vergleich, Metapher, Personifikation …',ic:'≈',bank:()=>B.stil.map(setItem(SML,'Welches sprachliche Mittel ist das?'))}
+};
+const CLSINFO={5:'Erprobungsstufe. Mathe: Rechenregeln, Teilbarkeit, Größen, Flächen und Körper, Koordinaten. Deutsch: Wortarten, Rechtschreibstrategien, wörtliche Rede und Erzählungen.',6:'Mathe: Brüche, Dezimalzahlen, Prozent als Anteil und Daten. Deutsch: Satzglieder, Satzgefüge und Kommas, Zeitformen, Aktiv und Passiv, Märchen.',7:'Mathe: rationale Zahlen, Zuordnungen, Prozente, Gleichungen und Winkel. Deutsch: indirekte Rede, Gliedsätze, das/dass, Zeitangaben, sprachliche Mittel und Balladen.'};
+
+/* Allgemeine Aufgabe: Eingabefelder oder Auswahl */
+function renderGen(b,t){
+  b.innerHTML=(t.p?`<p class="wt">${t.p}</p>`:'')+(t.s?`<p class="sent">${t.s}</p>`:'')+(t.draw?`<div class="fig" style="height:${t.fh||300}px"><svg role="img" aria-label="Zeichnung"></svg></div>`:'')+
+    (t.t?`<div class="task g">${t.t.replace(/\{(\d)\}/g,(_,n)=>`<input class="num ${t.w&&t.w[n]||''}" inputmode="${t.im||'numeric'}" autocomplete="off" autocapitalize="off" spellcheck="false" data-i="${n}" aria-label="Antwort">`)}</div>`:'')+
+    (t.o?`<div class="opts">${shuffle(t.o).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`:'')+'<p class="why" hidden></p>';
+  const ins=$$('input',b).sort((x,y)=>x.dataset.i-y.dataset.i),why=$('.why',b);let sel=null;
+  if(t.draw){const svg=$('svg',b);if(curRO)curRO.disconnect();curRO=new ResizeObserver(()=>t.draw(svg));curRO.observe(svg)}
+  b.addEventListener('click',e=>{const sy=e.target.closest('[data-say]');if(sy)speak(sy.dataset.say,.85,'en')});
+  if(t.o)b.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o||o.disabled)return;sel=o;const c=b.parentElement.querySelector('.chk');if(c)c.click()});
+  const api={auto:!!t.o,noRetry:!!t.o&&t.o.length<=2,msg:null,
+    check(){api.msg=null;
+      if(t.o){if(!sel)return null;const ok=sel.dataset.o===t.o[0];sel.classList.add(ok?'ok':'bad');if(!ok){sel.disabled=true;sel=null}return ok}
+      if(ins.some(x=>!x.value.trim()))return null;const vals=ins.map(x=>x.value);
+      if(t.chk){const ok=t.chk(vals);ins.forEach(x=>mark(x,ok));return ok}
+      if(t.frac){const z=parseNum(vals[0]),n=parseNum(vals[1]),ok=z===t.ans[0]&&n===t.ans[1];ins.forEach(x=>mark(x,ok));if(!ok&&n&&near(z*t.ans[1],t.ans[0]*n))api.msg='Der Wert stimmt. Jetzt noch vollständig kürzen!';return ok}
+      let ok=true;ins.forEach((x,i)=>{const g=near(parseNum(x.value),t.ans[i]);mark(x,g);if(!g)ok=false});return ok},
+    show(){if(t.o)$$('.opt',b).forEach(x=>{if(x.dataset.o===t.o[0])x.classList.add('ok')});else ins.forEach((x,i)=>{x.value=typeof t.ans[i]==='number'?fmtD(t.ans[i]):t.ans[i];mark(x,true)})},
+    after(){$$('.opt',b).forEach(x=>x.disabled=true);if(t.gap){const g=$('.gap',b);if(g){g.textContent=t.gap;g.classList.add('ok')}}if(t.sol){why.hidden=false;why.innerHTML=t.sol}}};
+  return api;
+}
+function viewMod(k,id){
+  const M=MODS[id];let l=pref('lv-'+id,M.lv?M.lv[0][0]:1);if(M.lv&&!M.lv.some(x=>String(x[0])===String(l)))l=M.lv[0][0];
+  app.innerHTML=crumbs(M.t,k)+`<h1>${M.t}</h1><p class="intro">${M.en?'Wähle die richtige Form oder tippe das englische Wort. Nach jeder Aufgabe siehst du eine kurze Erklärung.':M.de?'Lies genau und wähle die richtige Antwort. Nach jeder Aufgabe siehst du eine kurze Erklärung.':'Rechne und tippe das Ergebnis ein. <b>Enter</b> prüft, noch einmal <b>Enter</b> geht weiter. Kommazahlen schreibst du mit Komma.'}</p>${M.lv&&M.lv.length>1?`<div class="setrow">${seg('lv','Thema',M.lv,l)}</div>`:''}<div class="paper" id="ex"></div>`;
+  const ex=$('#ex');digitsOnly(ex);
+  const start=()=>{if(M.bank){const items=M.bank();let q=[];runRound(ex,`k${k}-${id}`,()=>{if(!q.length)q=shuffle(items);return q.pop()},renderGen,Math.min(10,items.length))}
+    else runRound(ex,`k${k}-${id}`,()=>M.g(isNaN(+l)?l:+l),renderGen)};
+  if(M.lv&&M.lv.length>1)bindSeg('lv',v=>{l=v;setPref('lv-'+id,v);start()});
+  start();
+}
+function viewClass(k){
+  const ms=Object.keys(MODS).filter(id=>MODS[id].k===k),tx=allTexts().filter(t=>(t.cls||4)===k&&t.lang!=='en').length;
+  const T=id=>{const M=MODS[id];return tile(`k${k}-${id}`,M.ic,M.t,M.s,`k${k}-${id}`,M.en?2:M.de,k)};const txe=allTexts().filter(t=>(t.cls||4)===k&&t.lang==='en').length;
+  app.innerHTML=navBar()+`<div class="prevhead" style="--col:var(--k${k});color:${k===7?'#152238':'#fff'}"><h1>Klasse ${k} <span style="white-space:nowrap">· Gymnasium</span></h1><p>${CLSINFO[k]}</p></div>
+  <div class="cols3"><section class="paper"><h2>Mathematik</h2><div class="tiles">${ms.filter(i=>!MODS[i].de&&!MODS[i].en).map(T).join('')}</div></section>
+  <section class="sec" style="margin:0"><h2>Deutsch</h2><div class="tiles">${tile(`k${k}-lesen`,'Aa','Lesen und verstehen',`${tx} Text${tx===1?'':'e'} mit Fragen, Rechtschreibung und Diktat. Neue Texte aus dem Internet oder von der KI.`,'',1,k)}${ms.filter(i=>MODS[i].de).map(T).join('')}</div></section>
+  <section class="sec" style="margin:0"><h2>Englisch</h2><div class="tiles">${tile(`k${k}-en-lesen`,'Read','Reading – Texte verstehen',`${txe} Text${txe===1?'':'e'} mit Fragen, Schreibaufgabe und Diktat zum Anhören. Neue Texte aus dem Internet oder von der KI.`,'',2,k)}${ms.filter(i=>MODS[i].en).map(T).join('')}</div></section></div>
+  <p class="note">Themen nach dem Kernlehrplan Gymnasium NRW (G9). Die genaue Reihenfolge legt jede Schule in ihrem schulinternen Lehrplan fest.</p>`;
+}
+
+/* ---------- Englisch Klassen 5–7 (Kernlehrplan Englisch Gymnasium NRW) ---------- */
+TEXTS.push(
+{id:'emma',cls:5,lang:'en',title:'My new school',type:'Personal text',text:`Hi! My name is Emma and I am eleven years old. I live in Leeds with my mum, my dad and my little brother Sam. We have got a cat called Pepper.
+
+This year I go to a new school. It is big and there are 900 students. My form teacher is Mr Clarke. He is very nice and funny. My favourite subject is art because I love drawing. I don't like maths very much, but I always do my homework.
+
+After school I play hockey on Tuesdays and Thursdays. On Fridays I meet my best friend Aisha. We often go to the park or watch films together.
+
+What about you? What is your favourite subject?`,
+mc:[{q:'How old is Emma?',o:['eleven','ten','twelve','nine'],k:'V'},{q:"What is the name of Emma's cat?",o:['Pepper','Sam','Aisha','Clarke'],k:'V'},{q:"What is Emma's favourite subject?",o:['art','maths','English','sport'],k:'V'},{q:'When does Emma play hockey?',o:['on Tuesdays and Thursdays','on Fridays','every day','on Mondays'],k:'V'},{q:'What kind of text is this?',o:['A girl writes about herself.','A newspaper report','A poem','A recipe'],k:'A'},{q:'Why does Emma ask a question at the end?',o:['She wants the reader to think about himself or herself.','She does not know the answer.','She is angry.','She wants to tell a joke.'],k:'A'}],
+opens:[{q:'Write 3–4 sentences about yourself like Emma: name, age, family, favourite subject.',m:'My name is Tom. I am eleven years old. I have got a sister and a dog. My favourite subject is sport because I like football.'}],sp:[],
+dict:['We have got a cat called Pepper.','My favourite subject is art because I love drawing.']},
+{id:'seaside',cls:6,lang:'en',title:'A day at the seaside',type:'Story',text:`Last summer, Ben and his family went to Brighton for a day. They left home early in the morning and arrived at the beach at ten o'clock. The sun was hot and the sea was blue.
+
+First, Ben and his sister Lucy built a big sandcastle. Then they swam in the sea, but the water was very cold! At lunchtime, Dad bought fish and chips for everybody. Suddenly a seagull flew down and stole one of Ben's chips. Everybody laughed – everybody except Ben.
+
+In the afternoon they walked along the pier and played games. Lucy won a small teddy bear. Ben didn't win anything, but he wasn't sad, because Mum bought him an ice cream.
+
+On the way home, Ben was so tired that he fell asleep in the car. "That was the best day of the summer," Lucy said.`,
+mc:[{q:'Where did the family go?',o:['to Brighton','to London','to the mountains','to a lake'],k:'V'},{q:'What did the seagull do?',o:["It stole one of Ben's chips.",'It bit Lucy.','It flew into the car.','It sat on the sandcastle.'],k:'V'},{q:'What did Lucy win?',o:['a small teddy bear','an ice cream','a sandcastle','fish and chips'],k:'V'},{q:'Which tense tells the story?',o:['simple past','simple present','present progressive','will-future'],k:'A'},{q:'Why did everybody laugh "except Ben"?',o:['Ben was annoyed because he lost a chip.','Ben did not hear the joke.','Ben was asleep.','Ben was in the sea.'],k:'A'},{q:'How did Ben feel on the way home?',o:['very tired','angry','bored','afraid'],k:'A'}],
+opens:[{q:'Write about a great day out. Use the simple past (4–5 sentences).',m:'Last Sunday we went to the zoo. We saw lions and elephants. My brother fed a goat. We ate pizza for lunch. It was a great day.'}],sp:[],
+dict:['They left home early in the morning.','Lucy won a small teddy bear.']},
+{id:'phone',cls:7,lang:'en',title:'The lost phone',type:'Story',text:`Maya has lived in Manchester since she was six. Last Saturday she took the bus into the city to meet her friends. When she got off the bus, she realised that her phone wasn't in her pocket.
+
+"Oh no! I've lost my phone!" she shouted. Her friends tried to call it, but nobody answered. Maya was worried. All her photos were on that phone, and her parents would be angry.
+
+Then her friend Josh had an idea. "If we go to the bus station, we'll find the lost property office." They walked there quickly. The woman at the desk smiled. "A bus driver has just brought in a phone with a green case. Is this yours?"
+
+Maya almost cried with happiness. Since that day, she has always checked her pockets before she gets off a bus. "I've learned my lesson," she says. "And I've also learned that most people are honest."`,
+mc:[{q:'How long has Maya lived in Manchester?',o:['since she was six','for six months','since last Saturday','for two weeks'],k:'V'},{q:'Who brought the phone to the office?',o:['a bus driver','Josh','her parents','a police officer'],k:'V'},{q:'What colour is the phone case?',o:['green','black','red','blue'],k:'V'},{q:'"I\'ve lost my phone!" Why is the present perfect used here?',o:['The action has a result now: the phone is gone.','It happened a long time ago.','It will happen in the future.','It is a habit.'],k:'A'},{q:'Which sentence is a conditional sentence (type 1)?',o:["If we go to the bus station, we'll find the lost property office.",'Maya almost cried with happiness.','Her friends tried to call it.','She took the bus into the city.'],k:'A'},{q:'What is the message of the story?',o:['Be careful – and most people are honest.','Never take the bus.','Phones are not important.','Friends are always wrong.'],k:'A'}],
+opens:[{q:'Have you ever lost something important? Write 4–5 sentences. Use the present perfect and the simple past.',m:'I have lost my key twice. Last year I lost it at the swimming pool. I looked everywhere. Then the lifeguard found it. Since then I have always kept it in my bag.'}],sp:[],
+dict:['Maya has lived in Manchester since she was six.','A bus driver has just brought in a phone.']}
+);
+const enorm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[.!?]/g,'').trim().replace(/^(to|a|an|the)\s+/,'').replace(/\s+/g,' ');
+const vocItem=([de,en])=>{const alts=en.split('|');return {p:'Übersetze ins Englische.',s:`<b>${esc(de)}</b>`,t:'{0}',w:['wide'],im:'text',ans:[alts[0]],chk:v=>alts.some(x=>enorm(x)===enorm(v[0])),sol:`${esc(alts.join(' / '))} <button type="button" class="btn ghost sp-only" data-say="${esc(alts[0])}" style="min-height:36px;padding:2px 12px;margin-left:6px">Anhören</button>`}};
+const enGap=(p,rule)=>([s,o,sol])=>({p,s:esc(s).replace(/___/g,'<span class="gap">?</span>'),o,gap:o[0].includes('…')?null:o[0],sol:sol||rule});
+const EB={
+be:[['I ___ eleven years old.',['am','is','are']],['My sister ___ a cat.',['has got','have got','is']],['They ___ from London.',['are','is','am']],['___ you got a brother?',['Have','Has','Are']],['It ___ my birthday today.',['is','are','am']],['We ___ got a big garden.',['have','has','are']],['He ___ very tall.',['is','are','has']],['___ your parents at home?',['Are','Is','Am']],['Tom ___ got blue eyes.',['has','have','is']],['I ___ not hungry.',['am','is','are']]],
+pres:[['She ___ to school by bus.',['goes','go','going']],['My friends ___ football on Fridays.',['play','plays','playing']],['___ you like pizza?',['Do','Does','Are']],['___ Tom live in Leeds?',['Does','Do','Is']],['He ___ like vegetables.',["doesn't","don't","isn't"]],['We ___ watch TV in the morning.',["don't","doesn't","aren't"]],['My dad ___ the dishes every evening.',['washes','washs','wash']],['Lucy ___ her homework after lunch.',['does','do','dos']],['The cat ___ on my bed.',['sleeps','sleep','sleeping']],['___ your sister speak French?',['Does','Do','Is']],['My brother ___ his room every Saturday.',['tidies','tidys','tidy']]],
+prog:[['Look! The baby ___.',['is sleeping','sleeps','sleep'],'Signalwort „Look!“: Es passiert gerade → present progressive (am/is/are + -ing).'],['I usually ___ to school.',['walk','am walking','walks'],'Signalwort „usually“: Gewohnheit → simple present.'],['Be quiet! Dad ___ on the phone.',['is talking','talks','talk'],'Es passiert jetzt → present progressive.'],['We ___ English every Monday.',['have','are having','has'],'„every Monday“: regelmäßig → simple present.'],['What ___ you ___ right now?',['are … doing','do … do','does … do'],'„right now“ → present progressive.'],['She often ___ her grandma.',['visits','is visiting','visit'],'„often“ → simple present, he/she/it mit -s.'],['Listen! Somebody ___ the piano.',['is playing','plays','play'],'„Listen!“ → present progressive.'],['At the moment they ___ a film.',['are watching','watch','watches'],'„at the moment“ → present progressive.'],['He never ___ coffee.',['drinks','is drinking','drink'],'„never“ → simple present.'],['It ___ now. Take an umbrella!',['is raining','rains','rain'],'„now“ → present progressive.']],
+qw:[['___ is your name? – Emma.',['What','Where','Who']],['___ do you live? – In Leeds.',['Where','When','Why']],['___ is your birthday? – In May.',['When','Where','Who']],['___ old are you? – Eleven.',['How','What','Why']],['___ is your teacher? – Mr Clarke.',['Who','What','Where']],['___ are you sad? – Because my cat is ill.',['Why','How','When']],['___ much is the T-shirt? – £10.',['How','What','Which']],['___ colour is your bike? – Red.',['What','How','Who']],['___ book is yours, the red one or the blue one?',['Which','Who','How']]],
+past:[['Yesterday I ___ to the cinema.',['went','goed','go']],['Last week we ___ a great film.',['saw','seed','see']],['She ___ her homework yesterday evening.',["didn't do","didn't did","not did"]],['___ you ___ the match last night?',['Did … watch','Did … watched','Do … watched']],['They ___ in Spain last summer.',['were','was','are']],['I ___ very tired after the trip.',['was','were','am']],['He ___ a sandwich for lunch.',['bought','buyed','buy']],["We ___ the bus at 8 o'clock.",['caught','catched','catch']],['My dog ___ my shoe!',['ate','eated','eat']],['The children ___ in the park.',['played','plaied','plaid']],['Where ___ you yesterday?',['were','was','did']],['She ___ a letter to her grandma.',['wrote','writed','write']]],
+comp:[['An elephant is ___ than a horse.',['bigger','more big','biger']],['This is the ___ day of my life!',['best','goodest','most good'],'good – better – best (unregelmäßig).'],['Maths is ___ than art for me.',['more difficult','difficulter','most difficult'],'Lange Adjektive: more … / the most …'],['My bike is ___ than yours.',['faster','more fast','fastest']],['Mount Everest is the ___ mountain in the world.',['highest','most high','higher']],['Today the weather is ___ than yesterday.',['worse','badder','more bad'],'bad – worse – worst (unregelmäßig).'],['Lucy is as tall ___ her brother.',['as','than','like'],'Gleichheit: as … as.'],['This film is the ___ interesting of all.',['most','more','best']],["My room is ___ than my sister's.",['tidier','tidyer','more tidy'],'-y wird zu -ier.'],['Ben is ___ than Tom.',['happier','happyer','more happy'],'-y wird zu -ier.']],
+fut:[['Look at the clouds! It ___ rain.',['is going to','will to','goes to'],'Es gibt ein sichtbares Anzeichen → going to.'],['I think Germany ___ win the match.',['will','is going','goes'],'Vermutung mit „I think“ → will.'],['We ___ visit Grandma next weekend. We bought the tickets yesterday.',['are going to','will to','go to'],'Fester Plan → going to.'],['Wait, I ___ help you with your bag!',["'ll","am going","going"],'Spontane Entscheidung → will.'],['Maybe it ___ snow tomorrow.',['will','is going','goes'],'Vermutung mit „maybe“ → will.'],['She ___ be a doctor. She has already planned it.',['is going to','will to','go to'],'Plan oder Absicht → going to.'],['I promise I ___ tell anybody.',["won't","am not going","don't going"],'Versprechen → will / won\'t.'],['___ you ___ play football after school?',['Are … going to','Will … going to','Do … going to'],'Frage nach einem Plan: Are you going to …?']],
+some:[['Have you got ___ brothers?',['any','some','much'],'Fragen und Verneinungen: any.'],["I'd like ___ tea, please.",['some','any','many'],'Bitten und Angebote: some.'],["There isn't ___ milk in the fridge.",['any','some','many'],'Verneinung: any.'],['How ___ apples do you need?',['many','much','some'],'Zählbar (apples) → many.'],['How ___ money have you got?',['much','many','any'],'Nicht zählbar (money) → much.'],["We've got ___ biscuits. Do you want one?",['some','any','much'],'Bejahter Satz: some.'],['There are ___ people in the park today.',['a lot of','much','any'],'Viele in bejahten Sätzen: a lot of.'],['Would you like ___ cake?',['some','any','many'],'Angebot: some.'],["I haven't got ___ time.",['much','many','some'],'Nicht zählbar (time) + Verneinung → much.']],
+perf:[['I ___ my homework. Can I go out now?',['have finished','finished','finish'],'Ergebnis jetzt wichtig → present perfect.'],['We ___ to Paris last year.',['went','have gone','have been going'],'„last year“ → simple past.'],['She ___ in Berlin since 2020.',['has lived','lived','lives'],'„since“ → present perfect.'],['___ you ever ___ sushi?',['Have … eaten','Did … eat','Have … ate'],'„ever“ → present perfect mit 3. Form.'],['Yesterday he ___ his bike.',['repaired','has repaired','repairs'],'„yesterday“ → simple past.'],['I ___ this film three times.',['have seen','saw','have saw'],'Erfahrung bis jetzt → present perfect (see – saw – seen).'],['They ___ each other for five years.',['have known','know','knew'],'„for five years“ bis heute → present perfect.'],['When ___ you ___ the news?',['did … hear','have … heard','do … heard'],'Frage mit „When“ → simple past.'],['Oh no! I ___ my key!',['have lost','lost','losed'],'Folge jetzt: Der Schlüssel ist weg → present perfect.'],['He ___ just ___ home.',['has … come','have … come','has … came'],'„just“ → present perfect (come – came – come).']],
+cond:[['If it rains, we ___ at home.',['will stay','stay','would stay']],['If you ___ hard, you will pass the test.',['work','will work','worked']],['She will be angry if you ___ late.',['are','will be','were']],["If I ___ time, I'll help you.",['have','will have','had']],["We ___ the bus if we don't hurry.",['will miss','miss','missed']],['If he ___ his homework, he can play.',['finishes','will finish','finish']],['If the weather is nice, we ___ a picnic.',["'ll have",'have had','would had']],["If you don't eat breakfast, you ___ hungry.",["'ll be",'are being','were']]],
+adv:[['She sings ___.',['beautifully','beautiful','beautifuly']],['He is a ___ driver.',['careful','carefully','carefuly']],['Please speak ___.',['slowly','slow','slowlly']],['The test was ___.',['easy','easily','easyly']],['Tom did the test ___.',['easily','easy','easyly']],['They play football very ___.',['well','good','goodly']],['She runs ___.',['fast','fastly','fastely']],['The music is too ___.',['loud','loudly','loudy']],['He answered ___.',['angrily','angry','angryly']],["It's a ___ day.",['lovely','lovelily','love']]],
+rel:[['The boy ___ lives next door is my friend.',['who','which','where']],['This is the book ___ I told you about.',['which','who','whose']],["That's the girl ___ mother is a pilot.",['whose','who','which']],['The town ___ I was born is small.',['where','which','who']],['I like films ___ are funny.',['which','who','whose']],['The teacher ___ helped me was nice.',['who','which','where']],['Is this the bag ___ you lost?',['which','who','where']],['The man ___ car was stolen called the police.',['whose','who','which']],['Do you know the café ___ we met?',['where','which','who']]],
+v5:[['die Schule','school'],['der Bruder','brother'],['die Schwester','sister'],['der Freund / die Freundin','friend'],['das Haus','house'],['der Hund','dog'],['die Katze','cat'],['das Buch','book'],['der Lehrer / die Lehrerin','teacher'],['das Fenster','window'],['die Tür','door'],['der Tisch','table'],['Montag','Monday'],['Mittwoch','Wednesday'],['grün','green'],['groß (Person)','tall'],['essen','eat'],['trinken','drink'],['spielen','play'],['lesen','read'],['der Apfel','apple'],['das Frühstück','breakfast'],['das Zimmer','room'],['das Fahrrad','bike|bicycle'],['die Hausaufgaben','homework'],['schwimmen','swim'],['der Geburtstag','birthday'],['das Lieblingsfach','favourite subject|favorite subject']],
+v6:[['das Wetter','weather'],['die Ferien','holidays|holiday|vacation'],['der Strand','beach'],['das Meer','sea'],['das Wochenende','weekend'],['gestern','yesterday'],['die Stadt','town|city'],['der Bahnhof','station|train station'],['teuer','expensive'],['billig','cheap'],['gewinnen','win'],['verlieren','lose'],['die Insel','island'],['das Gemüse','vegetables'],['die Reise','journey|trip'],['ankommen','arrive'],['vergessen','forget'],['langsam','slow'],['der Berg','mountain'],['der Wald','forest|wood|woods'],['hungrig','hungry'],['die Brücke','bridge'],['kaufen','buy'],['bezahlen','pay']],
+v7:[['die Umwelt','environment'],['die Erfahrung','experience'],['entscheiden','decide'],['die Meinung','opinion'],['überzeugen','convince|persuade'],['der Erfolg','success'],['gefährlich','dangerous'],['ehrlich','honest'],['die Zukunft','future'],['sich erinnern','remember'],['verbessern','improve'],['vielleicht','maybe|perhaps'],['das Geräusch','noise|sound'],['der Nachbar','neighbour|neighbor'],['beschreiben','describe'],['erklären','explain'],['wahrscheinlich','probably'],['das Gesetz','law'],['die Gesellschaft','society'],['der Unfall','accident'],['das Ziel','goal|aim|target'],['zuverlässig','reliable'],['die Wahl','choice|election'],['die Gesundheit','health']]
+};
+Object.assign(MODS,{
+'e5-be':{k:5,en:1,t:'to be und have got',s:'am, is, are – have got, has got',ic:'be',bank:()=>EB.be.map(enGap('Setze die richtige Form ein.','I am, you/we/they are, he/she/it is. I/you/we/they have got, he/she/it has got.'))},
+'e5-pres':{k:5,en:1,t:'Simple present',s:'he/she/it mit -s, Fragen und Verneinung mit do/does',ic:'-s',bank:()=>EB.pres.map(enGap('Setze die richtige Form ein.','he/she/it: Verb + -s (goes, washes, tidies). Fragen und Verneinung mit do/does – danach die Grundform.'))},
+'e5-prog':{k:5,en:1,t:'Present progressive',s:'Was gerade passiert – oder was immer passiert?',ic:'-ing',bank:()=>EB.prog.map(enGap('Simple present oder present progressive?',''))},
+'e5-qw':{k:5,en:1,t:'Fragewörter',s:'What, Where, When, Who, Why, How …',ic:'?',bank:()=>EB.qw.map(enGap('Welches Fragewort passt?','What = was, Where = wo, When = wann, Who = wer, Why = warum, How = wie, Which = welche(r).'))},
+'e5-vok':{k:5,en:1,t:'Vokabeln Klasse 5',s:'Schule, Familie, Zuhause, Freizeit',ic:'A–Z',bank:()=>EB.v5.map(vocItem)},
+'e6-past':{k:6,en:1,t:'Simple past',s:'regelmäßige und unregelmäßige Verben, did',ic:'-ed',bank:()=>EB.past.map(enGap('Setze die richtige Form ein.','Simple past: regelmäßig mit -ed, unregelmäßige Verben lernen (go – went, see – saw). Fragen und Verneinung mit did + Grundform.'))},
+'e6-comp':{k:6,en:1,t:'Steigerung',s:'bigger, the biggest, more interesting',ic:'>',bank:()=>EB.comp.map(enGap('Setze die richtige Form ein.','Kurze Adjektive: -er / the -est. Lange Adjektive: more / the most.'))},
+'e6-fut':{k:6,en:1,t:'will oder going to',s:'Zukunft ausdrücken',ic:'→',bank:()=>EB.fut.map(enGap('will oder going to?',''))},
+'e6-some':{k:6,en:1,t:'some, any, much, many',s:'Mengenangaben',ic:'∑',bank:()=>EB.some.map(enGap('Was passt?',''))},
+'e6-vok':{k:6,en:1,t:'Vokabeln Klasse 6',s:'Reisen, Wetter, Stadt, Einkaufen',ic:'A–Z',bank:()=>EB.v6.map(vocItem)},
+'e7-perf':{k:7,en:1,t:'Present perfect',s:'oder simple past? Signalwörter erkennen',ic:'have',bank:()=>EB.perf.map(enGap('Present perfect oder simple past?',''))},
+'e7-cond':{k:7,en:1,t:'If-Sätze Typ 1',s:'If it rains, we will stay at home.',ic:'if',bank:()=>EB.cond.map(enGap('Setze die richtige Form ein.','If-Satz: simple present. Hauptsatz: will + Grundform.'))},
+'e7-adv':{k:7,en:1,t:'Adjektiv oder Adverb',s:'careful oder carefully?',ic:'-ly',bank:()=>EB.adv.map(enGap('Adjektiv oder Adverb?','Das Adverb (meist -ly) beschreibt, wie jemand etwas tut. Das Adjektiv beschreibt ein Nomen oder steht nach be. Ausnahmen: good → well, fast → fast.'))},
+'e7-rel':{k:7,en:1,t:'Relativsätze',s:'who, which, whose, where',ic:'who',bank:()=>EB.rel.map(enGap('Welches Relativpronomen passt?','who = Personen, which = Dinge und Tiere, whose = wessen, where = Ort. „that“ geht für Personen und Dinge.'))},
+'e7-vok':{k:7,en:1,t:'Vokabeln Klasse 7',s:'Umwelt, Meinungen, Gesellschaft',ic:'A–Z',bank:()=>EB.v7.map(vocItem)}
+});
+CLSINFO[5]+=' Englisch: to be, simple present, present progressive, Fragewörter, Grundwortschatz.';
+CLSINFO[6]+=' Englisch: simple past, Steigerung, will und going to, some/any.';
+CLSINFO[7]+=' Englisch: present perfect, if-Sätze, Adverbien, Relativsätze.';
+const LVL_EN={5:{lv:'A1',gr:'to be, have got, simple present, present progressive',len:[80,120,170]},6:{lv:'A1 bis A2',gr:'simple past, going to, will, Steigerung der Adjektive',len:[120,180,240]},7:{lv:'A2',gr:'present perfect, simple past, will-future, if-Sätze Typ 1, Relativsätze',len:[160,240,320]}};
+const GENERIC_EN=[{q:'What is the text about? Write 2–3 sentences in English.'},{q:'Find five new words in the text. Write them down with the German translation.'},{q:'What did you like or not like about the text? Why? (2–3 sentences in English)'}];
+function claudePromptEn(kind,o,k){const L=LVL_EN[k];
+  let p=`Du erstellst Englisch-Übungen für ein Kind der ${k}. Klasse am Gymnasium in Nordrhein-Westfalen (Kernlehrplan Englisch, Niveau ${L.lv}, Grammatik dieser Stufe: ${L.gr}). Antworte NUR mit gültigem JSON in genau diesem Format:
+{"title":"short English title","type":"Story oder Report oder Email oder Dialogue oder Description oder Poem",${kind==='write'?'"text":"the whole English text, paragraphs separated by \\n\\n",':''}"mc":[{"q":"simple English question","opts":["A","B","C","D"],"a":0,"kind":"Verstehen"}],"open":{"q":"English writing task","model":"short English model answer"},"dictation":["sentence from the text","sentence from the text"]}
+Regeln: 6 Fragen in "mc", alle auf Englisch und in einfacher Sprache: 3 mit "kind":"Verstehen" (Inhalt, Einzelheiten) und 3 mit "kind":"Analysieren" (text type, feelings of characters, which tense is used and why, purpose of the text). Jede Frage hat 4 Antworten, genau eine ist richtig, "a" ist ihr Index. Eine offene Schreibaufgabe auf Englisch, die die Grammatik dieser Stufe übt, mit kurzer Musterantwort. 2 Diktatsätze wörtlich aus dem Text mit je 6 bis 14 Wörtern.`;
+  if(kind==='write')p+=`\nSchreibe zuerst einen neuen englischen Text für Klasse ${k} (Niveau ${L.lv}): Textsorte "${o.type}", Thema "${o.topic}", etwa ${o.len} Wörter, sachlich richtig, kindgerecht, mit der Grammatik dieser Stufe.`;
+  else p+=`\nGib den Text selbst NICHT zurück (lass "text" weg). Hier ist der Text:\n"""${o.text}"""`;
+  return p;
+}
+function viewNewEn(k){const L=LVL_EN[k];
+  app.innerHTML=crumbs('Neuen Text laden',k,['#k'+k+'-en-lesen','Zurück zu den Texten','Zu den Texten'])+`<h1>Neuen englischen Text laden</h1><p class="intro">Kopiere einen englischen Text von einer Seite für Kinder und Jugendliche und füge ihn hier ein. Die App macht daraus Fragen, eine Schreibaufgabe und ein Diktat zum Anhören.</p>
+  <div class="cols">
+   <section class="sec"><h2>Text aus dem Internet einfügen</h2>
+    <div class="links"><a href="https://www.bbc.co.uk/newsround" target="_blank" rel="noopener">BBC Newsround<span>Nachrichten für Kinder</span></a><a href="https://www.natgeokids.com/uk/" target="_blank" rel="noopener">National Geographic Kids<span>Tiere, Natur, Wissen</span></a><a href="https://simple.wikipedia.org/" target="_blank" rel="noopener">Simple English Wikipedia<span>Lexikon in einfachem Englisch</span></a><a href="https://learnenglishkids.britishcouncil.org/read-uk" target="_blank" rel="noopener">LearnEnglish Kids<span>Lesetexte vom British Council</span></a></div>
+    <label class="f" for="nt">Titel</label><input type="text" id="nt" placeholder="z. B. Life in London">
+    <label class="f" for="nu">Webadresse der Quelle (freiwillig)</label><input type="url" id="nu" placeholder="https://…">
+    <label class="f" for="nx">Text</label><textarea id="nx" style="min-height:200px" placeholder="Paste the text here …" lang="en"></textarea>
+    <div class="row"><button type="button" class="btn" id="go1">Aufgaben erstellen</button></div><div id="st1"></div>
+    <p class="note no-ai">Ohne die KI erstellt die App ein Diktat und offene Aufgaben. Mit der KI kommen passende Verständnis- und Analysefragen auf Englisch dazu.</p>
+   </section>
+   <section class="sec"><h2>Text von der KI schreiben lassen</h2>
+    <div class="ai-only"><label class="f" for="wt">Thema</label><input type="text" id="wt" placeholder="z. B. A trip to London">
+     <label class="f" for="wy">Textsorte</label><select id="wy">${['Story','Email','Dialogue','Report','Description','Poem'].map(x=>`<option>${x}</option>`).join('')}</select>
+     <label class="f" for="wl">Länge</label><select id="wl">${L.len.map((n,i)=>`<option value="${n}"${i===1?' selected':''}>${['kurz','mittel','lang'][i]} (etwa ${n} Wörter)</option>`).join('')}</select>
+     <div class="row"><button type="button" class="btn" id="go2">Text schreiben lassen</button></div><div id="st2"></div></div>
+    <p class="no-ai" style="margin:0">Diese Funktion braucht die KI. Sie ist in dieser Ansicht gerade nicht verfügbar.</p>
+   </section>
+  </div>`;
+  const status=(el,t,bad)=>{el.innerHTML=`<p class="${bad?'fb no':'note'}" style="text-align:left">${esc(t)}</p>`};
+  const fin=T=>{T.cls=k;T.lang='en';T.sp=[];store.texts=(store.texts||[]).concat(T);save();location.hash='k'+k+'-text-'+T.id};
+  $('#go1').onclick=async ev=>{const btn=ev.currentTarget,st=$('#st1');let text=$('#nx').value.replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+    const title=$('#nt').value.trim(),u=$('#nu').value.trim(),src=/^https:\/\//.test(u)?u:'';
+    if(text.split(/\s+/).length<30){status(st,'Der Text ist zu kurz. Füge mindestens 30 Wörter ein.',1);return}
+    if(text.length>8000)text=text.slice(0,8000).replace(/\s\S*$/,'');
+    let T=null;btn.disabled=true;
+    if(sample){status(st,'Die KI liest den Text und erstellt Aufgaben … das dauert etwa eine halbe Minute.');
+      try{T=fromKI(await sample.json(claudePromptEn('paste',{text},k),{modelTier:'default'}),text,title,src)}catch(e){status(st,'Die KI konnte keine Aufgaben erstellen. Die App erstellt sie jetzt selbst.',1)}}
+    if(!T)T={id:'c'+Date.now().toString(36),custom:true,gen:'lokal',title:title||'My text',type:'Text',text,src,mc:[],opens:GENERIC_EN,dict:pickDict(text)};
+    if(title)T.title=title.slice(0,90);btn.disabled=false;fin(T)};
+  const g2=$('#go2');if(g2)g2.onclick=async ev=>{const btn=ev.currentTarget,st=$('#st2'),topic=$('#wt').value.trim();
+    if(!topic){status(st,'Bitte gib ein Thema ein.',1);return}if(!sample)return;
+    btn.disabled=true;status(st,'Die KI schreibt einen englischen Text über „'+topic+'“ … das dauert etwa eine halbe Minute.');
+    try{const j=await sample.json(claudePromptEn('write',{topic:topic.slice(0,120),type:$('#wy').value,len:$('#wl').value},k),{modelTier:'default'});fin(fromKI(j,'',j.title,''))}
+    catch(e){status(st,e&&e.code==='rate_limited'?'Die KI braucht eine kurze Pause. Versuch es gleich noch einmal.':'Das hat leider nicht geklappt. Versuch es noch einmal oder mit einem anderen Thema.',1)}
+    btn.disabled=false};
+}
+
+/* ---------- Kopfrechnen ---------- */
+function noCarry(a,b){while(a||b){if(a%10+b%10>9)return false;a=Math.floor(a/10);b=Math.floor(b/10)}return true}
+function genAdd(l){let a,b,n=0;do{n++;
+  if(l===1){a=rnd(1,90)*10;b=rnd(1,90)*10}else if(l===2){a=rnd(100,899);b=Math.random()<.5?rnd(10,99):rnd(100,800)}else{a=rnd(100,899);b=rnd(20,800)}
+}while(n<800&&!(a+b<=1000&&(l===3?!noCarry(a,b):noCarry(a,b))));return [a,b]}
+function genMul(l){
+  if(l===1)return [rnd(2,10),rnd(2,10)];
+  if(l===2){if(Math.random()<.75)return [rnd(2,9),rnd(1,9)*10];const a=rnd(2,5);return [a,rnd(1,Math.floor(10/a))*100]}
+  let x,y;if(Math.random()<.7){do{x=rnd(2,9);y=rnd(11,99)}while(x*y>1000)}else{do{x=rnd(2,9);y=rnd(101,333)}while(x*y>1000)}return [x,y];
+}
+function kTask(op,l){
+  if(op==='mix')op=pick(['add','sub','mul','div']);
+  if(op==='add'||op==='sub'){const [a,b]=genAdd(l);return op==='add'?{t:`${a} + ${b}`,a:a+b}:{t:`${a+b} − ${b}`,a}}
+  const [x,y]=genMul(l);
+  if(op==='mul')return Math.random()<.5?{t:`${x} · ${y}`,a:x*y}:{t:`${y} · ${x}`,a:x*y};
+  if(l===3&&Math.random()<.5){const d=rnd(2,9),q=rnd(2,10),r=rnd(1,d-1);return {t:`${d*q+r} : ${d}`,a:q,rest:r}}
+  return {t:`${x*y} : ${x}`,a:y};
+}
+function viewKopf(){
+  let op=pref('kop','add'),l=+pref('kol',1);
+  const notes={1:'Leicht: glatte Zehner und Hunderter, kleines Einmaleins.',2:'Mittel: ohne Übergang, Zehner-Einmaleins (7 · 80).',3:'Schwer: mit Übergang, großes Einmaleins, Teilen mit Rest.'};
+  app.innerHTML=crumbs('Kopfrechnen')+`<h1>Kopfrechnen bis 1000</h1><p class="intro">Rechne im Kopf und tippe das Ergebnis ein. <b>Enter</b> prüft, noch einmal <b>Enter</b> geht weiter. Bei einem Fehler hast du einen zweiten Versuch.</p>
+  <div class="setrow">${seg('op','Rechenart',[['add','Plus +'],['sub','Minus −'],['mul','Mal ·'],['div','Geteilt :'],['mix','Gemischt']],op)}${seg('lv','Stufe',[[1,'Leicht'],[2,'Mittel'],[3,'Schwer']],l)}</div>
+  <div class="paper" id="ex"></div><p class="note" id="lvn">${notes[l]}</p>`;
+  const ex=$('#ex');digitsOnly(ex);
+  const start=()=>runRound(ex,'k4-kopf',()=>kTask(op,l),(b,t)=>{
+    b.innerHTML=`<div class="task"><span>${t.t} =</span><input class="num" inputmode="numeric" autocomplete="off" aria-label="Ergebnis">${t.rest!=null?'<span style="font-size:.6em">Rest</span><input class="num sm" inputmode="numeric" autocomplete="off" aria-label="Rest">':''}</div>`;
+    const [i1,i2]=$$('input',b);
+    return {check(){if(!i1.value||(i2&&!i2.value))return null;const o1=+i1.value===t.a,o2=!i2||+i2.value===t.rest;mark(i1,o1);if(i2)mark(i2,o2);return o1&&o2},
+      show(){i1.value=t.a;mark(i1,true);if(i2){i2.value=t.rest;mark(i2,true)}}};
+  });
+  bindSeg('op',v=>{op=v;setPref('kop',v);start()});
+  bindSeg('lv',v=>{l=+v;setPref('kol',l);$('#lvn').textContent=notes[l];start()});
+  start();
+}
+
+/* ---------- Schriftlich rechnen ---------- */
+const newRow=(W,cls='')=>({cells:Array(W).fill(null),cls});
+function place(r,str,end,kind,d){[...str].forEach((ch,k)=>{const c=end-str.length+1+k;r.cells[c]=kind==='f'||/\D/.test(ch)?{f:ch}:{v:ch,d}})}
+const carryRow=W=>{const r=newRow(W,'cyr');for(let k=1;k<W;k++)r.cells[k]={cy:1};return r};
+function wAddSub(nums,op){
+  const res=op==='+'?nums.reduce((a,b)=>a+b):nums.slice(1).reduce((a,b)=>a-b,nums[0]);
+  const W=Math.max(...nums.map(n=>String(n).length),String(res).length)+1;
+  const rows=nums.map((n,i)=>{const r=newRow(W);place(r,String(n),W-1,'f');if(i===nums.length-1)r.cells[0]={f:op};return r});
+  rows.push(carryRow(W));const s=newRow(W,'ln');place(s,String(res),W-1,'v');rows.push(s);
+  return {W,rows,label:nums.join(` ${op} `)+' = ?'};
+}
+function wMul(a,b){
+  const A=String(a),B=String(b),W=A.length+1+B.length,rows=[],p=a*b;
+  const t=newRow(W);place(t,A+'·'+B,W-1,'f');rows.push(t);
+  if(B.length>1)[...B].forEach((d,i)=>{const r=newRow(W,i===0?'ln':'');place(r,String(a*+d),A.length+1+i,'v');rows.push(r)});
+  rows.push(carryRow(W));const r=newRow(W,'ln');place(r,String(p),W-1,'v');rows.push(r);
+  return {W,rows,label:`${a} · ${b} = ?`+(B.length>1?' (erst die Teilergebnisse, dann addieren)':'')};
+}
+function wDiv(N,d){
+  const S=String(N),D=String(d),q=Math.floor(N/d),rest=N%d,Q=String(q),steps=[];
+  let i=0,chunk=+S[0];while(chunk<d&&i<S.length-1){i++;chunk=chunk*10+(+S[i])}
+  for(;;){const pr=Math.floor(chunk/d)*d;steps.push({v:String(pr),e:i,p:1});const rem=chunk-pr;
+    if(i<S.length-1){i++;chunk=rem*10+(+S[i]);steps.push({v:String(chunk),e:i})}else{steps.push({v:String(rem),e:i});break}}
+  const W=1+S.length+1+D.length+1+Q.length+(rest?1+String(rest).length:0);
+  const t=newRow(W);let c=1;
+  for(const ch of S)t.cells[c++]={f:ch};t.cells[c++]={f:':'};for(const ch of D)t.cells[c++]={f:ch};t.cells[c++]={f:'='};
+  for(const ch of Q)t.cells[c++]={v:ch,d:'ltr'};if(rest){t.cells[c++]={f:'R'};for(const ch of String(rest))t.cells[c++]={v:ch,d:'ltr'}}
+  const rows=[t];
+  steps.forEach(s=>{const r=newRow(W,s.p?'ulr':'');place(r,s.v,1+s.e,'v');if(s.p)r.cells[s.e-s.v.length+1]={f:'−'};rows.push(r)});
+  return {W,rows,label:`${N} : ${d} = ?`+(rest?' (mit Rest)':'')};
+}
+function wTask(op,l){
+  if(op==='mix')op=pick(['add','sub','mul','div']);
+  let a,b,c;
+  if(op==='add'){if(l===1){do{a=rnd(100,900);b=rnd(10,900)}while(a+b>1000);return wAddSub([a,b],'+')}
+    if(l===2){do{a=rnd(100,600);b=rnd(10,400);c=rnd(10,300)}while(a+b+c>1000);return wAddSub([a,b,c],'+')}
+    do{a=rnd(1000,7999);b=rnd(150,4000)}while(a+b>9999);return wAddSub([a,b],'+')}
+  if(op==='sub'){if(l===1){a=rnd(200,999);b=rnd(50,a-10)}else if(l===2){a=pick([1000,rnd(1,9)*100+rnd(1,9),rnd(10,99)*10,rnd(1,9)*100]);b=rnd(30,a-10)}else{a=rnd(2000,9999);b=rnd(300,a-100)}return wAddSub([a,b],'−')}
+  if(op==='mul'){const nz=n=>!String(n).includes('0');
+    if(l===1){do{a=rnd(12,500);b=rnd(2,9)}while(a*b>1000)}else if(l===2){do{a=rnd(12,99);b=rnd(11,99)}while(a*b>1000||!nz(b))}else{do{a=rnd(101,999);b=rnd(11,99)}while(!nz(b))}
+    return wMul(a,b)}
+  if(l===1){const d=rnd(2,9);return wDiv(d*rnd(Math.ceil(100/d),Math.floor(999/d)),d)}
+  if(l===2){let d,N;do{d=rnd(3,9);N=rnd(100,999)}while(N%d===0);return wDiv(N,d)}
+  const d=rnd(2,9);return wDiv(d*rnd(Math.ceil(1000/d),Math.floor(9999/d)),d);
+}
+function gridHTML(t){
+  let h=`<div class="wgrid" style="grid-template-columns:repeat(${t.W},var(--c))">`;
+  t.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{
+    const cls=[];if(r.cls==='ln')cls.push('ln');if(r.cls==='cyr')cls.push('cyc');
+    if(!c){h+=`<div class="${cls.join(' ')}"></div>`;return}
+    if(c.f!=null){if(r.cls==='ulr'&&c.f!=='−')cls.push('ul');h+=`<div class="${cls.join(' ')}">${esc(c.f)}</div>`;return}
+    if(c.cy){h+=`<div class="${cls.join(' ')}"><input class="cy" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Übertrag" data-r="${ri}" data-c="${ci}" data-d="rtl"></div>`;return}
+    if(r.cls==='ulr')cls.push('ul');
+    h+=`<div class="${cls.join(' ')}"><input inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Ziffer" data-v="${c.v}" data-r="${ri}" data-c="${ci}" data-d="${c.d||'rtl'}"></div>`;
+  }));
+  return h+'</div>';
+}
+function viewWritten(){
+  let op=pref('wop','add'),l=+pref('wol',1);
+  const notes={1:'Leicht: zwei Zahlen, Ergebnis bis 1000.',2:'Mittel: drei Summanden, Nullen in der Zahl, zweistelliger Faktor, Teilen mit Rest – alles bis 1000.',3:'Profi: Zahlen über 1000 hinaus (Vorgriff auf Klasse 5).'};
+  app.innerHTML=crumbs('Schriftlich rechnen')+`<h1>Schriftlich rechnen</h1><p class="intro">Trage jede Ziffer in ein Kästchen ein. Fang bei Plus, Minus und Mal ganz rechts an, beim Teilen links. Der Cursor springt von selbst weiter. Die kleinen gestrichelten Kästchen sind für Überträge und werden nicht bewertet.</p>
+  <div class="setrow">${seg('op','Rechenart',[['add','Addieren'],['sub','Subtrahieren'],['mul','Multiplizieren'],['div','Dividieren'],['mix','Gemischt']],op)}${seg('lv','Stufe',[[1,'Leicht'],[2,'Mittel'],[3,'Profi']],l)}</div>
+  <div class="paper" id="ex"></div><p class="note" id="lvn">${notes[l]}</p>`;
+  const ex=$('#ex');digitsOnly(ex);
+  ex.addEventListener('input',e=>{const t=e.target;if(!t.matches('.wgrid input')||!t.value)return;
+    const n=$(`.wgrid input[data-r="${t.dataset.r}"][data-c="${+t.dataset.c+(t.dataset.d==='ltr'?1:-1)}"]`,ex);if(n)n.focus()});
+  ex.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Backspace'||!t.matches('.wgrid input')||t.value)return;
+    const n=$(`.wgrid input[data-r="${t.dataset.r}"][data-c="${+t.dataset.c+(t.dataset.d==='ltr'?-1:1)}"]`,ex);if(n){n.focus();n.value='';e.preventDefault()}});
+  const start=()=>runRound(ex,'k4-schriftlich',()=>wTask(op,l),(b,t)=>{
+    b.innerHTML=`<p class="wt">${esc(t.label)}</p>`+gridHTML(t);
+    const ins=$$('input[data-v]',b);
+    const first=$('input[data-v]:last-of-type',b);
+    setTimeout(()=>{const fi=ins.find(x=>x.dataset.d==='ltr')||[...ins].reverse().find(x=>+x.dataset.r===+ins[0].dataset.r)||ins[ins.length-1];fi&&fi.focus({preventScroll:true})},0);
+    return {empty:'Bitte fülle alle blauen Kästchen aus.',check(){if(ins.some(x=>!x.value))return null;let ok=true;ins.forEach(x=>{const g=x.value===x.dataset.v;mark(x,g);if(!g)ok=false});return ok},
+      show(){ins.forEach(x=>{x.value=x.dataset.v;mark(x,true)})}};
+  },6);
+  bindSeg('op',v=>{op=v;setPref('wop',v);start()});
+  bindSeg('lv',v=>{l=+v;setPref('wol',l);$('#lvn').textContent=notes[l];start()});
+  start();
+}
+
+/* ---------- Zahlenstrahl ---------- */
+let curRO=null;
+function lineCfg(l){if(l===1)return{s:0,e:1000,mi:50,ma:100,lab:[0,500,1000]};if(l===2){const s=rnd(0,9)*100;return{s,e:s+100,mi:10,ma:50,lab:[s,s+100]}}const s=rnd(0,98)*10;return{s,e:s+20,mi:1,ma:5,lab:[s,s+10,s+20]}}
+function viewLine(){
+  let l=+pref('zl',1),mode=pref('zm','mix');
+  const notes={1:'Stufe 1: Zahlenstrahl von 0 bis 1000, Striche in 50er-Schritten.',2:'Stufe 2: ein Hunderter-Abschnitt, Striche in 10er-Schritten.',3:'Stufe 3: ein Ausschnitt von 20 Zahlen, Striche in 1er-Schritten.'};
+  app.innerHTML=crumbs('Zahlenstrahl')+`<h1>Zahlenstrahl</h1><p class="intro">Lies ab, welche Zahl der Pfeil zeigt, oder tippe auf die Stelle, an der eine Zahl liegt. Tipp: Finde zuerst heraus, wie groß ein Schritt von Strich zu Strich ist.</p>
+  <div class="setrow">${seg('md','Aufgabe',[['read','Zahl ablesen'],['place','Zahl einzeichnen'],['mix','Gemischt']],mode)}${seg('lv','Stufe',[[1,'0 bis 1000'],[2,'Hunderter'],[3,'Einer']],l)}</div>
+  <div class="paper" id="ex"></div><p class="note" id="lvn">${notes[l]}</p>`;
+  const ex=$('#ex');digitsOnly(ex);
+  const start=()=>runRound(ex,'k4-strahl',()=>{const c=lineCfg(l);let v;do{v=c.s+c.mi*rnd(1,(c.e-c.s)/c.mi-1)}while(c.lab.includes(v));return {c,v,m:mode==='mix'?pick(['read','place']):mode}},(b,t)=>{
+    const {c,v,m}=t;let placed=null,showC=false;
+    b.innerHTML=`<p class="wt">${m==='read'?'Welche Zahl zeigt der Pfeil?':`Tippe auf die Stelle, an der <mark>${v}</mark> liegt.`}</p><div class="fig"><svg role="img" aria-label="Zahlenstrahl von ${c.s} bis ${c.e}"></svg></div>${m==='read'?'<div class="task" style="padding-top:4px"><span>Pfeil =</span><input class="num" inputmode="numeric" autocomplete="off" aria-label="Zahl am Pfeil"></div>':''}`;
+    const svg=$('svg',b),inp=$('input',b);
+    const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pad=Math.max(22,W*.04),y=H*.58,X=x=>pad+(x-c.s)/(c.e-c.s)*(W-2*pad);
+      let h=`<line x1="${pad-12}" y1="${y}" x2="${W-pad+16}" y2="${y}" stroke="currentColor" stroke-width="2.5"/><path d="M${W-pad+16} ${y-6}L${W-pad+26} ${y}L${W-pad+16} ${y+6}z" fill="currentColor"/>`;
+      for(let x=c.s;x<=c.e;x+=c.mi){const big=(x-c.s)%c.ma===0,lab=c.lab.includes(x),len=lab?16:big?12:7;
+        h+=`<line x1="${X(x)}" y1="${y-len}" x2="${X(x)}" y2="${y+len}" stroke="currentColor" stroke-width="${big?2.2:1.4}"/>`;
+        if(lab)h+=`<text x="${X(x)}" y="${y+40}" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${x}</text>`}
+      const arrow=(x,col,txt)=>`<path d="M${X(x)} ${y-20}l-9 -16h18z" fill="${col}"/>`+(txt?`<text x="${X(x)}" y="${y-44}" text-anchor="middle" font-size="18" font-weight="700" fill="${col}">${txt}</text>`:'');
+      if(m==='read')h+=arrow(v,'var(--red)',showC?v:'?');
+      else{if(placed!=null)h+=arrow(placed,placed===v||!showC?'var(--pen)':'var(--red)',placed);if(showC&&placed!==v)h+=arrow(v,'var(--ok)',v)}
+      svg.innerHTML=h};
+    if(curRO)curRO.disconnect();curRO=new ResizeObserver(draw);curRO.observe(svg);
+    if(m==='place')svg.addEventListener('click',e=>{if(showC)return;const r=svg.getBoundingClientRect(),pad=Math.max(22,r.width*.04);let x=c.s+Math.round((e.clientX-r.left-pad)/(r.width-2*pad)*(c.e-c.s)/c.mi)*c.mi;placed=Math.min(c.e,Math.max(c.s,x));draw()});
+    return {empty:m==='read'?'Bitte trage eine Zahl ein.':'Tippe zuerst auf den Zahlenstrahl.',
+      check(){if(m==='read'){if(!inp.value)return null;const ok=+inp.value===v;mark(inp,ok);if(ok){showC=true;draw()}return ok}if(placed==null)return null;if(placed===v){showC=true;draw();return true}return false},
+      show(){showC=true;if(inp){inp.value=v;mark(inp,true)}draw()}};
+  });
+  bindSeg('md',v=>{mode=v;setPref('zm',v);start()});
+  bindSeg('lv',v=>{l=+v;setPref('zl',l);$('#lvn').textContent=notes[l];start()});
+  start();
+}
+
+/* ---------- Nachbarzahlen ---------- */
+function viewNeighbor(){
+  let mode=pref('nm','z');
+  const U={z:[10,'Nachbarzehner'],h:[100,'Nachbarhunderter'],t:[1000,'Nachbartausender']};
+  app.innerHTML=crumbs('Nachbarzahlen')+`<h1>Nachbarzehner, -hunderter, -tausender</h1><p class="intro">Zwischen welchen Nachbarzahlen liegt die Zahl? Beispiel: Die Nachbarzehner von 347 sind 340 und 350.</p>
+  <div class="setrow">${seg('md','Nachbarn',[['z','Zehner'],['h','Hunderter'],['t','Tausender'],['mix','Gemischt']],mode)}</div>
+  <div class="paper" id="ex"></div><p class="note">Bei den Nachbartausendern gehen die Zahlen bis 10 000, weil im Zahlenraum bis 1000 die Antwort sonst immer 0 und 1000 wäre.</p>`;
+  const ex=$('#ex');digitsOnly(ex);
+  const start=()=>runRound(ex,'k4-nachbar',()=>{const k=mode==='mix'?pick(['z','h','t']):mode,u=U[k][0];let n;do{n=k==='t'?rnd(1001,9999):k==='h'?rnd(1,999):rnd(11,999)}while(n%u===0);return {n,u,name:U[k][1],lo:Math.floor(n/u)*u}},(b,t)=>{
+    b.innerHTML=`<p class="wt">${t.name}</p><div class="task"><input class="num" inputmode="numeric" autocomplete="off" aria-label="kleinerer ${t.name}"><span>&lt; ${fmt(t.n)} &lt;</span><input class="num" inputmode="numeric" autocomplete="off" aria-label="größerer ${t.name}"></div>`;
+    const [a,c]=$$('input',b);
+    return {check(){if(!a.value||!c.value)return null;const o1=+a.value===t.lo,o2=+c.value===t.lo+t.u;mark(a,o1);mark(c,o2);return o1&&o2},show(){a.value=t.lo;c.value=t.lo+t.u;mark(a,true);mark(c,true)}};
+  });
+  bindSeg('md',v=>{mode=v;setPref('nm',v);start()});start();
+}
+
+/* ---------- Deutsch: Texte ---------- */
+const allTexts=()=>TEXTS.concat(store.texts||[]);
+const getText=id=>allTexts().find(t=>t.id===id);
+const ruleText=k=>R[k]||k||'';
+function sentences(text){return text.replace(/\s*\n\s*/g,' ').split(/(?<=[.!?…“])\s+(?=[„"A-ZÄÖÜ0-9])/)}
+function wordRe(w){return new RegExp('(^|[^\\p{L}])'+reEsc(w)+'(?![\\p{L}])','u')}
+function diffWords(target,typed){
+  const tk=s=>s.trim().split(/\s+/).filter(Boolean),A=tk(target),B=tk(typed),n=A.length,m=B.length;
+  const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const am=new Array(n).fill(false),bm=new Array(m).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(A[i]===B[j]){am[i]=bm[j]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return {A,B,am,bm,errs:Math.max(am.filter(x=>!x).length,bm.filter(x=>!x).length)};
+}
+function viewReading(k,lang='de'){const EN=lang==='en';
+  app.innerHTML=crumbs('Lesen und verstehen',k)+`<h1>${EN?'Englisch: Reading':'Lesen und verstehen'}</h1><p class="intro">${EN?'Lies einen englischen Text, beantworte Fragen auf Englisch, schreib selbst ein paar Sätze und übe mit dem Diktat zum Anhören.':'Lies einen Text, beantworte Fragen zum Inhalt, untersuche ihn genauer und übe dabei Rechtschreibung und Diktat.'}</p>
+  <div class="tiles">${allTexts().filter(t=>(t.cls||4)===k&&(t.lang||'de')===lang).map(t=>{const s=pct('k'+k+'-text-'+t.id);return `<a class="tile" href="#k${k}-text-${esc(t.id)}"><span class="ic de">Aa</span><span class="grow"><strong>${esc(t.title)}</strong><span class="s">${esc(t.type)}${t.custom?' · eigener Text':''}${s?` · ${s.r} von ${s.t} richtig`:''}</span></span></a>`}).join('')}
+  <a class="tile" href="#k${k}-${EN?'en-neu':'neu'}"><span class="ic" style="background:var(--ink);color:var(--paper)">+</span><span class="grow"><strong>Neuen Text laden 🔒</strong><span class="s">Nur für Eltern: Text einfügen${sample?' oder von der KI schreiben lassen':''}</span></span></a></div>`;
+}
+function viewText(k,id){
+  const T=getText(id);
+  if(!T){app.innerHTML=crumbs('Text',k,['#k'+k+'-lesen','Zurück zu den Texten','Zu den Texten'])+`<h1>Text nicht gefunden</h1><p><a href="#k${k}-lesen">Zur Textauswahl</a></p>`;return}
+  const LG=T.lang==='en'?'en':'de',BACK=['#k'+k+'-'+(LG==='en'?'en-lesen':'lesen'),'Zurück zu den Texten','Zu den Texten'];const sid='k'+k+'-text-'+T.id,sents=sentences(T.text);
+  const paras=T.text.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+  const src=T.src&&/^https:\/\//.test(T.src)?`<p class="src">Quelle: <a href="${esc(T.src)}" target="_blank" rel="noopener">${esc(T.src.replace(/^https:\/\/(www\.)?/,'').slice(0,60))}</a></p>`:'';
+  const mcs=(T.mc||[]).map((q,qi)=>{const opts=shuffle(q.o.map((o,k)=>({o,k})));return `<div class="q" data-q="${qi}"><p><span class="kind ${q.k==='A'?'a':''}">${q.k==='A'?'Analysieren':'Verstehen'}</span>${esc(q.q)}</p><div class="opts">${opts.map(x=>`<button type="button" class="opt" data-k="${x.k}">${esc(x.o)}</button>`).join('')}</div></div>`}).join('');
+  const opens=(T.opens||[]).map((o,oi)=>`<div class="q" data-o="${oi}"><p><span class="kind a">Schreiben</span>${esc(o.q)}</p><textarea aria-label="Deine Antwort"></textarea><div class="row"><button type="button" class="btn fbk ai-only">Von der KI prüfen lassen</button>${o.m?'<button type="button" class="btn ghost model">Musterantwort zeigen</button>':''}</div><div class="out"></div></div>`).join('');
+  const sps=(T.sp||[]).map((s,si)=>{const [w,alt,rk]=s,se=sents.find(x=>wordRe(w).test(x));if(!se||!alt||alt===w)return '';
+    const html=esc(se.replace(wordRe(w),(m0,p)=>p+'\u0000')).replace('\u0000','<span class="gap">?</span>');
+    return `<div class="q" data-s="${si}"><p style="font-weight:400">${html}</p><div class="row">${shuffle([w,alt]).map(x=>`<button type="button" class="opt" data-w="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="why" hidden></p></div>`}).join('');
+  const dicts=(T.dict||[]).map((d,di)=>`<div class="q" data-d="${di}"><p>Satz ${di+1}</p><div class="row"><button type="button" class="btn ghost say sp-only">Anhören</button><button type="button" class="btn ghost say slow sp-only">Langsam</button><button type="button" class="btn ghost peek">Ansehen (6 Sek.)</button></div><div class="peekbox"></div><textarea aria-label="Schreibe den Satz" style="min-height:70px;margin-top:10px" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea><div class="row"><button type="button" class="btn cmp">Vergleichen</button></div><div class="out"></div></div>`).join('');
+  app.innerHTML=crumbs(T.title,k,BACK)+`
+  <div class="read"><article class="lined" lang="${LG}"><div class="row" style="margin:0 0 34px;height:34px;align-items:center"><span class="badge">${esc(T.type)}</span><button type="button" class="btn ghost sp-only" id="readAll" style="min-height:40px;padding:4px 14px">Vorlesen</button></div><h2>${esc(T.title)}</h2>${T.by?`<p class="src" style="margin:-34px 0 34px;line-height:34px">${esc(T.by)}</p>`:''}<div class="text">${paras}</div>${src}</article>
+  <div>
+   ${mcs?`<section class="sec"><h2>1. Fragen zum Text <small id="mcs"></small></h2>${mcs}</section>`:''}
+   ${opens?`<section class="sec"><h2>${mcs?'2':'1'}. Nachdenken und schreiben</h2>${opens}</section>`:''}
+   ${sps?`<section class="sec"><h2>Rechtschreibung <small>Welche Schreibweise ist richtig?</small></h2>${sps}</section>`:''}
+   ${dicts?`<section class="sec"><h2>Diktat <small>Hör dir den Satz an oder präge ihn dir ein, dann schreib ihn auf.</small></h2>${dicts}</section>`:''}
+   ${T.custom?`<p class="note">Eigener Text${T.gen==='claude'?', Aufgaben von der KI erstellt':', Aufgaben automatisch erstellt'}. <button type="button" class="btn ghost" id="delT" style="min-height:40px;padding:4px 12px;margin-left:6px">Text löschen</button></p>`:''}
+  </div></div>`;
+  let right=0,done=0;const nq=(T.mc||[]).length;
+  const upd=()=>{const e=$('#mcs');if(e)e.textContent=done?`${right} von ${done} richtig`:''};
+  $$('[data-q]').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=b.dataset.k==='0';
+    $$('.opt',box).forEach(x=>{x.disabled=true;if(x.dataset.k==='0')x.classList.add('ok')});if(!ok)b.classList.add('bad');
+    done++;if(ok)right++;stat(sid,ok);upd()}));
+  $$('[data-o]').forEach(box=>{const o=T.opens[+box.dataset.o],ta=$('textarea',box),out=$('.out',box);
+    const m=$('.model',box);if(m)m.onclick=()=>{out.innerHTML=`<div class="msg"><b>Musterantwort:</b> ${esc(o.m)}</div>`};
+    $('.fbk',box).onclick=async ev=>{const btn=ev.currentTarget;if(!ta.value.trim()){out.innerHTML='<p class="fb no" style="text-align:left">Schreib zuerst deine Antwort auf.</p>';return}
+      if(!sample)return;btn.disabled=true;out.innerHTML='<div class="msg">Die KI liest deine Antwort …</div>';const msg=$('.msg',out);
+      try{const r=await sample(`Du bist eine freundliche Grundschullehrkraft. Ein Kind der ${k}. Klasse${k>4?' (Gymnasium)':''} hat eine Frage zu einem Text beantwortet.\n\nText:\n"""${T.text.slice(0,6000)}"""\n\nFrage: ${o.q}\n${o.m?'Musterantwort (nur für dich): '+o.m+'\n':''}Antwort des Kindes: """${ta.value.slice(0,2000)}"""\n\nGib in 2 bis 4 kurzen, ermutigenden, altersgerechten Sätzen Rückmeldung: Was ist inhaltlich gut, was fehlt noch? Verrate nicht einfach die ganze Lösung. ${LG==='en'?'Die Antwort des Kindes ist auf Englisch; schreibe deine Rückmeldung auf Deutsch. Schreibe danach eine neue Zeile, die mit "Englisch:" beginnt, und nenne bis zu 4 Fehler in Grammatik oder Rechtschreibung mit Verbesserung (Form: falsch → richtig). Wenn alles richtig ist, schreibe "Englisch: Alles richtig!".':'Schreibe danach eine neue Zeile, die mit "Rechtschreibung:" beginnt, und nenne bis zu 4 falsch geschriebene Wörter aus der Antwort mit der richtigen Schreibweise (Form: falsch → richtig). Wenn alles richtig ist, schreibe "Rechtschreibung: Alles richtig geschrieben!".'} Kein Markdown, keine Sternchen.`,{modelTier:'quick',cache:false,onText:({text})=>{msg.textContent=text}});
+        msg.textContent=r.text}catch(err){msg.textContent=err&&err.code==='rate_limited'?'Die KI braucht eine kurze Pause. Versuch es gleich noch einmal.':'Das hat leider nicht geklappt. Du kannst dir die Musterantwort ansehen.'}
+      btn.disabled=false}});
+  $$('[data-s]').forEach(box=>{const [w,,rk]=T.sp[+box.dataset.s];box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=b.dataset.w===w;
+    $$('.opt',box).forEach(x=>{x.disabled=true;if(x.dataset.w===w)x.classList.add('ok')});if(!ok)b.classList.add('bad');
+    const g=$('.gap',box);g.textContent=w;g.classList.add('ok');const why=$('.why',box);why.hidden=false;why.textContent=(ok?'Richtig! ':'Richtig ist „'+w+'“. ')+ruleText(rk);stat(sid,ok)})});
+  $$('[data-d]').forEach(box=>{const s=T.dict[+box.dataset.d],ta=$('textarea',box),out=$('.out',box),pb=$('.peekbox',box);
+    $$('.say',box).forEach(b=>b.onclick=()=>speak(s,b.classList.contains('slow')?.62:.85,LG));
+    $('.peek',box).onclick=()=>{pb.innerHTML=`<div class="show">${esc(s)}</div>`;setTimeout(()=>{pb.innerHTML='';ta.focus()},6000)};
+    $('.cmp',box).onclick=()=>{if(!ta.value.trim())return;const d=diffWords(s,ta.value);stat(sid,d.errs===0);
+      out.innerHTML=d.errs===0?'<p class="fb good" style="text-align:left">Fehlerfrei! Super geschrieben.</p>':`<div class="msg"><b>${d.errs} ${d.errs===1?'Fehler':'Fehler'}.</b>\nRichtig: ${d.A.map((w,k)=>d.am[k]?esc(w):`<mark>${esc(w)}</mark>`).join(' ')}\nDu: ${d.B.map((w,k)=>d.bm[k]?esc(w):`<span class="err">${esc(w)}</span>`).join(' ')}\n<span class="note">Gelb markiert sind die Wörter, die du dir noch einmal genau ansehen solltest. Achte auch auf Satzzeichen und Großbuchstaben.</span></div>`}});
+  const ra=$('#readAll');if(ra)ra.onclick=()=>{if(ra.dataset.on){stopSpeak();ra.textContent='Vorlesen';delete ra.dataset.on;return}ra.dataset.on='1';ra.textContent='Stopp';Promise.resolve(speak(T.title+'. '+T.text.replace(/\n+/g,' '),.9,LG)).then(()=>{ra.textContent='Vorlesen';delete ra.dataset.on})};
+  const del=$('#delT');if(del)del.onclick=()=>{if(del.dataset.sure){store.texts=store.texts.filter(t=>t.id!==T.id);save();location.hash='k'+k+'-lesen'}else{del.dataset.sure='1';del.textContent='Wirklich löschen?'}};
+}
+
+/* ---------- Neuen Text laden ---------- */
+function localSpelling(text){
+  const out=[],used=new Set(['dass']);
+  if(/(^|[^\p{L}])dass(?![\p{L}])/u.test(text))out.push(['dass','das','dass']);
+  const rules=[[/ie/,'i','ie'],[/ß/,'ss','sz'],[/ss/,'s','ss'],[/ck/,'k','ck'],[/tz/,'z','tz'],[/äu/,'eu','aeu'],[/ä/,'e','ae'],[/([lmnprtf])\1/,'$1','doppel'],[/([aeiouäöü])h([lmnr])/,'$1$2','h'],[/^pf/i,'f','pf']];
+  const words=[...new Set(text.match(/\p{L}+/gu)||[])].filter(w=>w.length>=4);
+  for(const w of shuffle(words)){if(out.length>=7)break;const lw=w.toLowerCase();if(used.has(lw))continue;
+    for(const [re,rep,rk] of rules){if(re.test(w)){let alt=w.replace(re,rep);if(rk==='pf'&&/^P/.test(w))alt='F'+alt.slice(1);if(alt!==w){out.push([w,alt,rk]);used.add(lw);break}}}}
+  const nouns=[];const nre=/[a-zäöüß,;:]\s+([A-ZÄÖÜ][a-zäöüß]{3,})/g;let m;while((m=nre.exec(text)))nouns.push(m[1]);
+  shuffle([...new Set(nouns)]).forEach(n=>{if(out.length<9&&!used.has(n.toLowerCase())){out.push([n,n.toLowerCase(),'gross']);used.add(n.toLowerCase())}});
+  return out;
+}
+function pickDict(text){const s=sentences(text).map(x=>x.trim()).filter(x=>{const n=x.split(/\s+/).length;return n>=5&&n<=14});return shuffle(s).slice(0,2)}
+function fromKI(j,text,title,src){
+  const t=String(j.text||text||'').trim();if(t.length<40)throw new Error('kein Text');
+  const mc=(Array.isArray(j.mc)?j.mc:[]).filter(q=>q&&q.q&&Array.isArray(q.opts)&&q.opts.length>=2&&Number.isInteger(+q.a)&&q.opts[+q.a]!=null).slice(0,8).map(q=>{const a=+q.a,o=[String(q.opts[a])].concat(q.opts.filter((_,k)=>k!==a).map(String));return {q:String(q.q),o,k:/^ana/i.test(q.kind||'')?'A':'V'}});
+  const sp=(Array.isArray(j.spelling)?j.spelling:[]).filter(s=>s&&s.w&&s.alt&&s.w!==s.alt&&wordRe(String(s.w)).test(t)).slice(0,10).map(s=>[String(s.w),String(s.alt),String(s.rule||'')]);
+  const sents=sentences(t).map(x=>x.trim());
+  let dict=(Array.isArray(j.dictation)?j.dictation:[]).map(String).filter(d=>sents.includes(d.trim())||t.includes(d.trim())).slice(0,3);
+  if(!dict.length)dict=pickDict(t);
+  const opens=j.open&&j.open.q?[{q:String(j.open.q),m:String(j.open.model||'')}]:[];
+  return {id:'c'+Date.now().toString(36),custom:true,gen:'claude',title:String(title||j.title||'Mein Text').slice(0,90),type:String(j.type||'Text').slice(0,30),text:t,src,mc,opens,sp:sp.length?sp:localSpelling(t),dict};
+}
+const GENERIC=[{q:'Worum geht es in dem Text? Fasse ihn in zwei bis drei Sätzen zusammen.'},{q:'Welche Textsorte ist das (Sachtext, Geschichte, Gedicht, Bericht …)? Woran erkennst du das?'},{q:'Was hast du Neues erfahren, oder was hat dich überrascht? Begründe.'}];
+const LVL={4:{who:'ein Kind der 4. Klasse in Deutschland (Grundschule)',ana:'Textsorte, Absicht des Textes, Gefühle und Eigenschaften von Figuren, Aufbau, sprachliche Mittel wie wörtliche Rede, Reim, Vergleich',rs:'Groß- und Kleinschreibung, ie, ss/ß, doppelte Mitlaute, ck/tz, ä/äu, das/dass, Dehnungs-h, Auslaut d/t, g/k, b/p',len:[120,200,300]},
+5:{who:'ein Kind der 5. Klasse am Gymnasium in Nordrhein-Westfalen (Kernlehrplan Deutsch NRW)',ana:'Erzählperspektive, Figuren und ihre Gefühle, Spannungsaufbau und Höhepunkt, wörtliche Rede, Textsorte, Absicht von Sachtexten',rs:'Rechtschreibstrategien (Verlängern, Ableiten), s-Laute, Groß- und Kleinschreibung mit Nominalisierungen, doppelte Mitlaute, das/dass',len:[200,280,380]},
+6:{who:'ein Kind der 6. Klasse am Gymnasium in Nordrhein-Westfalen (Kernlehrplan Deutsch NRW)',ana:'Textsorte (Märchen, Fabel, Sage, Bericht, Beschreibung), Merkmale der Textsorte, Figurenmerkmale, Aufbau, sprachliche Bilder wie Vergleich und Metapher, Satzbau',rs:'Groß- und Kleinschreibung mit Nominalisierungen, s-Laute, das/dass, Fremdwörter, Kommas bei Satzgefügen',len:[250,350,450]},
+7:{who:'eine Schülerin oder einen Schüler der 7. Klasse am Gymnasium in Nordrhein-Westfalen (Kernlehrplan Deutsch NRW)',ana:'Erzählperspektive, Aufbau und Spannung, sprachliche Mittel (Metapher, Personifikation, Alliteration, rhetorische Frage), Merkmale von Balladen (Lyrik, Epik, Dramatik), Argumente und Absicht von Sachtexten und Werbung',rs:'das/dass, Zeitangaben groß oder klein, Fremdwörter, Getrennt- und Zusammenschreibung, Kommas bei Gliedsätzen',len:[300,420,550]}};
+function claudePrompt(kind,o,k=4){const L=LVL[k];
+  const fmtS=`{"title":"kurzer Titel","type":"Sachtext oder Erzählung oder Fabel oder Gedicht oder Bericht",${kind==='write'?'"text":"der ganze Text, Absätze getrennt durch \\n\\n",':''}"mc":[{"q":"Frage","opts":["Antwort A","Antwort B","Antwort C","Antwort D"],"a":0,"kind":"Verstehen"}],"open":{"q":"offene Frage","model":"Musterantwort"},"spelling":[{"w":"Wort","alt":"typische Falschschreibung","rule":"kurze Regel in Kindersprache"}],"dictation":["Satz aus dem Text","Satz aus dem Text"]}`;
+  let p=`Du erstellst Deutsch-Übungen für ${L.who} (Lesen und Textverständnis, Texte untersuchen, Rechtschreibung). Antworte NUR mit gültigem JSON in genau diesem Format:\n${fmtS}\nRegeln: 6 Fragen in "mc": 3 mit "kind":"Verstehen" (Inhalt, Einzelheiten) und 3 mit "kind":"Analysieren" (${L.ana}). Jede Frage hat 4 Antworten, genau eine ist richtig, "a" ist der Index der richtigen Antwort. Eine offene Frage, die Begründen oder Zusammenfassen verlangt, mit kurzer Musterantwort. 8 Rechtschreibwörter: "w" muss GENAU so im Text vorkommen; mische die Bereiche ${L.rs}. 2 Diktatsätze wörtlich aus dem Text mit je 6 bis 14 Wörtern. Sprache passend für diese Klassenstufe.`;
+  if(kind==='write')p+=`\nSchreibe zuerst einen neuen, sachlich richtigen und altersgerechten Text für Klasse ${k}: Textsorte "${o.type}", Thema "${o.topic}", etwa ${o.len} Wörter, nichts Gruseliges oder Gewalttätiges.`;
+  else p+=`\nGib den Text selbst NICHT zurück (lass "text" weg). Hier ist der Text:\n"""${o.text}"""`;
+  return p;
+}
+function viewNew(k){const L=LVL[k];
+  app.innerHTML=crumbs('Neuen Text laden',k,['#k'+k+'-lesen','Zurück zu den Texten','Zu den Texten'])+`<h1>Neuen Text laden</h1><p class="intro">Hol dir neue Lesetexte aus dem Internet. Kopiere einen Text von einer Kinderseite und füge ihn hier ein – die App macht daraus Fragen, Rechtschreibübungen und ein Diktat.</p>
+  <div class="cols">
+   <section class="sec"><h2>Text aus dem Internet einfügen</h2>
+    <p style="margin:0">1. Öffne eine Kinderseite und such dir einen Artikel aus:</p>
+    <div class="links"><a href="https://klexikon.zum.de/" target="_blank" rel="noopener">Klexikon<span>Kinderlexikon zu fast allem</span></a><a href="https://www.geo.de/geolino/" target="_blank" rel="noopener">GEOlino<span>Natur, Tiere, Wissen</span></a><a href="https://www.kindersache.de/" target="_blank" rel="noopener">Kindersache<span>Nachrichten und Themen für Kinder</span></a><a href="https://www.helles-koepfchen.de/" target="_blank" rel="noopener">Helles Köpfchen<span>Wissen und Nachrichten</span></a></div>
+    <p style="margin:0">2. Markiere den Text, kopiere ihn und füge ihn unten ein.</p>
+    <label class="f" for="nt">Titel</label><input type="text" id="nt" placeholder="z. B. Der Biber">
+    <label class="f" for="nu">Webadresse der Quelle (freiwillig)</label><input type="url" id="nu" placeholder="https://…">
+    <label class="f" for="nx">Text</label><textarea id="nx" style="min-height:200px" placeholder="Hier den kopierten Text einfügen …"></textarea>
+    <div class="row"><button type="button" class="btn" id="go1">Aufgaben erstellen</button></div><div id="st1"></div>
+    <p class="note no-ai">Ohne die KI erstellt die App Rechtschreibübungen, ein Diktat und offene Fragen. Mit der KI kommen passende Verständnis- und Analysefragen dazu.</p>
+    <p class="note">Eine Webadresse allein kann die App nicht öffnen: Der Browser blockiert das Laden fremder Seiten aus Sicherheitsgründen. Darum bitte den Text kopieren.</p>
+   </section>
+   <section class="sec"><h2>Text von der KI schreiben lassen</h2>
+    <div class="ai-only"><label class="f" for="wt">Thema</label><input type="text" id="wt" placeholder="z. B. Wie Bienen Honig machen">
+     <label class="f" for="wy">Textsorte</label><select id="wy">${(k<6?['Sachtext','Erzählung','Fabel','Gedicht','Bericht']:k<7?['Sachtext','Erzählung','Märchen','Sage','Fabel','Gedicht','Bericht']:['Sachtext','Erzählung','Kurzgeschichte','Ballade','Gedicht','Zeitungsbericht','Werbetext']).map(x=>`<option>${x}</option>`).join('')}</select>
+     <label class="f" for="wl">Länge</label><select id="wl">${L.len.map((n,i)=>`<option value="${n}"${i===1?' selected':''}>${['kurz','mittel','lang'][i]} (etwa ${n} Wörter)</option>`).join('')}</select>
+     <div class="row"><button type="button" class="btn" id="go2">Text schreiben lassen</button></div><div id="st2"></div></div>
+    <p class="no-ai" style="margin:0">Diese Funktion braucht die KI. Sie ist in dieser Ansicht gerade nicht verfügbar.</p>
+   </section>
+  </div>`;
+  const status=(el,t,bad)=>{el.innerHTML=`<p class="${bad?'fb no':'note'}" style="text-align:left">${esc(t)}</p>`};
+  $('#go1').onclick=async ev=>{const btn=ev.currentTarget,st=$('#st1');let text=$('#nx').value.replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+    const title=$('#nt').value.trim(),u=$('#nu').value.trim(),src=/^https:\/\//.test(u)?u:'';
+    if(text.split(/\s+/).length<30){status(st,'Der Text ist zu kurz. Füge mindestens ein paar Sätze ein (30 Wörter oder mehr).',1);return}
+    if(text.length>8000){text=text.slice(0,8000).replace(/\s\S*$/,'');}
+    let T=null;btn.disabled=true;
+    if(sample){status(st,'Die KI liest den Text und erstellt Aufgaben … das dauert etwa eine halbe Minute.');
+      try{T=fromKI(await sample.json(claudePrompt('paste',{text},k),{modelTier:'default'}),text,title,src)}catch(e){status(st,'Die KI konnte keine Aufgaben erstellen. Die App erstellt sie jetzt selbst.',1)}}
+    if(!T)T={id:'c'+Date.now().toString(36),custom:true,gen:'lokal',title:title||'Mein Text',type:'Text',text,src,mc:[],opens:GENERIC,sp:localSpelling(text),dict:pickDict(text)};
+    if(title)T.title=title.slice(0,90);T.cls=k;
+    store.texts=(store.texts||[]).concat(T);save();btn.disabled=false;location.hash='k'+k+'-text-'+T.id};
+  const g2=$('#go2');if(g2)g2.onclick=async ev=>{const btn=ev.currentTarget,st=$('#st2'),topic=$('#wt').value.trim();
+    if(!topic){status(st,'Bitte gib ein Thema ein.',1);return}if(!sample)return;
+    btn.disabled=true;status(st,'Die KI schreibt einen Text über „'+topic+'“ … das dauert etwa eine halbe Minute.');
+    try{const j=await sample.json(claudePrompt('write',{topic:topic.slice(0,120),type:$('#wy').value,len:$('#wl').value},k),{modelTier:'default'});
+      const T=fromKI(j,'',j.title,'');T.cls=k;store.texts=(store.texts||[]).concat(T);save();location.hash='k'+k+'-text-'+T.id}
+    catch(e){status(st,e&&e.code==='rate_limited'?'Die KI braucht eine kurze Pause. Versuch es gleich noch einmal.':'Das hat leider nicht geklappt. Versuch es noch einmal oder mit einem anderen Thema.',1)}
+    btn.disabled=false};
+}
+
+/* ---------- Übersichten ---------- */
+function viewStart(){
+  const solved=Object.keys(store.stats).filter(k=>k.startsWith('k4')).reduce((a,k)=>a+store.stats[k].t,0);
+  const heft=(k,sub,tag)=>`<a class="heft" href="#k${k}" style="--col:var(--k${k})"><span class="tag">Klasse ${k}</span><span class="label"><small><strong>${k===4?'Grundschule':'Gymnasium'}</strong>${(k===4?['Mathe','Deutsch']:['Mathe','Deutsch','Englisch']).map(f=>`<span class="fach">${f}</span>`).join('')}${tag?`<em class="done">${tag}</em>`:''}</small></span><span class="lines"></span></a>`;
+  const P=curProfile(),g=store.goal||20,td=(store.days[today()]||{t:0}).t,sk=streak(),nb=(store.badges||[]).length;
+  app.innerHTML=`<section class="hero"><div class="hello"><a class="me" href="#wer" aria-label="Profil wechseln, angemeldet: ${esc(P.name)}"><span class="av">${P.av}</span><b>${esc(P.name)}</b></a>
+  <a class="today" href="#abzeichen" aria-label="Heute ${Math.min(td,g)} von ${g} Aufgaben, Serie ${sk} Tage, ${nb} Abzeichen"><span class="ring${td>=g?' full':''}" style="--p:${Math.min(100,Math.round(td/g*100))}%"><span>${td>=g?'✓':Math.min(td,g)+'/'+g}</span></span><span class="chipx">🔥 ${sk}</span><span class="chipx">🏅 ${nb}</span></a></div>
+  <h1>Wähle dein Heft</h1></section>
+  <div class="shelf">${heft(4,'',solved?solved+' Aufgaben geübt':'')}${[5,6,7].map(k=>{const n=Object.keys(store.stats).filter(x=>x.startsWith('k'+k)).reduce((a,x)=>a+store.stats[x].t,0);return heft(k,'',n?n+' Aufgaben geübt':'')}).join('')}</div>
+`;
+}
+function tile(href,ic,title,sub,id,de,k=4){const s=id&&pct(id);const st=k===4?'':` style="background-color:${de===2?'var(--pen)':de?'var(--ink)':`var(--k${k})`};color:${de?'var(--paper)':k===7?'#152238':'#fff'};${de===2?'font-size:15px':''}"`;return `<a class="tile" href="#${href}"><span class="ic${de?' de':''}"${st}>${ic}</span><span class="grow"><strong>${title}</strong><span class="s">${sub}</span>${s?`<span class="bar" title="${s.r} von ${s.t} richtig"><i style="width:${Math.round(s.r/s.t*100)}%"></i></span>`:''}</span></a>`}
+function viewK4(){
+  const tx=allTexts().filter(t=>(t.cls||4)===4).length;
+  app.innerHTML=navBar()+`<div class="k4head"><div><h1>Klasse 4</h1><p class="intro" style="margin:0">Rechnen im Zahlenraum bis 1000 und Lesen mit Verstand. Wähle einen Bereich.</p></div></div>
+  <div class="cols">
+   <section class="paper"><h2>Mathematik</h2><div class="tiles">
+    ${tile('k4-kopf','+−','Kopfrechnen','Plus, Minus, Mal und Geteilt bis 1000','k4-kopf')}
+    ${tile('k4-schriftlich','347','Schriftlich rechnen','Addieren, Subtrahieren, Multiplizieren, Dividieren','k4-schriftlich')}
+    ${tile('k4-strahl','|||','Zahlenstrahl','Zahlen ablesen und einzeichnen','k4-strahl')}
+    ${tile('k4-nachbar','&lt;&gt;','Nachbarzahlen','Nachbarzehner, -hunderter, -tausender','k4-nachbar')}
+   </div></section>
+   <section class="sec" style="margin:0"><h2>Deutsch</h2><div class="tiles">
+    ${tile('k4-lesen','Aa','Lesen und verstehen',tx+' Texte mit Fragen, Rechtschreibung und Diktat','',1)}
+    ${tile('k4-neu','+','Neuen Text laden 🔒','Nur für Eltern: Text einfügen'+(sample?' oder von der KI schreiben lassen':''),'',1)}
+   </div>
+   <p class="note" style="margin-bottom:0">Rechtschreibung ist in jeden Text eingebaut: Lückenwörter mit Regel und ein Diktat zum Anhören oder Einprägen.</p></section>
+  </div>`;
+}
+/* ---------- Profile ---------- */
+const AVATARS=["🦊", "🐼", "🐯", "🐸", "🦉", "🐬", "🦄", "🐻", "🐙", "🦁", "🐢", "🐝", "🐧", "🐨", "🦖", "🐱"];
+function useProfile(id){dev.cur=id;saveDev();loadStore();if(location.hash==='#start')route();else location.hash='start'}
+function viewWho(){
+  const L=dev.profiles;
+  app.innerHTML=`<h1 class="whoh">${L.length?'Wer übt heute?':'Hallo! Wie heißt du?'}</h1>
+  ${L.length?`<div class="who">${L.map(p=>`<button type="button" class="whob${p.id===dev.cur?' cur':''}" data-id="${p.id}"><span class="av">${p.av}</span><b>${esc(p.name)}</b></button>`).join('')}<button type="button" class="whob add" id="addP"><span class="av">+</span><b>Neues Kind</b></button></div>`:''}
+  <form class="sec newp" id="newP"${L.length?' hidden':''}><label for="pn"><b>Dein Name</b></label><input id="pn" maxlength="16" autocomplete="off" placeholder="z. B. Lena">
+  <p><b>Such dir ein Tier aus</b></p><div class="avs">${AVATARS.map((a,i)=>`<label><input type="radio" name="av" value="${a}"${i===0?' checked':''}><span>${a}</span></label>`).join('')}</div>
+  <div class="actions" style="justify-content:flex-start"><button class="btn">Los geht’s</button></div><p class="fb no" id="pnMsg"></p></form>`;
+  $$('.whob[data-id]').forEach(b=>b.onclick=()=>useProfile(b.dataset.id));
+  const f=$('#newP'),a=$('#addP');if(a)a.onclick=()=>{f.hidden=false;$('#pn').focus()};
+  f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(!n){$('#pnMsg').textContent='Bitte gib einen Namen ein.';return}
+    const id=dev.profiles.some(p=>p.id==='p1')?'p'+Date.now().toString(36):'p1';dev.profiles.push({id,name:n,av:$('input[name=av]:checked',f).value});useProfile(id)};
+}
+function viewBadges(){
+  const s=summ(),got=new Set(store.badges||[]),g=store.goal||20,td=(store.days[today()]||{t:0}).t;
+  app.innerHTML=navBar()+`<h1>Deine Abzeichen</h1>
+  <div class="stats3"><div class="sec"><span class="ring big${td>=g?' full':''}" style="--p:${Math.min(100,Math.round(td/g*100))}%"><span>${Math.min(td,g)}/${g}</span></span><p>Tagesziel heute</p></div>
+  <div class="sec"><span class="bignum">🔥 ${streak()}</span><p>Tage am Stück</p></div><div class="sec"><span class="bignum">🏅 ${got.size}/${BADGES.length}</span><p>Abzeichen</p></div></div>
+  <div class="bdgs">${BADGES.map(b=>`<div class="bdg${got.has(b[0])?' on':''}"><span class="bic">${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small></div>`).join('')}</div>
+  ${redoCount(store)?`<p class="note">🔁 ${redoCount(store)} alte Fehler warten noch. Sie kommen automatisch in deinen nächsten Runden dran.</p>`:''}`;
+}
+/* ---------- Elternbereich ---------- */
+let unlocked=false;
+const hashPin=p=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(const c of 'lernheft:'+p){const ch=c.charCodeAt(0);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(h2>>>0).toString(16)+(h1>>>0).toString(16)};
+const pinIn=id=>`<input id="${id}" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN, 4 Ziffern">`;
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function parentCard(P){
+  const st=P.id===dev.cur?store:readStore(P.id),s=summ(st),g=st.goal||20,days=[];
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([WD[d.getDay()],(st.days[dkey(d)]||{t:0}).t])}
+  const mx=Math.max(g,...days.map(d=>d[1]));
+  const mods=Object.entries(st.stats).filter(([,x])=>x.t>=5).map(([id,x])=>({i:idInfo(id,st),q:x.r/x.t,t:x.t})).sort((a,b)=>a.q-b.q);
+  const weak=mods.filter(m=>m.q<.75).slice(0,4),strong=mods.filter(m=>m.q>=.9).sort((a,b)=>b.t-a.t).slice(0,3);
+  const pc=(r,t)=>t?Math.round(r/t*100)+' %':'–';
+  return `<section class="sec pcard" data-id="${P.id}"><div class="pch"><span class="av">${P.av}</span><h2>${esc(P.name)}</h2></div>
+  <div class="kpis"><div><b>${s.tot}</b><small>Aufgaben</small></div><div><b>${pc(s.ok,s.tot)}</b><small>richtig</small></div><div><b>${streak(st)}</b><small>Tage am Stück</small></div><div><b>${(st.badges||[]).length}/${BADGES.length}</b><small>Abzeichen</small></div></div>
+  <h3>Letzte 7 Tage</h3><div class="week" role="img" aria-label="${days.map(d=>d[0]+' '+d[1]).join(', ')} Aufgaben, Tagesziel ${g}">${days.map(d=>`<div class="wd"><span class="wn">${d[1]||''}</span><span class="wb${d[1]>=g?' full':''}" style="height:${Math.round(d[1]/mx*100)}px"></span><span class="wl">${d[0]}</span></div>`).join('')}<span class="wg" style="bottom:${22+Math.round(g/mx*100)}px"></span></div>
+  <h3>Fächer</h3><table class="ftab"><tr><th>Fach</th><th>Aufgaben</th><th>richtig</th></tr>${['Mathe','Deutsch','Englisch'].map(f=>`<tr><td>${f}</td><td>${s.fa[f]}</td><td>${pc(s.f[f],s.fa[f])}</td></tr>`).join('')}</table>
+  ${weak.length?`<h3>Hier lohnt sich Üben</h3><ul class="plist">${weak.map(m=>`<li>Klasse ${m.i.k} · ${m.i.f}: ${esc(m.i.n)} <b>${Math.round(m.q*100)} %</b></li>`).join('')}</ul>`:''}
+  ${strong.length?`<h3>Das klappt schon gut</h3><ul class="plist">${strong.map(m=>`<li>Klasse ${m.i.k} · ${m.i.f}: ${esc(m.i.n)} <b>${Math.round(m.q*100)} %</b></li>`).join('')}</ul>`:''}
+  <p class="note">Offene Fehler zum Wiederholen: ${redoCount(st)}</p>
+  <h3>Einstellungen für ${esc(P.name)}</h3>
+  <div class="prow"><label>Tagesziel <select class="goal">${[10,20,30,50].map(n=>`<option${n===g?' selected':''}>${n}</option>`).join('')}</select> Aufgaben</label></div>
+  <div class="prow"><label>Name <input class="pname" maxlength="16" value="${esc(P.name)}"></label><button type="button" class="btn ghost ren">Speichern</button></div>
+  <div class="prow"><button type="button" class="btn ghost clr">Übungsstand löschen</button><button type="button" class="btn ghost delp">Profil löschen</button></div></section>`}
+function pinGate(title,back,onOK){
+    const nw=!dev.pin;
+    app.innerHTML=navBar(back)+`<h1>${title}</h1><form class="sec lock" id="pinF"><p>${nw?'Lege eine 4-stellige Eltern-PIN fest. Damit bleiben Auswertung, Einstellungen und das Laden neuer Texte den Eltern vorbehalten.':'🔒 Nur für Eltern. Bitte gib die Eltern-PIN ein.'}</p>
+    <div class="pins">${pinIn('pin1')}${nw?pinIn('pin2'):''}</div>${nw?'<p class="note">Zweites Feld: PIN wiederholen</p>':''}
+    <div class="actions" style="justify-content:flex-start"><button class="btn">${nw?'PIN festlegen':'Öffnen'}</button></div><p class="fb no" id="pinMsg"></p>
+    ${nw?'':'<p class="note">PIN vergessen? Dann in den Browser-Einstellungen die Website-Daten löschen. Dabei geht auch der Übungsstand verloren.</p>'}</form>`;
+    $$('.pin').forEach(x=>x.addEventListener('input',()=>{x.value=x.value.replace(/\D/g,'')}));$('#pin1').focus();
+    $('#pinF').onsubmit=e=>{e.preventDefault();const a=$('#pin1').value,m=$('#pinMsg');if(!/^\d{4}$/.test(a)){m.textContent='Die PIN hat 4 Ziffern.';return}
+      if(nw){if($('#pin2').value!==a){m.textContent='Die beiden PINs sind nicht gleich.';return}dev.pin=hashPin(a);saveDev()}
+      else if(hashPin(a)!==dev.pin){m.textContent='Die PIN stimmt nicht.';$('#pin1').value='';return}
+      unlocked=true;onOK()};
+}
+function viewParents(){
+  if(!unlocked)return pinGate('Elternbereich',null,viewParents);
+  app.innerHTML=navBar()+`<div class="phead"><h1>Elternbereich</h1><button type="button" class="btn ghost" id="lockB">Sperren</button></div>
+  <section class="sec"><h2>Neue Lesetexte laden</h2><p class="note">Neue Texte erscheinen danach bei den Lesetexten der Klasse.</p><div class="prow">${[4,5,6,7].map(k=>`<a class="btn ghost" style="text-decoration:none" href="#k${k}-neu">Deutsch Kl. ${k}</a>`).join('')}${[5,6,7].map(k=>`<a class="btn ghost" style="text-decoration:none" href="#k${k}-en-neu">Englisch Kl. ${k}</a>`).join('')}</div></section>
+  ${dev.profiles.length?dev.profiles.map(parentCard).join(''):'<p>Noch kein Kind angelegt.</p>'}
+  <section class="sec"><h2>PIN ändern</h2><div class="pins">${pinIn('np1')}${pinIn('np2')}</div><div class="actions" style="justify-content:flex-start"><button type="button" class="btn ghost" id="pinCh">Neue PIN speichern</button></div><p class="fb" id="pinChMsg"></p></section>`;
+  $('#lockB').onclick=()=>{unlocked=false;location.hash='start'};
+  $$('.pin').forEach(x=>x.addEventListener('input',()=>{x.value=x.value.replace(/\D/g,'')}));
+  $('#pinCh').onclick=()=>{const a=$('#np1').value,m=$('#pinChMsg');if(!/^\d{4}$/.test(a)||a!==$('#np2').value){m.className='fb no';m.textContent='Bitte zweimal dieselbe 4-stellige PIN eingeben.';return}dev.pin=hashPin(a);saveDev();m.className='fb good';m.textContent='Neue PIN gespeichert.'};
+  $$('.pcard').forEach(c=>{const id=c.dataset.id,P=dev.profiles.find(p=>p.id===id);
+    const edit=fn=>{if(id===dev.cur){fn(store);save()}else{const st=readStore(id);fn(st);try{localStorage.setItem(pkey(id),JSON.stringify(st))}catch(e){}}};
+    $('.goal',c).onchange=e=>edit(st=>{st.goal=+e.target.value});
+    $('.ren',c).onclick=()=>{const n=$('.pname',c).value.trim();if(n){P.name=n;saveDev();viewParents()}};
+    const two=(b,txt,fn)=>{b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent=txt;return}fn()}};
+    two($('.clr',c),'Wirklich alles löschen?',()=>{edit(st=>{Object.assign(st,blank(),{texts:st.texts,goal:st.goal})});viewParents()});
+    two($('.delp',c),'Profil wirklich löschen?',()=>{try{localStorage.removeItem(pkey(id))}catch(e){}dev.profiles=dev.profiles.filter(p=>p.id!==id);if(dev.cur===id){dev.cur=null;loadStore()}saveDev();viewParents()});
+  });
+}
+/* ---------- Hell / Dunkel ---------- */
+const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>';
+const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>';
+const curTheme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function setTheme(t){document.documentElement.dataset.theme=t;$('#thLight').setAttribute('aria-pressed',t==='light');$('#thDark').setAttribute('aria-pressed',t==='dark');try{localStorage.setItem('lernheft-theme',t)}catch(e){}}
+{let t=null;try{t=localStorage.getItem('lernheft-theme')}catch(e){}setTheme(t||curTheme())}
+$('#thLight').innerHTML=SUN+'Hell';$('#thDark').innerHTML=MOON+'Dunkel';
+$('#thLight').onclick=()=>setTheme('light');$('#thDark').onclick=()=>setTheme('dark');
+{const w=$('#setWrap');
+ const upd=()=>{$('#sndB').innerHTML=(dev.sound?'🔊 Töne an':'🔇 Töne aus');$('#sndB').setAttribute('aria-pressed',!!dev.sound);$('#animB').innerHTML=(dev.anim?'✨ Animation an':'Animation aus');$('#animB').setAttribute('aria-pressed',!!dev.anim)};
+ $('#sndB').onclick=()=>{dev.sound=!dev.sound;saveDev();upd();if(dev.sound)SND.ok()};
+ $('#animB').onclick=()=>{dev.anim=!dev.anim;saveDev();upd();celebrate()};
+ $('#toWho').onclick=$('#toPar').onclick=()=>{w.hidden=true};
+ const close=()=>{w.hidden=true;$('#setBtn').focus()};
+ $('#setBtn').onclick=()=>{upd();w.hidden=false;$('#setClose').focus()};
+ $('#setClose').onclick=close;
+ w.addEventListener('click',e=>{if(e.target===w)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!w.hidden)close()});
+}
+
+/* ---------- Router ---------- */
+const routes={start:viewStart,k4:viewK4,k5:()=>viewClass(5),k6:()=>viewClass(6),k7:()=>viewClass(7),'k4-kopf':viewKopf,'k4-schriftlich':viewWritten,'k4-strahl':viewLine,'k4-nachbar':viewNeighbor,wer:viewWho,abzeichen:viewBadges,eltern:viewParents};
+function route(){
+  const h=location.hash.slice(1);stopSpeak();if(curRO){curRO.disconnect();curRO=null}
+  let f=routes[h];
+  if(!f){const m=h.match(/^k([4-7])-(.+)$/);if(m){const k=+m[1],sub=m[2];if(sub==='lesen')f=()=>viewReading(k);else if(sub==='neu')f=()=>unlocked?viewNew(k):pinGate('Neuen Text laden',['#k'+k+'-lesen','Zurück zu den Texten','Zu den Texten'],()=>viewNew(k));else if(sub==='en-lesen'&&k>4)f=()=>viewReading(k,'en');else if(sub==='en-neu'&&k>4)f=()=>unlocked?viewNewEn(k):pinGate('Neuen Text laden',['#k'+k+'-en-lesen','Zurück zu den Texten','Zu den Texten'],()=>viewNewEn(k));else if(sub.startsWith('text-'))f=()=>viewText(k,sub.slice(5));else if(MODS[sub]&&MODS[sub].k===k)f=()=>viewMod(k,sub)}}
+  if(!f)f=viewStart;
+  if(!dev.cur&&h!=='eltern')f=viewWho;
+  if(!/^(eltern|k[4-7]-(en-)?neu)$/.test(h))unlocked=false;
+  try{f()}catch(e){app.innerHTML='<h1>Ups.</h1><p>Da ist etwas schiefgegangen. <a href="#start">Zurück zum Start</a></p>';console.error(e)}
+  const k=(h.match(/^k([4-7])/)||[])[1]||'';
+  $('#pills').innerHTML=[4,5,6,7].map(n=>`<a class="pill" href="#k${n}" style="--col:var(--k${n})" ${String(n)===k?'aria-current="page"':''}><b></b><i>Kl. </i>${n}</a>`).join('');
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));</script>
+</body>
+</html>
