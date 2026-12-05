@@ -58,6 +58,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .whob .av{width:72px;height:72px;font-size:44px}.whob.cur{outline:3px solid var(--pen)}.whob.add .av{color:var(--pen);font-weight:700}
 .whob:active{transform:translateY(3px)}
 .newp{max-width:720px;margin:0 auto}.newp input#pn{width:100%;max-width:320px;font-size:20px;padding:10px 12px;border-radius:12px;border:2px solid var(--gb);background:var(--paper);margin:6px 0 4px}
+.sfs{display:flex;flex-wrap:wrap;gap:8px}.sfs input{position:absolute;opacity:0}.sfs span{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--glass2);border:2px solid transparent;font-weight:700;cursor:pointer}.sfs input:checked+span{border-color:var(--pen);background:light-dark(#fff,rgba(255,255,255,.2))}.sfs input:focus-visible+span{outline:3px solid var(--hl)}
+.sfb{margin-left:auto;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--glass2)}
 .avs{display:grid;grid-template-columns:repeat(8,1fr);max-width:560px;gap:8px}.avs input{position:absolute;opacity:0}.avs span{display:grid;place-items:center;height:56px;border-radius:14px;font-size:32px;background:var(--glass2);border:2px solid transparent;cursor:pointer}.avs input:checked+span{border-color:var(--pen);background:light-dark(#fff,rgba(255,255,255,.2))}.avs input:focus-visible+span{outline:3px solid var(--hl)}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats3 .sec{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.stats3 p{margin:0;color:var(--soft);font-size:14px}.bignum{font-family:Fredoka;font-size:clamp(22px,4vw,34px);font-weight:600}
 .bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:6px 0 16px}
@@ -148,7 +150,7 @@ main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 7
 .dots i.r{background:var(--ok);border-color:var(--ok)}.dots i.w{background:var(--red);border-color:var(--red)}.dots i.now{border-color:var(--pen);border-width:3px}
 .task{font-family:Fredoka;font-weight:500;font-size:clamp(32px,8vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:22px 0 10px;white-space:nowrap}
 .num{width:3.6em;font-size:inherit;font-family:inherit;text-align:center;border:3px solid var(--pen);border-radius:12px;background:var(--paper);padding:2px 6px;color:var(--pen)}
-.num.sm{width:2.2em}
+.num.sm{width:2.2em}.num.lg{width:6.2em}
 .wt{text-align:center;font-size:19px;font-weight:700;margin:4px 0 6px}
 .fb{min-height:1.7em;text-align:center;font-weight:700;font-size:19px;margin-top:6px}
 .fb.good{color:var(--ok)}.fb.no{color:var(--red)}
@@ -244,7 +246,7 @@ body:not(.has-ai) .ai-only{display:none!important}body.has-ai .no-ai{display:non
     <h3>Für Eltern</h3>
     <p>Das Lernheft ist zum selbstständigen Üben für Kinder der Klassen 4 bis 7 gedacht. Ihr Kind wählt seine Klasse und dann ein Fach. Jede Übungsrunde hat wenige Aufgaben, direkte Rückmeldung und eine kurze Erklärung, wenn etwas falsch war. Ein Balken zeigt, wie viel schon richtig ist. Falsch gelöste Aufgaben kommen in späteren Runden automatisch noch einmal dran.</p>
     <p>Jedes Kind bekommt ein eigenes Profil mit Tier-Avatar. Ein Tagesziel, eine Lernserie und Abzeichen sorgen für Motivation. Im Elternbereich (mit PIN geschützt) sehen Sie den Fortschritt jedes Kindes, stellen das Tagesziel ein und können Profile verwalten.</p>
-    <p>Klasse 4 orientiert sich am Grundschul-Lehrplan (Zahlenraum bis 1000), die Klassen 5 bis 7 am Kernlehrplan Gymnasium NRW (G9) für Mathe, Deutsch und Englisch. Neue Lesetexte können nur Eltern (mit PIN) einfügen. Dafür wird kurz Internet gebraucht, alles andere läuft offline.</p>
+    <p>Klasse 4 orientiert sich am Grundschul-Lehrplan (Zahlenraum bis 1000), die Klassen 5 bis 7 an den Kernlehrplänen NRW für Gymnasium (G9), Realschule oder Hauptschule, je nach Schulform im Profil, für Mathe, Deutsch und Englisch. Neue Lesetexte können nur Eltern (mit PIN) einfügen. Dafür wird kurz Internet gebraucht, alles andere läuft offline.</p>
     <p>Es gibt kein Konto, keine Werbung und keine Weitergabe von Daten. Der Übungsstand wird nur in diesem Browser auf diesem Gerät gespeichert.</p>
   </section>
 </div>
@@ -636,7 +638,7 @@ const sg=n=>n<0?'−'+(-n):String(n);
 const pn=n=>n<0?`(−${-n})`:String(n);
 const F=(z,n)=>`<span class="frac"><span>${z}</span><i></i><span>${n}</span></span>`;
 const FI='<span class="frac">{0}<i></i>{1}</span>';
-const parseNum=v=>{const s=String(v).trim().replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');return s===''?NaN:Number(s)};
+const parseNum=v=>{let s=String(v).trim().replace(/\s/g,'').replace(/[−–]/g,'-');if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');s=s.replace(',','.');return s===''?NaN:Number(s)};
 const near=(a,b)=>Math.abs(a-b)<1e-6;
 const nz=(a,b)=>{let v;do v=rnd(a,b);while(!v);return v};
 const qsum=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
@@ -657,6 +659,19 @@ function g5teiler(l){const m=l==='mix'?pick(['t','p','f']):l;
   let f,n;do{f=[];const k=rnd(3,5);for(let i=0;i<k;i++)f.push(pick([2,2,2,3,3,5,7,11,13]));n=f.reduce((a,b)=>a*b,1)}while(n>1000||n<20);f.sort((a,b)=>a-b);
   return {p:'Zerlege in Primfaktoren. Schreibe mit Malpunkt, * oder Leerzeichen, z. B. 2·2·3.',t:`${n} = {0}`,w:['wide'],im:'text',ans:[f.join('·')],chk:v=>{const xs=(v[0].match(/\d+/g)||[]).map(Number);return xs.length>1&&xs.every(isPrime)&&xs.reduce((a,b)=>a*b,1)===n},sol:`${n} = ${f.join(' · ')}`}}
 const UN=[['km','m',1000],['m','cm',100],['cm','mm',10],['kg','g',1000],['t','kg',1000],['h','min',60],['min','s',60],['€','ct',100]];
+const PLACES=['Einer','Zehner','Hunderter','Tausender','Zehntausender','Hunderttausender'];
+function g5zahlen(l){const m=l==='mix'?pick(['s','r']):l;
+  if(m==='s'){const ds=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,6),n=+ds.join(''),pos=rnd(0,5),d=ds[5-pos];
+    const wrong=shuffle(PLACES.filter((_,i)=>i!==pos)).slice(0,3);
+    return {p:`An welcher Stelle steht die Ziffer ${d} in der Zahl ${fmt(n)}?`,o:[PLACES[pos]].concat(wrong),sol:`Von rechts: Einer, Zehner, Hunderter, Tausender, Zehntausender, Hunderttausender. Die ${d} steht an der ${PLACES[pos]}stelle und ist ${fmt(d*10**pos)} wert.`}}
+  const U=[[10,'Zehner'],[100,'Hunderter'],[1000,'Tausender'],[10000,'Zehntausender']],[u,nm]=pick(U);let n;do{n=rnd(1000,999999)}while(n%u===0);
+  const r=Math.round(n/u)*u,nx=Math.floor(n/(u/10))%10;
+  return {p:`Runde ${fmt(n)} auf ${nm}.`,t:'{0}',w:['lg'],ans:[r],sol:`Entscheidend ist die Ziffer rechts neben der ${nm}stelle: ${nx}. ${nx>=5?'Bei 5 oder mehr wird aufgerundet':'Bei 0 bis 4 wird abgerundet'}: ${fmt(r)}.`}}
+function g5rechnen(l){const m=l==='mix'?pick([1,2,3]):+l;
+  if(m===1){if(Math.random()<.5){const a=rnd(10000,499999),b=rnd(1000,a>99999?99999:a-1);return {p:'Rechne schriftlich, zum Beispiel auf einem Blatt, und tippe das Ergebnis ein.',t:`${fmt(a)} + ${fmt(b)} = {0}`,w:['lg'],ans:[a+b],sol:`Stellengerecht untereinander schreiben, von rechts addieren: ${fmt(a)} + ${fmt(b)} = ${fmt(a+b)}`}}
+    const a=rnd(20000,999999),b=rnd(1000,a-1000);return {p:'Rechne schriftlich und tippe das Ergebnis ein.',t:`${fmt(a)} − ${fmt(b)} = {0}`,w:['lg'],ans:[a-b],sol:`Stellengerecht untereinander, von rechts subtrahieren: ${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}`}}
+  if(m===2){const a=rnd(102,989),b=rnd(12,89);return {p:'Rechne schriftlich und tippe das Ergebnis ein.',t:`${a} · ${b} = {0}`,w:['lg'],ans:[a*b],sol:`${a} · ${Math.floor(b/10)*10} = ${fmt(a*Math.floor(b/10)*10)} und ${a} · ${b%10} = ${fmt(a*(b%10))}, zusammen ${fmt(a*b)}`}}
+  const d=rnd(3,9),q=rnd(120,9999);return {p:'Teile schriftlich. Die Aufgabe geht ohne Rest auf.',t:`${fmt(d*q)} : ${d} = {0}`,w:['lg'],ans:[q],sol:`${fmt(d*q)} : ${d} = ${fmt(q)}. Probe: ${fmt(q)} · ${d} = ${fmt(d*q)}`}}
 function g5groessen(l){const [U,u,f]=pick(UN),a=rnd(2,l==1?20:9),b=rnd(1,f-1);
   if(l==1)return {p:'Wandle in die kleinere Einheit um.',t:`${a} ${U} = {0} ${u}`,ans:[a*f],sol:`1 ${U} = ${f} ${u}, also ${a} · ${f} = ${a*f}`};
   if(l==2)return {p:'Wandle in die kleinere Einheit um.',t:`${a} ${U} ${b} ${u} = {0} ${u}`,ans:[a*f+b],sol:`${a} ${U} = ${a*f} ${u}, dazu ${b} ${u}: ${a*f+b} ${u}`};
@@ -741,6 +756,8 @@ const MODS={
 'm5-groessen':{k:5,t:'Größen umrechnen',s:'Länge, Masse, Zeit, Geld',ic:'km',lv:[[1,'Einfach'],[2,'Zwei Einheiten'],[3,'Zurück umwandeln']],g:g5groessen},
 'm5-flaeche':{k:5,t:'Flächen und Körper',s:'Rechteck, Quadrat, Quader, Würfel',ic:'cm²',lv:[['r','Rechteck und Quadrat'],['q','Quader und Würfel'],['mix','Gemischt']],g:g5flaeche},
 'm5-koord':{k:5,t:'Koordinatensystem',s:'Punkte ablesen',ic:'x|y',g:g5koord},
+'m5-zahlen':{k:5,only:1,t:'Große Zahlen und Runden',s:'Stellenwerte bis zur Million, runden',ic:'≈',lv:[['s','Stellenwerte'],['r','Runden'],['mix','Gemischt']],g:g5zahlen},
+'m5-rechnen':{k:5,only:1,t:'Schriftlich rechnen',s:'Plus, Minus, Mal und Geteilt mit großen Zahlen',ic:'+ −',lv:[[1,'Plus und Minus'],[2,'Mal'],[3,'Geteilt'],['mix','Gemischt']],g:g5rechnen},
 'd5-wortarten':{k:5,de:1,t:'Wortarten',s:'Nomen, Verb, Adjektiv, Pronomen und mehr',ic:'Wa',bank:()=>B.wortarten.map(setItem(WA,'Welche Wortart hat das markierte Wort?'))},
 'd5-rs':{k:5,de:1,t:'Rechtschreibstrategien',s:'Verlängern, Ableiten, ss/ß, groß oder klein',ic:'ß',bank:()=>B.rs5.map(gapItem('Welche Schreibweise ist richtig?'))},
 'd5-rede':{k:5,de:1,t:'Wörtliche Rede',s:'Satzzeichen richtig setzen',ic:'„“',bank:()=>B.rede5.map(mcItem('Welcher Satz ist richtig gesetzt?'))},
@@ -763,6 +780,21 @@ const MODS={
 'd7-zeit':{k:7,de:1,t:'Zeitangaben: groß oder klein?',s:'am Abend, abends, heute Abend',ic:'Aa',bank:()=>B.zeit.map(gapItem('Groß oder klein?'))},
 'd7-stil':{k:7,de:1,t:'Sprachliche Mittel',s:'Vergleich, Metapher, Personifikation …',ic:'≈',bank:()=>B.stil.map(setItem(SML,'Welches sprachliche Mittel ist das?'))}
 };
+const SCHOOLS={gym:'Gymnasium',real:'Realschule',haupt:'Hauptschule'};
+const school=()=>curProfile().sf||'gym';
+const PLAN={
+ real:{5:'m5-zahlen m5-rechnen m5-teiler:t,f,mix m5-terme:1,2 m5-groessen m5-flaeche m5-koord d5-wortarten d5-rs d5-rede e5-be e5-pres e5-prog e5-qw e5-vok',
+  6:'m6-kuerzen m6-bruch:1,2 m6-dezimal m6-daten d6-satzglieder d6-saetze d6-tempus d5-rs e6-past e6-comp e6-fut e6-some e6-vok',
+  7:'m7-rational m6-bruch:3 m7-zuordnung m7-prozent m7-gleichung:1,2 m7-winkel d6-passiv d7-dass d7-zeit d7-stil e7-perf e7-cond e7-adv e7-rel e7-vok'},
+ haupt:{5:'m5-zahlen m5-rechnen m5-teiler:t m5-terme:1 m5-groessen:1,2 m5-flaeche:r m5-koord d5-wortarten d5-rs d5-rede e5-be e5-pres e5-qw e5-vok',
+  6:'m6-kuerzen m6-bruch:1,2 m6-dezimal:b,p,k m6-daten m5-flaeche:q d6-satzglieder d6-tempus d5-rs d5-rede e5-prog e6-past e6-comp e6-some e6-vok',
+  7:'m7-rational:1,2 m6-bruch:3 m7-zuordnung m7-prozent:w,p,g m7-gleichung:1 m7-winkel:n,d d6-saetze d6-passiv d7-dass d7-zeit e6-fut e7-perf e7-adv e7-vok'}};
+const planList=k=>{const P=PLAN[school()];return P?P[k].split(' ').map(x=>x.split(':')):null};
+function modsFor(k){const L=planList(k);return L?L.map(x=>x[0]).filter(id=>MODS[id]):Object.keys(MODS).filter(id=>MODS[id].k===k&&!MODS[id].only)}
+function lvFor(k,id){const M=MODS[id];if(!M.lv)return null;const L=planList(k),e=L&&L.find(x=>x[0]===id);return e&&e[1]?M.lv.filter(x=>e[1].split(',').includes(String(x[0]))):M.lv}
+const CLSINFO_RH={5:'Mathe: große Zahlen, schriftlich rechnen, Teilbarkeit, Terme, Größen, Flächen und Koordinaten. Deutsch: Wortarten, Rechtschreibung und wörtliche Rede. Englisch: erste Grammatik und Vokabeln.',
+ 6:'Mathe: Brüche, Dezimalzahlen, Prozent als Anteil und Daten. Deutsch: Satzglieder, Zeitformen und Rechtschreibung. Englisch: Vergangenheit, Steigerung und mehr.',
+ 7:'Mathe: negative Zahlen, Bruchrechnung, Zuordnungen und Dreisatz, Prozente, Gleichungen und Winkel. Deutsch: Satzarten, Aktiv und Passiv, das oder dass, Groß- und Kleinschreibung. Englisch: Present Perfect und mehr.'};
 const CLSINFO={5:'Erprobungsstufe. Mathe: Rechenregeln, Teilbarkeit, Größen, Flächen und Körper, Koordinaten. Deutsch: Wortarten, Rechtschreibstrategien, wörtliche Rede und Erzählungen.',6:'Mathe: Brüche, Dezimalzahlen, Prozent als Anteil und Daten. Deutsch: Satzglieder, Satzgefüge und Kommas, Zeitformen, Aktiv und Passiv, Märchen.',7:'Mathe: rationale Zahlen, Zuordnungen, Prozente, Gleichungen und Winkel. Deutsch: indirekte Rede, Gliedsätze, das/dass, Zeitangaben, sprachliche Mittel und Balladen.'};
 
 /* Allgemeine Aufgabe: Eingabefelder oder Auswahl */
@@ -786,7 +818,7 @@ function renderGen(b,t){
   return api;
 }
 function viewMod(k,id){
-  const M=MODS[id];let l=pref('lv-'+id,M.lv?M.lv[0][0]:1);if(M.lv&&!M.lv.some(x=>String(x[0])===String(l)))l=M.lv[0][0];
+  const M=Object.assign({},MODS[id],{lv:lvFor(k,id)});let l=pref('lv-'+id,M.lv?M.lv[0][0]:1);if(M.lv&&!M.lv.some(x=>String(x[0])===String(l)))l=M.lv[0][0];
   app.innerHTML=crumbs(M.t,k)+`<h1>${M.t}</h1><p class="intro">${M.en?'Wähle die richtige Form oder tippe das englische Wort. Nach jeder Aufgabe siehst du eine kurze Erklärung.':M.de?'Lies genau und wähle die richtige Antwort. Nach jeder Aufgabe siehst du eine kurze Erklärung.':'Rechne und tippe das Ergebnis ein. <b>Enter</b> prüft, noch einmal <b>Enter</b> geht weiter. Kommazahlen schreibst du mit Komma.'}</p>${M.lv&&M.lv.length>1?`<div class="setrow">${seg('lv','Thema',M.lv,l)}</div>`:''}<div class="paper" id="ex"></div>`;
   const ex=$('#ex');digitsOnly(ex);
   const start=()=>{if(M.bank){const items=M.bank();let q=[];runRound(ex,`k${k}-${id}`,()=>{if(!q.length)q=shuffle(items);return q.pop()},renderGen,Math.min(10,items.length))}
@@ -795,13 +827,13 @@ function viewMod(k,id){
   start();
 }
 function viewClass(k){
-  const ms=Object.keys(MODS).filter(id=>MODS[id].k===k),tx=allTexts().filter(t=>(t.cls||4)===k&&t.lang!=='en').length;
-  const T=id=>{const M=MODS[id];return tile(`k${k}-${id}`,M.ic,M.t,M.s,`k${k}-${id}`,M.en?2:M.de,k)};const txe=allTexts().filter(t=>(t.cls||4)===k&&t.lang==='en').length;
-  app.innerHTML=navBar()+`<div class="prevhead" style="--col:var(--k${k});color:${k===7?'#152238':'#fff'}"><h1>Klasse ${k} <span style="white-space:nowrap">· Gymnasium</span></h1><p>${CLSINFO[k]}</p></div>
+  const ms=modsFor(k),SN=SCHOOLS[school()],tx=allTexts().filter(t=>(t.cls||4)===k&&t.lang!=='en').length;
+  const T=id=>{const M=MODS[id],L=lvFor(k,id),sub=L&&L.length<M.lv.length?L.filter(x=>x[0]!=='mix').map(x=>x[1]).join(', '):M.s;return tile(`k${k}-${id}`,M.ic,M.t,sub,`k${k}-${id}`,M.en?2:M.de,k)};const txe=allTexts().filter(t=>(t.cls||4)===k&&t.lang==='en').length;
+  app.innerHTML=navBar()+`<div class="prevhead" style="--col:var(--k${k});color:${k===7?'#152238':'#fff'}"><h1>Klasse ${k} <span style="white-space:nowrap">· ${SN}</span></h1><p>${school()==="gym"?CLSINFO[k]:CLSINFO_RH[k]}</p></div>
   <div class="cols3"><section class="paper"><h2>Mathematik</h2><div class="tiles">${ms.filter(i=>!MODS[i].de&&!MODS[i].en).map(T).join('')}</div></section>
-  <section class="sec" style="margin:0"><h2>Deutsch</h2><div class="tiles">${tile(`k${k}-lesen`,'Aa','Lesen und verstehen',`${tx} Text${tx===1?'':'e'} mit Fragen, Rechtschreibung und Diktat. Neue Texte aus dem Internet oder von der KI.`,'',1,k)}${ms.filter(i=>MODS[i].de).map(T).join('')}</div></section>
-  <section class="sec" style="margin:0"><h2>Englisch</h2><div class="tiles">${tile(`k${k}-en-lesen`,'Read','Reading – Texte verstehen',`${txe} Text${txe===1?'':'e'} mit Fragen, Schreibaufgabe und Diktat zum Anhören. Neue Texte aus dem Internet oder von der KI.`,'',2,k)}${ms.filter(i=>MODS[i].en).map(T).join('')}</div></section></div>
-  <p class="note">Themen nach dem Kernlehrplan Gymnasium NRW (G9). Die genaue Reihenfolge legt jede Schule in ihrem schulinternen Lehrplan fest.</p>`;
+  <section class="sec" style="margin:0"><h2>Deutsch</h2><div class="tiles">${tile(`k${k}-lesen`,'Aa','Lesen und verstehen',`${tx} Text${tx===1?'':'e'} mit Fragen, Rechtschreibung und Diktat. Neue Texte laden die Eltern.`,'',1,k)}${ms.filter(i=>MODS[i].de).map(T).join('')}</div></section>
+  <section class="sec" style="margin:0"><h2>Englisch</h2><div class="tiles">${tile(`k${k}-en-lesen`,'Read','Reading – Texte verstehen',`${txe} Text${txe===1?'':'e'} mit Fragen, Schreibaufgabe und Diktat zum Anhören. Neue Texte laden die Eltern.`,'',2,k)}${ms.filter(i=>MODS[i].en).map(T).join('')}</div></section></div>
+  <p class="note">Themen nach dem Kernlehrplan ${SN} NRW${school()==="gym"?" (G9)":""}. Die Schulform lässt sich im Elternbereich ändern. Die genaue Reihenfolge legt jede Schule in ihrem schulinternen Lehrplan fest.</p>`;
 }
 
 /* ---------- Englisch Klassen 5–7 (Kernlehrplan Englisch Gymnasium NRW) ---------- */
@@ -1236,7 +1268,7 @@ function viewNew(k){const L=LVL[k];
 /* ---------- Übersichten ---------- */
 function viewStart(){
   const solved=Object.keys(store.stats).filter(k=>k.startsWith('k4')).reduce((a,k)=>a+store.stats[k].t,0);
-  const heft=(k,sub,tag)=>`<a class="heft" href="#k${k}" style="--col:var(--k${k})"><span class="tag">Klasse ${k}</span><span class="label"><small><strong>${k===4?'Grundschule':'Gymnasium'}</strong>${(k===4?['Mathe','Deutsch']:['Mathe','Deutsch','Englisch']).map(f=>`<span class="fach">${f}</span>`).join('')}${tag?`<em class="done">${tag}</em>`:''}</small></span><span class="lines"></span></a>`;
+  const heft=(k,sub,tag)=>`<a class="heft" href="#k${k}" style="--col:var(--k${k})"><span class="tag">Klasse ${k}</span><span class="label"><small><strong>${k===4?'Grundschule':SCHOOLS[school()]}</strong>${(k===4?['Mathe','Deutsch']:['Mathe','Deutsch','Englisch']).map(f=>`<span class="fach">${f}</span>`).join('')}${tag?`<em class="done">${tag}</em>`:''}</small></span><span class="lines"></span></a>`;
   const P=curProfile(),g=store.goal||20,td=(store.days[today()]||{t:0}).t,sk=streak(),nb=(store.badges||[]).length;
   app.innerHTML=`<section class="hero"><div class="hello"><a class="me" href="#wer" aria-label="Profil wechseln, angemeldet: ${esc(P.name)}"><span class="av">${P.av}</span><b>${esc(P.name)}</b></a>
   <a class="today" href="#abzeichen" aria-label="Heute ${Math.min(td,g)} von ${g} Aufgaben, Serie ${sk} Tage, ${nb} Abzeichen"><span class="ring${td>=g?' full':''}" style="--p:${Math.min(100,Math.round(td/g*100))}%"><span>${td>=g?'✓':Math.min(td,g)+'/'+g}</span></span><span class="chipx">🔥 ${sk}</span><span class="chipx">🏅 ${nb}</span></a></div>
@@ -1271,11 +1303,12 @@ function viewWho(){
   ${L.length?`<div class="who">${L.map(p=>`<button type="button" class="whob${p.id===dev.cur?' cur':''}" data-id="${p.id}"><span class="av">${p.av}</span><b>${esc(p.name)}</b></button>`).join('')}<button type="button" class="whob add" id="addP"><span class="av">+</span><b>Neues Kind</b></button></div>`:''}
   <form class="sec newp" id="newP"${L.length?' hidden':''}><label for="pn"><b>Dein Name</b></label><input id="pn" maxlength="16" autocomplete="off" placeholder="z. B. Lena">
   <p><b>Such dir ein Tier aus</b></p><div class="avs">${AVATARS.map((a,i)=>`<label><input type="radio" name="av" value="${a}"${i===0?' checked':''}><span>${a}</span></label>`).join('')}</div>
+  <p><b>Schulform ab Klasse 5</b></p><div class="sfs">${Object.entries(SCHOOLS).map(([v,n],i)=>`<label><input type="radio" name="sf" value="${v}"${i===0?' checked':''}><span>${n}</span></label>`).join('')}</div>
   <div class="actions" style="justify-content:flex-start"><button class="btn">Los geht’s</button></div><p class="fb no" id="pnMsg"></p></form>`;
   $$('.whob[data-id]').forEach(b=>b.onclick=()=>useProfile(b.dataset.id));
   const f=$('#newP'),a=$('#addP');if(a)a.onclick=()=>{f.hidden=false;$('#pn').focus()};
   f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(!n){$('#pnMsg').textContent='Bitte gib einen Namen ein.';return}
-    const id=dev.profiles.some(p=>p.id==='p1')?'p'+Date.now().toString(36):'p1';dev.profiles.push({id,name:n,av:$('input[name=av]:checked',f).value});useProfile(id)};
+    const id=dev.profiles.some(p=>p.id==='p1')?'p'+Date.now().toString(36):'p1';dev.profiles.push({id,name:n,av:$('input[name=av]:checked',f).value,sf:$('input[name=sf]:checked',f).value});useProfile(id)};
 }
 function viewBadges(){
   const s=summ(),got=new Set(store.badges||[]),g=store.goal||20,td=(store.days[today()]||{t:0}).t;
@@ -1297,7 +1330,7 @@ function parentCard(P){
   const mods=Object.entries(st.stats).filter(([,x])=>x.t>=5).map(([id,x])=>({i:idInfo(id,st),q:x.r/x.t,t:x.t})).sort((a,b)=>a.q-b.q);
   const weak=mods.filter(m=>m.q<.75).slice(0,4),strong=mods.filter(m=>m.q>=.9).sort((a,b)=>b.t-a.t).slice(0,3);
   const pc=(r,t)=>t?Math.round(r/t*100)+' %':'–';
-  return `<section class="sec pcard" data-id="${P.id}"><div class="pch"><span class="av">${P.av}</span><h2>${esc(P.name)}</h2></div>
+  return `<section class="sec pcard" data-id="${P.id}"><div class="pch"><span class="av">${P.av}</span><h2>${esc(P.name)}</h2><span class="sfb">${SCHOOLS[P.sf||"gym"]}</span></div>
   <div class="kpis"><div><b>${s.tot}</b><small>Aufgaben</small></div><div><b>${pc(s.ok,s.tot)}</b><small>richtig</small></div><div><b>${streak(st)}</b><small>Tage am Stück</small></div><div><b>${(st.badges||[]).length}/${BADGES.length}</b><small>Abzeichen</small></div></div>
   <h3>Letzte 7 Tage</h3><div class="week" role="img" aria-label="${days.map(d=>d[0]+' '+d[1]).join(', ')} Aufgaben, Tagesziel ${g}">${days.map(d=>`<div class="wd"><span class="wn">${d[1]||''}</span><span class="wb${d[1]>=g?' full':''}" style="height:${Math.round(d[1]/mx*100)}px"></span><span class="wl">${d[0]}</span></div>`).join('')}<span class="wg" style="bottom:${22+Math.round(g/mx*100)}px"></span></div>
   <h3>Fächer</h3><table class="ftab"><tr><th>Fach</th><th>Aufgaben</th><th>richtig</th></tr>${['Mathe','Deutsch','Englisch'].map(f=>`<tr><td>${f}</td><td>${s.fa[f]}</td><td>${pc(s.f[f],s.fa[f])}</td></tr>`).join('')}</table>
@@ -1306,6 +1339,7 @@ function parentCard(P){
   <p class="note">Offene Fehler zum Wiederholen: ${redoCount(st)}</p>
   <h3>Einstellungen für ${esc(P.name)}</h3>
   <div class="prow"><label>Tagesziel <select class="goal">${[10,20,30,50].map(n=>`<option${n===g?' selected':''}>${n}</option>`).join('')}</select> Aufgaben</label></div>
+  <div class="prow"><label>Schulform ab Klasse 5 <select class="psf">${Object.entries(SCHOOLS).map(([v,n])=>`<option value="${v}"${(P.sf||'gym')===v?' selected':''}>${n}</option>`).join('')}</select></label></div>
   <div class="prow"><label>Name <input class="pname" maxlength="16" value="${esc(P.name)}"></label><button type="button" class="btn ghost ren">Speichern</button></div>
   <div class="prow"><button type="button" class="btn ghost clr">Übungsstand löschen</button><button type="button" class="btn ghost delp">Profil löschen</button></div></section>`}
 function pinGate(title,back,onOK){
@@ -1332,6 +1366,7 @@ function viewParents(){
   $$('.pcard').forEach(c=>{const id=c.dataset.id,P=dev.profiles.find(p=>p.id===id);
     const edit=fn=>{if(id===dev.cur){fn(store);save()}else{const st=readStore(id);fn(st);try{localStorage.setItem(pkey(id),JSON.stringify(st))}catch(e){}}};
     $('.goal',c).onchange=e=>edit(st=>{st.goal=+e.target.value});
+    $('.psf',c).onchange=e=>{P.sf=e.target.value;saveDev()};
     $('.ren',c).onclick=()=>{const n=$('.pname',c).value.trim();if(n){P.name=n;saveDev();viewParents()}};
     const two=(b,txt,fn)=>{b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent=txt;return}fn()}};
     two($('.clr',c),'Wirklich alles löschen?',()=>{edit(st=>{Object.assign(st,blank(),{texts:st.texts,goal:st.goal})});viewParents()});
@@ -1363,7 +1398,7 @@ const routes={start:viewStart,k4:viewK4,k5:()=>viewClass(5),k6:()=>viewClass(6),
 function route(){
   const h=location.hash.slice(1);stopSpeak();if(curRO){curRO.disconnect();curRO=null}
   let f=routes[h];
-  if(!f){const m=h.match(/^k([4-7])-(.+)$/);if(m){const k=+m[1],sub=m[2];if(sub==='lesen')f=()=>viewReading(k);else if(sub==='neu')f=()=>unlocked?viewNew(k):pinGate('Neuen Text laden',['#k'+k+'-lesen','Zurück zu den Texten','Zu den Texten'],()=>viewNew(k));else if(sub==='en-lesen'&&k>4)f=()=>viewReading(k,'en');else if(sub==='en-neu'&&k>4)f=()=>unlocked?viewNewEn(k):pinGate('Neuen Text laden',['#k'+k+'-en-lesen','Zurück zu den Texten','Zu den Texten'],()=>viewNewEn(k));else if(sub.startsWith('text-'))f=()=>viewText(k,sub.slice(5));else if(MODS[sub]&&MODS[sub].k===k)f=()=>viewMod(k,sub)}}
+  if(!f){const m=h.match(/^k([4-7])-(.+)$/);if(m){const k=+m[1],sub=m[2];if(sub==='lesen')f=()=>viewReading(k);else if(sub==='neu')f=()=>unlocked?viewNew(k):pinGate('Neuen Text laden',['#k'+k+'-lesen','Zurück zu den Texten','Zu den Texten'],()=>viewNew(k));else if(sub==='en-lesen'&&k>4)f=()=>viewReading(k,'en');else if(sub==='en-neu'&&k>4)f=()=>unlocked?viewNewEn(k):pinGate('Neuen Text laden',['#k'+k+'-en-lesen','Zurück zu den Texten','Zu den Texten'],()=>viewNewEn(k));else if(sub.startsWith('text-'))f=()=>viewText(k,sub.slice(5));else if(MODS[sub]&&modsFor(k).includes(sub))f=()=>viewMod(k,sub)}}
   if(!f)f=viewStart;
   if(!dev.cur&&h!=='eltern')f=viewWho;
   if(!/^(eltern|k[4-7]-(en-)?neu)$/.test(h))unlocked=false;
